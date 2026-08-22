@@ -53,7 +53,7 @@ export default function Hero() {
               </a>
               <a
                 className="button button-outline button-resume"
-                href="https://rxresu.me/hari-sankar/github-public"
+                href={profile.resume || "https://rxresu.me/harisankar.builds/hari-sankar-ai-engineer"}
                 target="_blank"
                 rel="noreferrer"
               >
