@@ -132,6 +132,10 @@ html[data-theme="dark"] .hero-explore-btn:hover .btn-arrow-badge {
   padding-right: 14px;
 }
 
+.career-role {
+  --flame-border-radius: 20px;
+}
+
 .career-queue .career-role::after {
   display: block;
 }

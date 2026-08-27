@@ -279,11 +279,11 @@ body {
 }
 
 .hero-landscape {
-  width: min(100%, 780px);
+  width: 100%;
   aspect-ratio: auto;
   display: grid;
   gap: 0;
-  justify-self: end;
+  justify-self: stretch;
   transform: none;
 }
 
@@ -301,23 +301,23 @@ body {
 }
 
 .landscape-heading strong {
-  max-width: 390px;
-  font-size: clamp(28px, 2.2vw, 38px);
+  max-width: 580px;
+  font-size: clamp(28px, 2.2vw, 40px);
   line-height: 1.06;
 }
 
 .landscape-heading p {
-  max-width: 390px;
+  max-width: 540px;
   font-size: 14px;
 }
 
 .loss-visual {
   position: relative;
-  width: min(100%, 550px);
-  aspect-ratio: 1;
-  justify-self: end;
-  margin-top: -18px;
-  margin-right: 22px;
+  width: 100%;
+  aspect-ratio: 640 / 420;
+  justify-self: stretch;
+  margin-top: 0;
+  margin-right: 0;
 }
 
 .hero-landscape .loss-visual > svg {

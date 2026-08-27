@@ -1,7 +1,6 @@
 import anime from 'animejs'
 import { useEffect, useRef, useState } from 'react'
 import {
-  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -39,10 +38,6 @@ export default function Footer() {
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     })
-  }
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   useEffect(() => {
@@ -320,15 +315,6 @@ export default function Footer() {
           </div>
 
           <div className="footer-bottom-end">
-            <button
-              type="button"
-              className="footer-back-to-top"
-              onClick={scrollToTop}
-              aria-label="Scroll back to top"
-            >
-              <span>Top</span>
-              <ArrowUp size={13} />
-            </button>
             <small>© {new Date().getFullYear()} {profile.name}</small>
           </div>
         </div>

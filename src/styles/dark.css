@@ -799,8 +799,8 @@ html[data-theme="dark"] .footer .logo-mark {
 .career-role:focus-visible {
   border-color: color-mix(in srgb, var(--ink) 26%, transparent) !important;
   box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.2),
-    inset 0 2px #FF7517 !important;
+    0 18px 44px -4px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(255, 117, 23, 0.12) !important;
   transform: translateY(-4px);
 }
 
@@ -1284,4 +1284,9 @@ html[data-theme-scan="light"]::view-transition-new(root) {
   ::view-transition-new(root) {
     animation: none !important;
   }
+}
+
+html[data-theme="dark"] .landscape-heading span {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
 }

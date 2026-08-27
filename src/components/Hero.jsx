@@ -7,17 +7,20 @@ import AboutStage from './journey/AboutStage'
 export default function Hero() {
   const scrollToExplore = (event) => {
     event.preventDefault()
-    const aboutSection = document.getElementById('about')
-    if (!aboutSection) return
+    const experienceSection = document.getElementById('experience')
+    if (!experienceSection) return
 
+    const target = experienceSection.querySelector('.stage-kicker')
+      ?? experienceSection.querySelector('.stage-heading')
+      ?? experienceSection
     const usesTopNav = !window.matchMedia('(min-width: 1441px) and (min-height: 700px)').matches
     const offset = usesTopNav
-      ? (document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 70) + 28
-      : 28
-    const top = window.scrollY + aboutSection.getBoundingClientRect().top - offset
+      ? (document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 70) + 24
+      : 32
+    const top = window.scrollY + target.getBoundingClientRect().top - offset
 
-    window.history.pushState(null, '', '#about')
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+    window.history.pushState(null, '', '#experience')
+    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' })
   }
 
   return (
@@ -40,7 +43,7 @@ export default function Hero() {
             <div className="hero-actions">
               <a
                 className="catchy-contact-btn hero-explore-btn"
-                href="#about"
+                href="#experience"
                 onClick={scrollToExplore}
               >
                 <span className="btn-beam" aria-hidden="true" />
