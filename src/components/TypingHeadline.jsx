@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
 const phrases = [
-  'builds AI that actually ships.',
-  'engineers intelligent backends.',
-  'architects scalable pipelines.',
-  'turns probability into products.'
+  'Builds Intelligence that actually ships.',
+  'Engineers dependable backends.',
+  'Architects efficient pipelines.',
+  'Turns complexity into products.'
 ]
 
 export default function TypingHeadline() {
