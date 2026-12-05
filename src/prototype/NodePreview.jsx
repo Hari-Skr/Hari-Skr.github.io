@@ -4,8 +4,8 @@ import { certifications, education, experience, profile, projects } from '../dat
 const previews = {
   details: ['Applied machine learning', 'I build backend systems for training, evaluating, and serving models.'],
   schooling: [education.degree, education.university + ' · ' + education.specialization, ['Computer science', 'AI / ML'], [3, 1]],
-  amrita: ['Silver Medal for Academic Excellence', 'I graduated second in my program at Amrita Vishwa Vidyapeetham with a 9.61 CGPA.', ['Degree', 'Specialization', 'Award'], [1, 1, 1]],
-  fork: ['Explore my background', 'Follow coursework, mentoring, or engineering skills into my professional experience.', ['Education', 'Paths', 'Experience'], [1, 3, 1]],
+  medal: ['Silver Medal for Academic Excellence', 'I graduated second in my program at Amrita Vishwa Vidyapeetham with a 9.61 CGPA.', ['Degree', 'Specialization', 'Award'], [1, 1, 1]],
+  fork: ['The interchange', 'Follow coursework, mentoring, or engineering skills into my professional experience.', ['Education', 'Paths', 'Experience'], [1, 3, 1]],
   certs: ['Learning in practice', 'My credentials cover data science, applied ML, Python analytics, and C++ problem solving.', ['Coursework', 'Credentials'], [1, 4]],
   club: ['ACM mentoring', 'Mentoring during college shaped how I explain technical ideas and learn with others.', ['Mentor', 'Peers'], [1, 3]],
   skills: ['Skills & projects', 'PyTorch and Transformers for model training. RAG and backend engineering for deployed applications.', ['Inputs', 'Hidden layer', 'Outputs'], [3, 4, 2]],
@@ -37,7 +37,7 @@ export default function NodePreview({ id }) {
     work: experience.map(role => [role.role, role.company]),
     certs: certifications.map(item => [item.title, item.issuer]),
     schooling: [[education.degree, education.period], ['Specialization', education.specialization]],
-    amrita: [['Program rank', '2nd'], ['CGPA', '9.61']],
+    medal: [['Program rank', '2nd'], ['CGPA', '9.61']],
     contact: [['Email', profile.email], ['Based in', profile.location]],
   }[id]
   return <>

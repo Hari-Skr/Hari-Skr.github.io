@@ -162,3 +162,36 @@ html:has(.atlas),body:has(.atlas){margin:0;overflow-x:clip;scroll-behavior:auto;
 .path-options button span{grid-row:2;font-size:14px;color:var(--ink-soft)}
 .path-options button svg{grid-row:1/3;grid-column:2}
 .atlas{transition-property:none}
+/* The opening stop is the title frame. Later stops use the side gutters. */
+.atlas-screen[data-origin="true"] .atlas-card{left:50%;right:auto;top:auto;bottom:calc(50% + clamp(100px,14vh,132px));width:min(90vw,840px);transform:translateX(-50%);text-align:center}
+.atlas-screen[data-origin="true"] .atlas-location,.atlas-screen[data-origin="true"] .journey-highlights{justify-content:center}
+.atlas-screen[data-origin="true"] .atlas-card p{margin-inline:auto}
+.atlas-screen[data-origin="true"] .atlas-card h1{font-size:clamp(38px,5.2vw,78px);font-weight:620;letter-spacing:-.06em}
+.atlas-screen[data-origin="true"] .atlas-card em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}
+.atlas-screen .atlas-card h1{text-wrap:balance}
+.atlas-node[data-kind="medal"],.atlas-overview .overview-medal{cursor:help}
+.atlas-node[data-kind="medal"] text{fill:#e0e6ef}
+.atlas-overview .overview-medal circle{stroke:#bfc7d3;fill:#342f36}
+.overview-medal svg{color:#e0e6ef;pointer-events:none}
+.atlas-overview .overview-medal svg path{stroke:currentColor;fill:none}
+.medal-caption{opacity:0}
+.overview-medal:is(:hover,:focus) .medal-caption{opacity:1}
+.atlas-node[data-kind="fork"] .node-orbits{display:none}
+@media(min-width:761px){
+ .atlas-screen .journey-preview{width:min(29vw,370px);max-height:calc(100dvh - 120px)}
+ .atlas-screen[data-origin="true"] .journey-preview{top:56%}
+}
+@media(max-width:760px){
+ .atlas-screen[data-origin="false"] .atlas-card{top:calc(50% + 85px)}
+ .atlas-screen[data-origin="true"]:has(.journey-preview) .atlas-card{visibility:visible}
+ .atlas-screen[data-origin="true"] .journey-preview{bottom:10px;top:auto;max-height:calc(50dvh - 75px)}
+ .atlas-screen[data-origin="true"]:has(.journey-preview) .journey-controls{visibility:hidden}
+}
+@media(max-height:580px){
+ .atlas-screen[data-origin="true"] .atlas-card{bottom:calc(50% + 58px)}
+ .atlas-screen[data-origin="true"] .atlas-card h1{font-size:30px;margin:2px}
+ .atlas-screen[data-origin="true"] .atlas-card p{margin:2px}
+}
+.interchange-medal{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#dce1e9;width:fit-content;cursor:help}
+.interchange-medal span{opacity:0;font:13px var(--font-copy);color:var(--ink-soft)}
+.interchange-medal:is(:hover,:focus) span{opacity:1}
