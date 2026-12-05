@@ -447,6 +447,9 @@ export default function LinearLayerStage() {
               aria-hidden="true"
             >
               <defs>
+                <marker id="layer-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                  <polygon points="0,0 10,5 0,10 3,5" fill="var(--blue)" />
+                </marker>
                 <linearGradient id="layer-link" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0" stopColor="#39728a" stopOpacity=".7" />
                   <stop offset=".5" stopColor="#756c91" stopOpacity=".75" />
@@ -481,38 +484,14 @@ export default function LinearLayerStage() {
                     <path
                       d={path.d}
                       vectorEffect="non-scaling-stroke"
+                      markerEnd="url(#layer-arrow)"
                       filter={active ? 'url(#neural-glow-active)' : undefined}
                     />
-                    {active && [0, 1].map((i) => (
-                      <rect
-                        className="data-packet"
-                        key={`packet-${path.id}-${i}`}
-                        width="7"
-                        height="7"
-                        rx="1"
-                        fill="none"
-                        stroke="var(--blue, #39728a)"
-                        strokeWidth="1.5"
-                        x="-3.5"
-                        y="-3.5"
-                      >
-                        <animateMotion
-                          dur="1.6s"
-                          repeatCount="indefinite"
-                          begin={`${i * 0.8}s`}
-                          path={path.d}
-                          rotate="auto"
-                        />
-                        <animate
-                          attributeName="opacity"
-                          values="0;1;1;1;0"
-                          keyTimes="0;0.05;0.5;0.9;1"
-                          dur="1.6s"
-                          repeatCount="indefinite"
-                          begin={`${i * 0.8}s`}
-                        />
-                      </rect>
-                    ))}
+                    {active && (
+                      <circle className="route-pulse" r="3" fill="var(--blue)">
+                        <animateMotion path={path.d} dur="1.8s" repeatCount="indefinite" />
+                      </circle>
+                    )}
                   </g>
                 )
               })}

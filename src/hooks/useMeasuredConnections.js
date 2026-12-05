@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 
 function curveBetween(start, end) {
   const direction = Math.sign(end.x - start.x) || 1
-  const control = Math.max(42, Math.abs(end.x - start.x) * 0.42)
+  const control = Math.abs(end.x - start.x) * 0.5
   return `M ${start.x} ${start.y} C ${start.x + control * direction} ${start.y}, ${end.x - control * direction} ${end.y}, ${end.x} ${end.y}`
 }
 

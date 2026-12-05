@@ -54,7 +54,7 @@ export default function Footer() {
 
     const tl = anime.timeline({
       loop: true,
-      autoplay: true,
+      autoplay: false,
     })
 
     packetEls.forEach((packetEl) => {
@@ -157,7 +157,19 @@ export default function Footer() {
       }, '+=30')
     })
 
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible = false
+    const sync = () => visible && !motion.matches ? tl.play() : tl.pause()
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer.observe(channelEl)
+    motion.addEventListener('change', sync)
     return () => {
+      observer.disconnect()
+      motion.removeEventListener('change', sync)
+      clearTimeout(timeoutRef.current)
       tl.pause()
     }
   }, [])
