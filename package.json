@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "rework": "vite --open /graph-prototype.html",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint ."

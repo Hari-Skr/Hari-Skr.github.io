@@ -64,33 +64,39 @@ export default function CredentialsStage() {
             </div>
           </div>
 
-          <article className="mentor-terminal">
-            <div className="mentor-terminal-top">
-              <span>Mentoring / College chapter</span>
-              <small>2023—2025</small>
-            </div>
-
-            <div className="mentor-orbit" aria-hidden="true">
-              <span><UsersRound size={27} strokeWidth={1.5} /></span>
-              <i />
-              <i />
-              <i />
-              <i />
-            </div>
-
-            <div className="mentor-terminal-copy">
-              <small>ACM intercampus student group</small>
-              <h3>Learning, shared beyond the classroom.</h3>
-              <p>During college, I mentored students in the intercampus AI Student Interest Group and served as an advisory member from 2023 to 2025.</p>
-            </div>
-
-            <footer>
-              <span>College initiative</span>
-              <span>Mentor + advisor</span>
-            </footer>
-          </article>
+          <MentorTerminal />
         </div>
       </section>
     </>
+  )
+}
+
+export function MentorTerminal() {
+  return (
+    <article className="mentor-terminal">
+      <div className="mentor-terminal-top">
+        <span>Mentoring / College chapter</span>
+        <small>2023—2025</small>
+      </div>
+
+      <div className="mentor-orbit" aria-hidden="true">
+        <span><UsersRound size={27} strokeWidth={1.5} /></span>
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+
+      <div className="mentor-terminal-copy">
+        <small>ACM intercampus student group</small>
+        <h3>Learning, shared beyond the classroom.</h3>
+        <p>During college, I mentored students in the intercampus AI Student Interest Group and served as an advisory member from 2023 to 2025.</p>
+      </div>
+
+      <footer>
+        <span>College initiative</span>
+        <span>Mentor + advisor</span>
+      </footer>
+    </article>
   )
 }
