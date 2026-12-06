@@ -33,6 +33,19 @@ export const education = {
   award: 'Silver Medal for Academic Excellence and 2nd Highest Rank in Program',
 }
 
+export const schoolResults = {
+  tenth: {
+    label: 'Class 10', numeral: 'X', score: '95.6%', subtitle: 'CBSE · 2019',
+    achievement: 'A+ in every subject.',
+    subjects: 'Hindi, Mathematics, English, Science (Biology, Chemistry, Physics) and Social Science (Geography, Political Science, History).',
+  },
+  twelfth: {
+    label: 'Class 12', numeral: 'XII', score: '93.5%', subtitle: 'Computer Science stream',
+    achievement: 'Computer Science was my highest-scoring subject.',
+    subjects: 'Physics, Chemistry, Mathematics, Computer Science, English and Physical Education.',
+  },
+}
+
 export const skillGroups = [
   {
     id: 'software',

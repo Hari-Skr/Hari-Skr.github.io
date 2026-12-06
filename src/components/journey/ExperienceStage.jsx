@@ -113,7 +113,6 @@ export default function ExperienceStage() {
           kicker="Experience / Sequence"
           title="Professional"
           accent="Progression"
-          description="My professional journeys"
         />
 
         {experience.length > 1 && hasOverflow && (
@@ -241,7 +240,7 @@ export default function ExperienceStage() {
         </div>
 
         {/* Carousel Pagination Dots */}
-        {experience.length > 1 && (
+        {experience.length > 1 && hasOverflow && (
           <div className="career-carousel-pagination" aria-label="Role quick jump navigation">
             {experience.map((item, index) => (
               <button

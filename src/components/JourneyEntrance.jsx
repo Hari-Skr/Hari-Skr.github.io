@@ -9,10 +9,11 @@ export default function JourneyEntrance({ onExplore }) {
         <h1 id="entrance-name">S Hari <em>Sankar.</em></h1>
         <p className="entrance-role">{profile.role}</p>
       </div>
+      <p className="entrance-approach">I turn research into software, building the backends and data pipelines that bring AI models into production.</p>
       <div className="entrance-actions">
         {onExplore
-          ? <button onClick={onExplore}>My journey <ArrowDownRight size={20}/></button>
-          : <a href="/graph-prototype.html#journey">My journey <ArrowDownRight size={20}/></a>}
+          ? <button onClick={onExplore}>Explore knowledge graph <ArrowDownRight size={20}/></button>
+          : <a href="/knowledge-graph.html#journey">Explore knowledge graph <ArrowDownRight size={20}/></a>}
         <a href={profile.resume} target="_blank" rel="noreferrer">Résumé <ArrowUpRight size={16}/></a>
       </div>
     </div>
