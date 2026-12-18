@@ -1,0 +1,466 @@
+/* Shared materials for objects placed over the map. */
+.dark {
+  --scene:#23262b;
+  --panel:#2d3239;
+  --text:#eff4f9;
+  --secondary:#bdc7d3;
+  --line:#58616c;
+  --halo:#719fba18;
+  --mint:#88dfca;
+  --blue:#9ec9fa;
+  --lilac:#c5b9ff;
+  --coral:#ffad9d;
+}
+.light {
+  --scene:#f4f8fa;
+  --panel:#fff;
+  --text:#193646;
+  --secondary:#496073;
+  --line:#afbfcd;
+  --halo:#7ea7bb15;
+  --mint:#096c5e;
+  --blue:#195f98;
+  --lilac:#665298;
+  --coral:#a64136;
+}
+.atlas main:before{
+ background:radial-gradient(ellipse at 50% 40%,var(--halo),transparent 66%);
+ pointer-events:none
+}
+.atlas .focused .graph-layer .roads{opacity:1}
+.focused .graph-layer{pointer-events:none}
+.focused .graph-layer .roads :is(.spark,.pulse){display:none}
+.focused .graph-layer .wire path:first-child{stroke-width:3}
+.focused .graph-layer .fields{opacity:.36}
+.focused .graph-layer .roads>circle{filter:none}
+.focused .graph-layer .cortex{opacity:.5}
+.atlas .branch-view:before{
+ background:radial-gradient(ellipse,var(--scene) 21%,color-mix(in srgb,var(--scene) 92%,transparent) 49%,transparent 73%);
+}
+.atlas .branch-view h2{color:var(--text);letter-spacing:-.045em}
+.atlas .branch-view>small{color:var(--secondary)}
+.atlas .branch-view button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+
+/* The SVG and its buttons share the same four column centers. */
+.skill-flow{
+ --foundation:var(--mint);--tool:var(--blue);--team:var(--lilac);
+ --surface:color-mix(in srgb,var(--panel) 85%,var(--scene));
+}
+.skill-flow.horizontal{width:780px}
+.skill-heading{
+ position:absolute;top:72px;transform:translateX(-50%);white-space:nowrap;
+ color:var(--secondary);font:600 12px/1.4 Geist,sans-serif;
+ text-transform:uppercase;letter-spacing:.11em
+}
+.skill-paths{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.skill-paths g{--signal:var(--foundation)}
+.skill-paths [data-stage="1"]{--signal:var(--tool)}
+.skill-paths [data-stage="2"]{--signal:var(--team)}
+.skill-paths path{stroke:var(--line);stroke-width:1.3;stroke-linecap:round;opacity:.35}
+.skill-paths .linked path{stroke:var(--signal);opacity:.48}
+.skill-paths .impulse{opacity:0;stroke-dasharray:4 96;stroke-width:2.8}
+.skill-paths .linked .impulse{opacity:1;animation:skill-signal 2.4s linear infinite}
+@keyframes skill-signal{to{stroke-dashoffset:-100}}
+.skill-flow .skill-point{
+ --tone:var(--foundation);
+ position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+ padding:0;gap:9px;background:none;color:var(--text);
+ font:600 15px/1.2 Geist,sans-serif;white-space:nowrap
+}
+.skill-point b{font-weight:inherit}
+.skill-point span{display:grid;place-items:center;flex:none;color:var(--tone)}
+.skill-flow .layer-1{--tone:var(--tool)}
+.skill-flow .layer-2{--tone:var(--team)}
+.skill-flow .layer-3{--tone:var(--foundation)}
+.skill-flow.horizontal :is(.layer-0,.layer-2) b{
+ position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%)
+}
+.skill-flow.horizontal .layer-0 span{width:56px;height:56px;border-radius:50%}
+.skill-flow.horizontal .layer-2 span{
+ width:88px;height:88px;border-radius:50%;outline:1px solid var(--team);outline-offset:5px
+}
+.skill-flow.horizontal .layer-2 b{top:calc(100% + 16px);font:700 17px Manrope,sans-serif}
+.skill-flow .layer-1,.skill-flow .layer-3,.skill-flow.vertical .skill-point{
+ justify-content:flex-start;width:148px;height:48px;border-radius:13px;padding:0 13px
+}
+.skill-flow .layer-3{width:166px;height:54px;border-radius:27px}
+.skill-flow .layer-3>svg{margin-left:auto;color:var(--tone);flex:none}
+.skill-flow.horizontal :is(.layer-0,.layer-2) span,
+.atlas .skill-flow :is(.layer-1,.layer-3),.atlas .skill-flow.vertical .skill-point{
+ background:color-mix(in srgb,var(--tone) 5%,var(--surface));
+ border:1px solid color-mix(in srgb,var(--tone) 46%,var(--surface));
+ transition:background .18s,border-color .18s,box-shadow .18s
+}
+.atlas .skill-flow .skill-point:is(:hover,[data-current=true]){color:var(--tone)}
+.atlas .skill-flow.horizontal :is(.layer-0,.layer-2):hover{background:none}
+.atlas .skill-flow.horizontal :is(.layer-0,.layer-2)[data-current=true] span,
+.atlas .skill-flow :is(.layer-1,.layer-3)[data-current=true],
+.atlas .skill-flow.vertical .skill-point[data-current=true]{
+ background:color-mix(in srgb,var(--tone) 13%,var(--surface));border-color:var(--tone);
+ box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 12%,transparent)
+}
+.skill-flow output{position:absolute;top:452px;left:0;width:100%;font:400 17px/1.4 Geist,sans-serif;color:var(--text);text-wrap:balance}
+.skill-flow output strong{display:block;font-size:13px;color:var(--secondary);letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
+.skill-flow.vertical .skill-point{width:184px;height:54px;justify-content:center;gap:6px;font-size:18px;padding:0 5px}
+.skill-flow.vertical .layer-0{border-radius:28px}
+.skill-flow.vertical .layer-1{width:148px;font-size:17px}
+.skill-flow.vertical .layer-2{width:218px;height:56px;border-radius:28px}
+.skill-flow.vertical .layer-3{width:210px;padding-inline:19px;border-radius:28px}
+.skill-flow.vertical output{top:463px;font-size:19px}
+.skill-flow.vertical output strong{display:none}
+
+/* One TCP connection, with a packet moving in only one direction at a time. */
+.exchange{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ gap:12px;margin:65px auto 64px;width:100%
+}
+.end-point{width:106px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.end-point svg{
+ width:78px;height:78px;padding:21px;border:1px solid var(--mint);color:var(--mint);
+ background:color-mix(in srgb,var(--mint) 8%,var(--panel));border-radius:50%
+}
+.end-point strong{color:var(--text);font:600 18px Manrope,sans-serif}
+.wire-line{position:relative;flex:1;height:2px;margin-top:-34px;background:var(--line)}
+.wire-line:before,.wire-line:after{
+ content:"";position:absolute;top:-3px;width:8px;height:8px;background:var(--mint);border-radius:50%
+}
+.wire-line:before{left:0}
+.wire-line:after{right:0}
+.packet{
+ position:absolute;inset:0;display:grid;place-items:center;
+ animation:travel-packet 12s var(--delay) ease-in-out infinite both
+}
+.packet:before,.packet span{
+ position:absolute;top:50%;left:50%;translate:-50% -50%;width:300px;height:78px;box-sizing:border-box
+}
+.packet:before{
+ content:"";background:var(--panel);border:1px solid var(--mint);border-radius:16px;
+ animation:open-packet 12s var(--delay) ease-in-out infinite both
+}
+.packet span{
+ display:grid;place-items:center;align-content:center;gap:5px;
+ color:var(--text);font:500 17px/1.25 Geist,sans-serif;
+ animation:read-packet 12s var(--delay) ease infinite both
+}
+.packet b{display:flex;align-items:center;gap:6px;color:var(--mint);font:600 13px/1 monospace;letter-spacing:.04em}
+@keyframes travel-packet{
+ 0%{opacity:0;transform:translateX(calc(-48% * var(--direction)))}
+ 2%{opacity:1}
+ 5%,27%{transform:translateX(0);opacity:1}
+ 30%{opacity:1}
+ 33.33%,100%{transform:translateX(calc(48% * var(--direction)));opacity:0}
+}
+@keyframes open-packet{
+ 0%,5%,27%,100%{transform:scale(.055,.26);background:var(--mint)}
+ 9%,23%{transform:scale(1);background:var(--panel)}
+}
+@keyframes read-packet{
+ 0%,8%,24%,100%{opacity:0}
+ 10%,22%{opacity:1}
+}
+.handshake-transcript{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.contact-actions{
+ display:grid;grid-template-columns:repeat(4,134px);gap:14px;justify-content:center
+}
+.atlas .contact-actions a{
+ flex-direction:column;gap:10px;min-height:98px;border:1px solid var(--line);
+ border-radius:18px;background:var(--panel);color:var(--text);
+ font:600 16px/1.25 Manrope,sans-serif;
+ transition:background .18s,border-color .18s,box-shadow .18s
+}
+.contact-actions a svg{color:var(--mint)}
+.atlas .contact-actions a:is(:hover,:focus-visible){
+ background:color-mix(in srgb,var(--mint) 8%,var(--panel));border-color:var(--mint);
+ box-shadow:0 5px 20px color-mix(in srgb,var(--mint) 18%,transparent);
+ outline-offset:4px
+}
+.contact-view>button{margin:18px auto;color:var(--mint);font-size:17px}
+
+/* Degree nodes and the silver distinction. */
+.learning{--study:var(--lilac)}
+.stages{display:flex;justify-content:center;margin:44px auto 0;gap:46px}
+.stages button{
+ position:relative;width:174px;flex-direction:column;gap:13px;padding:0;
+ color:var(--text);background:transparent;font:600 17px Manrope,sans-serif
+}
+.stages small{color:var(--secondary);font-size:14px;white-space:nowrap}
+.stages span{
+ display:grid;place-items:center;position:relative;width:92px;height:92px;
+ border-radius:50%;border:1.5px solid color-mix(in srgb,var(--study) 70%,var(--panel));
+ background:var(--panel);color:var(--study);transition:box-shadow .2s
+}
+.stages button:nth-child(2) span:not(.medal-node){border-radius:24px}
+.atlas .stages button:is(:hover,[aria-pressed=true]){color:var(--study);background:none}
+.stages button[aria-pressed=true] span{
+ background:color-mix(in srgb,var(--study) 10%,var(--panel));
+ box-shadow:0 0 0 6px color-mix(in srgb,var(--study) 10%,transparent)
+}
+.stages button:not(:last-child) span:after{
+ content:"";position:absolute;left:calc(100% + 10px);width:110px;height:1.5px;top:50%;
+ background:var(--line)
+}
+.stages button:not(:last-child) span:before{
+ content:"";position:absolute;left:calc(100% + 10px);width:7px;height:7px;top:calc(50% - 3px);
+ background:var(--study);border-radius:50%;animation:stage-signal 2.8s ease-in-out infinite;z-index:1
+}
+@keyframes stage-signal{0%{opacity:0;transform:translateX(0)}20%,80%{opacity:1}100%{opacity:0;transform:translateX(104px)}}
+.stages .silver-medal{width:42px;height:50px;position:absolute;top:92%;left:calc(50% - 21px);pointer-events:none;transform-origin:50% 0;animation:medal-reveal .45s ease-out}
+@keyframes medal-reveal{from{opacity:0;transform:translateY(-5px) rotate(-16deg)}to{opacity:1;transform:none}}
+.stages:has(.medal-node) b{margin-top:36px}
+.learning .reading{top:323px}
+.learning:has(.medal-node) .reading{top:355px}
+.learning .reading h3{font-size:29px}
+@media(max-width:849px){
+ .stages small,.packet span,.stages button,.contact-view>button{font-size:20px}
+ .atlas .contact-actions a{font-size:20px}
+ .packet:before,.packet span{width:345px}
+ .exchange{margin:48px auto 54px}
+}
+@media(prefers-reduced-motion:reduce){
+ .skill-paths .impulse,.stages button span:before,.packet{display:none}
+ .stages .silver-medal{animation:none}
+ .wire-line{visibility:hidden}
+ .handshake-transcript{
+  clip-path:none;width:auto;height:auto;display:grid;gap:7px;
+  color:var(--text);font-size:17px
+ }
+ .skill-flow .skill-point,.stages span{transition:none}
+}
+
+/* Overview geometry. The HTML controls keep generous, stable hit areas. */
+.dark{--profile-top:#304448;--node-buffer:#22272c}
+.light{--profile-top:#e1f4f1;--node-buffer:#f5fafb}
+.atlas .board :is(.core,.node){
+ position:absolute;transform:translate(-50%,-50%);isolation:isolate;
+ padding:0;border:none;background:none;outline:none;color:var(--text)
+}
+.node-frame{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+ overflow:visible;pointer-events:none
+}
+.core{--accent:var(--mint)}
+.node{--accent:var(--c);width:180px;height:180px}
+.light .node{--accent:var(--day-color)}
+.node-buffer{fill:var(--node-buffer);stroke:var(--node-buffer);stroke-width:19}
+.node-face{stroke:var(--accent);stroke-width:3;transition:stroke-width .18s ease}
+.node .node-frame{--node-surface:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.node .section-icon{width:76px;height:76px;stroke-width:1.65;color:var(--accent)}
+.node b{
+ position:absolute;top:111%;white-space:nowrap;background:var(--scene);color:var(--text);
+ padding:5px 18px 8px;border-radius:22px;font:650 54px/1.12 Manrope,sans-serif;
+ letter-spacing:-.025em
+}
+.experience-node{width:214px;height:214px}
+.experience-node .section-icon{width:96px;height:96px}
+.experience-node b{font-size:59px;top:117%}
+.core{width:760px;height:540px;flex-direction:column;gap:18px}
+.core .node-buffer{stroke-width:28}
+.core .node-face{stroke-width:3.5}
+.profile-emblem{display:flex;align-items:center;gap:24px;color:var(--mint);margin-bottom:5px}
+.profile-emblem svg{width:84px;height:84px}
+.profile-emblem:before,.profile-emblem:after{
+ content:"";width:89px;height:2px;background:linear-gradient(90deg,transparent,var(--mint));opacity:.66
+}
+.profile-emblem:after{transform:rotate(180deg)}
+.core b{white-space:nowrap;font:700 86px/1.1 Manrope,sans-serif;letter-spacing:-.055em}
+.core small{
+ color:var(--mint);font:600 37px/1.2 Geist,sans-serif;gap:7px;
+ margin-top:17px;white-space:nowrap
+}
+.core small svg{transition:transform .2s ease}
+.core:is(:hover,:focus-visible) small svg{transform:translate(6px,-6px)}
+.node:is(:hover,:focus-visible) b{color:var(--accent)}
+:is(.node,.core):is(:hover,:focus-visible) .node-face{stroke-width:6}
+:is(.node,.core):focus-visible .node-buffer{stroke:var(--text)}
+@media(max-width:849px){
+ .core{width:828px;height:588px}
+ .profile-emblem svg{width:92px;height:92px}
+ .core b{font-size:90px}
+ .core small{font-size:40px}
+ .node{width:215px;height:215px}
+ .node .section-icon{width:95px;height:95px}
+ .node b{font-size:71px}
+ .experience-node{width:240px;height:240px}
+ .experience-node b{font-size:73px}
+}
+@media(prefers-reduced-motion:reduce){
+ .node-face,.core small svg{transition:none}
+}
+
+/* A margin note belongs to the canvas and moves with it. */
+.dark{--route-9:#c5b4fc}
+.light{--route-9:#7353a1}
+.atlas-greeting{
+ position:absolute;left:-2580px;top:-850px;width:1160px;pointer-events:none;
+ font:400 44px/1.32 Geist,sans-serif;letter-spacing:-.02em;color:var(--secondary)
+}
+.atlas-greeting strong{display:block;color:var(--text);font:800 156px/1.17 Manrope,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.atlas-greeting strong span{display:block;font:500 56px/1.5 Geist,sans-serif;letter-spacing:-.02em;color:var(--secondary)}
+.intro-role{display:block;font:600 72px/1.35 Geist,sans-serif;color:var(--mint);margin-top:24px}
+.intro-copy{margin-top:90px;min-height:255px}
+.atlas-greeting .intro-line{display:block;color:var(--text);font-size:60px;line-height:1.38;min-height:2.8em}
+.atlas-greeting button{color:var(--route-9);pointer-events:auto;font:600 49px/1.35 Geist,sans-serif;padding:22px 0;gap:16px}
+.atlas-greeting button svg{width:46px;height:46px}
+.atlas .off-duty-link{background:transparent;color:var(--route-9);font-weight:500}
+.atlas-greeting:not(.compact) .off-duty-link{margin-top:48px;padding:20px 0;gap:18px}
+.off-duty-link span{position:relative}
+.off-duty-link .moon-doodle{width:128px;height:auto;overflow:visible}
+.moon-doodle .crescent{fill:color-mix(in srgb,currentColor 12%,transparent)}
+.moon-doodle .twinkle{
+ color:var(--mint);fill:currentColor;stroke-width:1.4;transform-box:fill-box;transform-origin:center
+}
+.off-duty-link .ink-stroke{
+ position:absolute;left:0;top:100%;width:100%;height:auto;
+ stroke-dasharray:300;stroke-dashoffset:300
+}
+.off-duty-link:is(:hover,:focus-visible) .ink-stroke{stroke-dashoffset:0}
+.atlas .off-duty-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .off-duty-link .ink-stroke{transition:stroke-dashoffset .48s ease}
+ .off-duty-link:is(:hover,:focus-visible) .twinkle{animation:off-duty-twinkle .62s ease-in-out}
+ .off-duty-link:is(:hover,:focus-visible) .twinkle+.twinkle{animation-delay:.15s}
+}
+@keyframes off-duty-twinkle{
+ 0%,100%{transform:scale(1)}
+ 30%{transform:scale(.55) rotate(-12deg)}
+ 65%{transform:scale(1.25) rotate(8deg)}
+}
+.intro-map{
+ display:flex;align-items:center;gap:22px;width:1250px;min-height:228px;
+ font:400 54px/1.38 Kalam,Geist,sans-serif;color:var(--secondary);letter-spacing:0
+}
+.intro-map span{flex:0 1 max-content;white-space:pre-line;max-width:1040px;transform:rotate(-1deg)}
+.intro-map svg{
+ flex:1;min-width:185px;align-self:flex-start;margin-top:36px;fill:none;stroke:var(--mint);stroke-width:4;
+ stroke-linecap:round;stroke-linejoin:round
+}
+.atlas .loss-view{padding-top:34px}
+.atlas .loss-view h2{margin-bottom:15px}
+.group-9 .leaf span{border-radius:40% 60% 52% 48% / 58% 43% 57% 42%}
+.group-9 .leaf:nth-of-type(even) span{border-radius:58% 42% 45% 55% / 46% 60% 40% 54%}
+.group-9 .reading h3{font-size:27px}
+.group-9 .reading p{max-width:490px;text-wrap:balance}
+.hobby-pages{position:absolute;bottom:0;width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
+.hobby-pages button{display:grid;place-items:center;width:46px;height:46px;color:var(--mint)}
+.hobby-pages button:disabled{opacity:.35}
+
+.intro-line::after{content:"";display:inline-block;height:1em;border-right:.07em solid;vertical-align:-.12em}
+.intro-summary{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.atlas-greeting.compact{top:58px;left:4%;width:92%;text-align:center;font-size:14px;gap:4px}
+.atlas-greeting.compact strong{font-size:24px}
+.atlas-greeting.compact strong span{display:inline;font-size:18px}
+.compact .intro-role{font-size:16px;margin-top:2px}
+.compact .intro-copy{margin-top:12px;min-height:0}
+.atlas-greeting.compact .intro-line{font-size:14px;min-height:2.7em}
+.compact .off-duty-link{font-size:14px;margin:auto;padding:5px;gap:4px}
+.compact .off-duty-link svg{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.intro-line::after{display:none}}
+
+.intro-fallback{display:grid;text-align:left;color:var(--text);font:700 18px/1.2 Manrope,sans-serif}
+.intro-fallback span{font:500 clamp(10px,1.2vw,14px)/1.4 Geist,sans-serif;letter-spacing:0;color:var(--mint)}
+
+.intro-contact{display:block;margin-top:108px}
+.atlas .intro-contact button{
+ color:var(--scene);background:var(--mint);font:700 54px/1.3 Manrope,sans-serif;
+ letter-spacing:-.025em;padding:28px 44px;gap:36px;border-radius:32px
+}
+.atlas .intro-contact button svg{width:52px;height:52px}
+.atlas .intro-contact button:is(:hover,:focus-visible){
+ background:color-mix(in srgb,var(--mint) 85%,var(--text));text-decoration:none
+}
+.contact-buttons{display:flex;align-items:stretch;gap:32px}
+.intro-contact .resume-link{
+ pointer-events:auto;color:var(--text);background:var(--panel);
+ border:3px solid var(--line);border-radius:32px;padding:0 42px;
+ font:700 52px/1.3 Manrope,sans-serif;letter-spacing:-.025em;gap:25px
+}
+.intro-contact .resume-link svg{width:49px;height:49px;color:var(--mint)}
+.atlas .resume-link:is(:hover,:focus-visible){color:var(--mint);border-color:var(--mint);background:var(--panel)}
+.social-links{display:flex;gap:60px;margin-top:20px}
+.social-links a{
+ pointer-events:auto;color:var(--secondary);font:500 43px/1.4 Geist,sans-serif;
+ gap:14px;padding:26px 0
+}
+.social-links a svg{width:43px;height:43px}
+.atlas .social-links a:is(:hover,:focus-visible){background:none;color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+.atlas .intro-contact :is(a,button):focus-visible{outline:5px solid var(--mint);outline-offset:8px}
+.viewport-controls .atlas-footer{
+ display:flex;align-items:center;justify-content:center;
+ left:2.5%;right:2.5%;bottom:env(safe-area-inset-bottom);
+ max-width:none;height:54px;border-top:1px solid color-mix(in srgb,var(--secondary) 22%,transparent);
+ color:var(--secondary);font:400 14px/1.4 Geist,sans-serif;text-align:center
+}
+.atlas-footer .contact-buttons{
+ position:absolute;left:0;bottom:calc(100% + 16px);gap:8px
+}
+.atlas-footer .contact-buttons>*{
+ min-height:42px;font-weight:600;padding:0 13px;border-radius:12px;gap:6px
+}
+.atlas-footer button{color:var(--scene);background:var(--mint)}
+.atlas-footer .resume-link{color:var(--text);background:var(--panel);border:1px solid var(--line)}
+.atlas-footer .contact-buttons svg{width:16px;height:16px}
+@media(max-width:460px){
+ .atlas-footer .contact-buttons svg{display:none}
+ .atlas-footer .contact-buttons>*{font-size:12px;padding:0 8px}
+}
+@media(max-width:355px){
+ .atlas-footer .contact-buttons{gap:4px}
+ .atlas-footer .contact-buttons>*{padding:0 5px}
+ .atlas-footer + .tour-dock button:last-child svg{display:none}
+}
+.atlas .group-9 .reading a{
+ color:var(--route-9);margin:8px auto 0;padding:8px 14px;
+ font:600 16px/1.4 Geist,sans-serif;text-decoration:underline;text-underline-offset:.22em
+}
+.atlas .group-9 .reading a:is(:hover,:focus-visible){
+ background:color-mix(in srgb,var(--route-9) 10%,var(--panel))
+}
+/* Keep actions above the footer and the attribution centered below it. */
+.viewport-controls .atlas-footer + .tour-dock{
+ right:2.5%;bottom:calc(env(safe-area-inset-bottom) + 66px);transform:none;
+ margin:0;box-shadow:none
+}
+@media(max-width:690px),(max-height:580px){
+ .viewport-controls .atlas-footer{height:38px;font-size:12px}
+ .viewport-controls .atlas-footer + .tour-dock{bottom:calc(env(safe-area-inset-bottom) + 46px)}
+ .atlas-footer .contact-buttons{bottom:calc(100% + 12px)}
+}
+/* Keep the actual map in view during automatic navigation. */
+.board[data-travel=true]{will-change:transform,opacity}
+.atlas main[data-moving=true] *{pointer-events:none}
+.board[data-travel=true] .roads :is(.spark,.pulse){visibility:hidden;filter:none}
+.atlas .roads .route-line{stroke-dasharray:100 100;stroke-width:10px;opacity:1}
+.atlas .roads .route-tip{stroke-dasharray:1 99;stroke-width:26px;opacity:1}
+
+/* Keep highlights on the visible node, independent of the button hit area. */
+.atlas .leaf:is(:hover,:focus-visible,[aria-pressed=true]){background:transparent}
+.atlas .leaf b{left:50%;translate:-50% 0;text-align:center}
+.atlas .group-9 .leaf b{
+ top:98px;width:max-content;max-width:133px;padding:0 2px;
+ background:none;white-space:nowrap
+}
+.atlas .group-3 .leaf b{top:99px;width:166px}
+.light .leaf,.light .stages button{--halo-tone:var(--day-color)}
+.light .skill-point{--halo-tone:var(--tone)}
+.light .loss-view .landscape-steps button{--halo-tone:var(--mint)}
+.atlas.light .leaf[data-active=true] span{
+ background:color-mix(in srgb,var(--day-color) 8%,white);
+ color:var(--day-color);border-color:var(--day-color)
+}
+.atlas.light .group-3 .leaf[data-active=true] span{background:white}
+.atlas.light .leaf[data-active=true] span,
+.atlas.light .stages button[aria-pressed=true] span,
+.atlas.light .skill-flow.horizontal :is(.layer-0,.layer-2)[data-current=true] span,
+.atlas.light .skill-flow :is(.layer-1,.layer-3)[data-current=true],
+.atlas.light .skill-flow.vertical .skill-point[data-current=true],
+.atlas.light .loss-view .landscape-steps button.is-active{
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--halo-tone) 18%,transparent),
+            0 3px 23px color-mix(in srgb,var(--halo-tone) 30%,transparent)
+}
+.light .board:not([data-travel=true]) :is(.node,.core):is(:hover,:focus-visible) .node-frame{
+ filter:drop-shadow(0 0 23px color-mix(in srgb,var(--accent) 40%,transparent))
+}
+@media(max-width:849px){
+ .atlas .group-9 .leaf b{font-size:19px;top:100px}
+ .atlas .group-3 .leaf b{font-size:18px}
+}

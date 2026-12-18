@@ -1,12 +1,12 @@
-# Hari.Mind
+# S Hari Sankar’s interactive portfolio
 
 Project context for S Hari Sankar’s interactive engineering portfolio. Start here when editing the preview or handing it to a new designer or developer.
 
 ## Brief
 
-Help a visitor understand what Hari builds, which decisions he makes, and where his experience comes from. The opening screen is a complete, top-down map of a brain. Each section is a place on one continuous canvas. A visitor can inspect the work in any order or take an eight-stop tour without dragging.
+Help a visitor understand what Hari builds, which decisions he makes, and where his experience comes from. The opening screen is a complete, top-down map of a brain. The map stays still until a selection triggers a guided move along the graph. A visitor can inspect the work in any order or take a seven-stop tour without dragging.
 
-**Identity** — Hari.Mind is the name of the interactive view. S Hari Sankar is the person. Backend & AI Engineer is the role. The orbit glyph connects the header and profile. The center opens Engineering approach.
+**Identity** — S Hari Sankar and Backend & AI Engineer lead the introduction and identify the browser tab. The overview has no logo or wordmark. The center opens From problem to release.
 
 **Audience** — Hiring managers need role, experience and résumé access. Engineers need specific technical contributions. Collaborators need contact details. Each should have a short path from the first screen.
 
@@ -20,14 +20,14 @@ Help a visitor understand what Hari builds, which decisions he makes, and where 
 | [Mind maps](mind-maps.md) | Spatial layout, semantic relationships and guided tour |
 | [Writing](writing.md) | Tone, evidence, examples and current section names |
 | [Visual system](visual-system.md) | Colors, typography, sizing and motion |
-| [Implementation](implementation.md) | Frameworks, files, camera math, extension guide and release checks |
+| [Implementation](implementation.md) | Frameworks, files, responsive sizing, extension guide and release checks |
 
 ## Decisions worth preserving
 
 - Keep the full silhouette legible. At rest, only primary paths and the fine brain structure are visible. Secondary relationships appear on demand.
-- Learning sits on the left. Projects, mentoring and certifications sit on the right. Experience is the larger lower-center node, leading to Contact. This grouping is a visual convention.
+- Learning sits on the left. Projects, mentoring and certifications sit on the right. Experience is the larger lower-center node. Contact sits below the introduction. This grouping is a visual convention.
 - Open content in place. Use the loss surface, neural network, learning paths, project branches and packet exchange as working explanations. Avoid popups and a stack of generic cards.
-- Make the graph useful with minimal effort. Support direct selection, automatic camera travel, a compact minimap, keyboard navigation and touch.
+- Make the graph useful with minimal effort. Support direct selection, automatic tour playback, a compact minimap, keyboard navigation and touch.
 - Preserve light and charcoal themes, user-controlled playback, and the separate main portfolio.
 
 ## Reuse

@@ -1,6 +1,6 @@
 # Visual system
 
-A quiet dotted workspace supports a luminous, top-down brain. The silhouette should register before the individual edges. The name is the strongest type, Experience is the largest secondary node, and Contact sits below the brain. Keep the surrounding controls visually secondary.
+A quiet dotted workspace supports a luminous, top-down brain. The silhouette should register before the individual edges. The name is the strongest type, Experience is the largest secondary node, and Contact sits below the introduction on wide screens and in the footer on compact screens. Keep the surrounding controls visually secondary.
 
 ## Palette
 
@@ -17,29 +17,30 @@ The first color column drives node accents and soft brain fields. Route variable
 | 6 | Contact | #96dfd4 | #8cdad0 | #08776f |
 | 7 | School | #a4c4f0 | #a9cbff | #436caa |
 | 8 | Mentoring | #e1b2ce | #e5b4d6 | #9d477b |
+| 9 | Off duty | #c5b4fc | #c5b4fc | #7353a1 |
 
 | Element | Charcoal | Light |
 |---|---|---|
 | Canvas / dots | #23262b / #393e46 | #f4f8fa / #c8d6df |
 | Main text / secondary | #eef5ff / #bdc6cf | #172f40 / #485e70 |
 | Controls / borders | #2b2f36 / #454c55 | #ffffffef / #c1d1dc |
-| Camera trace | #9af4dd | #006b61 |
+| Signal glow | #9af4dd | #006b61 |
 | Minimap fill / outline / links | #323c45 / #566775 / #7b909e | #ebf2f5 / #98b0bf / #7995a6 |
 
 Dark is the initial theme. The header sun or moon toggles it. Store the choice under `hari-mind-theme` in localStorage. Color complements text, icons, geometric shapes, active rings and keyboard focus. Transparent plot hit areas must never cover the numbered points.
 
 ## Type and scale
 
-Geist handles body copy, metadata and controls. Manrope handles the wordmark, headings, name and node labels. Both load through the Google Fonts link in atlas.html. Keep a system fallback. Monospace appears sparingly in packet labels.
+Geist handles body copy, metadata and controls. Manrope handles headings, name and node labels. Both load through the Google Fonts link in atlas.html. Keep a system fallback. Monospace appears sparingly in packet labels.
 
-These are desktop design values before scaling. A graph unit becomes a CSS pixel only at camera scale 1. The controls have a separate viewport scale.
+These are desktop design values before scaling. A graph unit becomes a CSS pixel only at layout scale 1. The controls have a separate viewport scale.
 
 | Element | Size and treatment |
 |---|---|
-| Header wordmark | 21 px, Manrope, bold |
-| Center | 600-unit circle, 79-unit name at 700 weight, 42-unit role, 37-unit link |
-| Regular overview node | 168-unit circle, 74-unit icon, 55-unit label |
-| Experience | 218-unit circle, 99-unit icon, 60-unit label |
+| Compact header name | 18 px, Manrope, bold |
+| Center | 760 × 540 rounded hexagon, 86-unit name at 700 weight, 43-unit role, 39-unit link |
+| Regular overview node | 180-unit frame, 76-unit icon, 54-unit label |
+| Experience | 214-unit octagon, 96-unit icon, 59-unit label |
 | Focused view | 640 × 520 units, typically 36-unit heading, 16-unit caption, 17-unit body |
 | Landscape | 576-unit plot width, 64-unit description row, five controls and playback |
 | Tour bar | 14 px labels, 17 px icons, lower right, with playback next to the primary action |
@@ -49,9 +50,32 @@ These are desktop design values before scaling. A graph unit becomes a CSS pixel
 ## Composition and motion
 
 - Preserve the breathing room around the center and the clear path to Contact. Resize the graph and controls independently. Reserve the lower edge for the tour.
-- Use circular section icons, rounded project squares, diamond credentials and original employer logos. Selection changes the outline, glow and reading area. Keep focused descriptions on the graph.
-- Stable header and bottom controls frame the map. Place Back to overview at top left, theme and links at top right, minimap below them, zoom tools above the lower-right tour bar on desktop. Compact layouts rearrange these controls.
-- A focused section quiets the surrounding network. Keep primary paths visible at rest and reveal secondary lines for the active relationship. Avoid constant motion on every path.
-- Use a short ease-in and ease-out for camera movement. Provide a static path for reduced motion. The reader controls playback. Do not move the reading area as descriptions change.
+- Use rounded squares for learning, diamonds for creative work, a larger octagon for Experience and a circle for Off duty. The profile has a wide hexagonal frame with four connection points. In the detail views, use rounded project squares, diamond credentials and original employer logos. Selection changes the outline, glow and reading area. Keep focused descriptions on the graph.
+- Stable header and bottom controls frame the map. Place Back to map at top left, the theme switch at top right, minimap below it and tour controls above the footer divider at bottom right and the attribution centered underneath. Compact layouts rearrange these controls.
+- Keep a faint network behind focused sections. Zoom in on entry and follow the signal at a constant scale between sections. Zoom out only on return to the map. Keep primary paths visible at rest and reveal secondary lines for the active relationship. Avoid constant motion on every path.
+- Follow the signal through the actual overview graph, fade the overview labels during the initial zoom, then fade details in over 180 ms. Skip travel and fades for reduced motion. The reader controls playback. Do not move the reading area as descriptions change.
 
-[atlas.css](../src/atlas.css) contains the live rules. Scope component styles narrowly. A previous selector for all aside SVGs shrank the loss plot to the toolbar icon size. Keep toolbar selectors under .zoom-tools.
+[atlas.css](../src/atlas.css) contains the live rules. Scope component styles narrowly. A previous selector for all aside SVGs shrank the loss plot to the toolbar icon size.
+
+## Detail views
+
+Use the theme variables in [atlasDetails.css](../src/atlasDetails.css) for additional section visuals. Charcoal and daylight share the same structure. The surface, type, stroke and accent colors change together.
+
+- The skill diagram spans 780 × 520 canvas units on desktop. Center the four columns on a common horizontal axis. Mint circles represent foundations, blue rounded rectangles represent tools and a lilac ring marks Collaboration. Use matching arrow buttons for Projects and Experience. Below 850 CSS pixels the 640 × 520 layout flows downward. Keep the explanatory text outside the paths.
+- Contact uses one horizontal line and three sequential packets. The current packet opens at the center, holds and travels on. Center the packet code and arrow above the message. Omit the repeated protocol row and playback control. Present Email, GitHub, LinkedIn and Chess.com in four equal cards with centered icons and labels.
+- University uses a graduation cap, a neural symbol and a trophy. A small silver medal hangs from the trophy node when selected. Keep the rank in text alongside it.
+
+
+## Contact entry
+
+Pair a filled mint Get in touch button with an outlined Résumé link of equal height. Keep the three unboxed social links below. Use Manrope 700 for the action and Geist 500 for the links. Compact screens group Contact and Résumé above the footer divider. With reduced motion, show the three messages as a static conversation between the endpoints.
+
+## Map annotation
+
+Use Kalam 400 only for the mind map note, with a line break after “built,” and a one-degree tilt. Keep the greeting, name and role in Geist and Manrope. Reserve two lines for the typewriter plus a gap before the note so the contact actions stay in place as phrases change. The looping arrow fills the space after the first line and points to the left hemisphere. Show only spokes and the cortical mesh at rest. On hover or focus, highlight related spokes and run the signal through Profile. Never draw a shortcut between outer nodes.
+
+## Detail selection
+
+In light mode the active outline and soft glow follow the node shape. Keep the surrounding hit area transparent and employer logos on white. Align all five Off duty icons and captions on shared baselines. Stop the connector strokes below the captions.
+
+Place the Off duty shortcut below the social row with extra breathing room. Use a lavender crescent with two mint stars. On hover or keyboard focus, the stars twinkle once in sequence and a hand-drawn underline appears. Keep it still for reduced motion and use the moon icon in compact layouts.

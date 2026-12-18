@@ -1,12 +1,87 @@
-import {useEffect,useState,useRef} from 'react'
+import {useEffect,useState,useRef,useLayoutEffect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Orbit, GraduationCap,Network,BriefcaseBusiness,Layers, Award, Send, ArrowUpRight, ArrowLeft,ArrowRight, Plus, Minus, Scan, Github, Mouse, Play, Pause, X, Users, BookOpen, Cpu, Sun, Moon} from 'lucide-react'
+import {Orbit, GraduationCap,Network,BriefcaseBusiness,Layers, Award, Send, ArrowUpRight, ArrowLeft,ArrowRight, Github, Linkedin, Mail, Play, Pause, X, Users, BookOpen, Cpu, Sun, Moon, MoonStar} from 'lucide-react'
 import {profile as p} from './data/portfolio'
 import {identity,sections} from './data/atlasCopy'
 import AtlasLandscape from './AtlasLandscape'
-import {Branch,Skills} from './AtlasBranches'
-import {measureRoute,useAtlasCamera} from './useAtlasCamera'
+import AtlasNodeShape from './AtlasNodeShape'
+import Skills from './AtlasSkills'
+import {Branch} from './AtlasBranches'
 import './atlas.css'
+import './atlasDetails.css'
+
+// Keep typing updates local so the SVG graph stays untouched.
+const lines=identity.work
+function MoonDoodle(){
+ return <svg className="moon-doodle" viewBox="0 0 74 62" aria-hidden="true"
+  fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.6">
+  <path className="crescent" d="M32 7C16 8 6 20 8 35C10 48 22 57 35 55C46 54 54 46 56 36C44 43 30 37 27 25C25 18 27 12 32 7Z"/>
+  <path d="M14 33Q15 40 21 44" strokeWidth="1.8"/>
+  <path className="twinkle" d="M46 7Q47 17 56 18Q47 19 46 29Q45 19 36 18Q45 17 46 7Z"/>
+  <path className="twinkle" d="M63 22Q63 28 69 29Q63 30 63 36Q62 30 57 29Q62 28 63 22Z"/>
+  <circle cx="61" cy="10" r="1.6" fill="currentColor" stroke="none"/>
+ </svg>
+}
+
+function Greeting({compact=false,onOffDuty,onContact}){
+ const [step,setStep]=useState(0)
+ const [count,setCount]=useState(lines[0].length)
+ const [erasing,erase]=useState(false)
+ const line=lines[step]
+ useEffect(()=>{
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const hold=!erasing&&count===line.length
+  const timer=setTimeout(()=>{
+   if(hold)erase(true)
+   else if(erasing&&count===1){
+    setStep(i=>(i+1)%lines.length)
+    erase(false)
+   }else setCount(n=>n+(erasing?-1:1))
+  },hold?3500:erasing?32:68)
+  return ()=>clearTimeout(timer)
+ },[count,erasing,line])
+ return <div className={compact?"atlas-greeting compact":"atlas-greeting"}>
+  <strong><span>{identity.greeting} </span>{p.name}</strong>
+  <span className="intro-role">{identity.role}</span>
+  <div className="intro-copy">
+   <span className="intro-line" aria-hidden="true">{line.slice(0,count)}</span>
+   <span className="intro-summary">{identity.work.join(' ')}</span>
+  </div>
+  {!compact&&<div className="intro-map"><span>{identity.aside}</span>
+   <svg viewBox="0 0 240 105" aria-hidden="true">
+    <path d="M6 32C42 90 126 94 132 52C137 18 79 39 111 73Q151 112 230 23M195 29L230 23L226 58"/>
+   </svg>
+  </div>}
+  {!compact&&<ContactLinks onOpen={onContact}/>}
+  <button className="off-duty-link" onClick={onOffDuty}>
+   {compact?<MoonStar aria-hidden="true"/>:<MoonDoodle/>}
+   <span>{identity.offDuty}
+    {!compact&&<svg className="ink-stroke" viewBox="0 0 220 12" aria-hidden="true">
+     <path d="M3 9Q95 -3 216 6Q182 5 144 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    </svg>}
+   </span>
+   <ArrowUpRight aria-hidden="true"/>
+  </button>
+ </div>
+}
+
+function ContactActions({onOpen,compact=false}){
+ return <div className="contact-buttons">
+  <button onClick={onOpen}>{compact?'Contact':'Get in touch'} <ArrowRight aria-hidden="true"/></button>
+  <a className="resume-link" href={p.resume}>Résumé <ArrowUpRight aria-hidden="true"/></a>
+ </div>
+}
+
+function ContactLinks({onOpen}){
+ return <section className="intro-contact" aria-label="Contact">
+  <ContactActions onOpen={onOpen}/>
+  <div className="social-links">
+   <a href={'mailto:'+p.email}><Mail/> Email</a>
+   <a href={p.linkedin}><Linkedin/> LinkedIn</a>
+   <a href={p.github}><Github/> GitHub</a>
+  </div>
+ </section>
+}
 
 const nodes=[
  [0,0,Cpu,'#97e2d6'],
@@ -15,29 +90,28 @@ const nodes=[
  [0,661,BriefcaseBusiness,'#ff9589'],
  [690,620,Layers,'#7dcaff'],
  [690,-636,Award,'#f7ce69'],
- [0,1160,Send,'#96dfd4'],
+ [-2000,720,Send,'#96dfd4'],
  [-690,-636,BookOpen,'#a4c4f0'],
- [952,0,Users,'#e1b2ce']
+ [952,0,Users,'#e1b2ce'],
+ [0,-723,MoonStar,'#c5b4fc']
 ].map((geometry,i)=>[sections[i].label,...geometry])
 const titles=sections.map(section=>section.title)
 const captions=sections.map(section=>section.hint)
-const tour=[7,1,2,5,8,4,3,6]
-const edges=[[0,7],[0,1],[0,2],[0,3],[0,4],[0,5],[3,6],[0,8],[7,1],[1,2],[1,3],[1,5],[1,8],[2,3],[5,3],[8,3],[2,4],[1,4],[5,4]]
-const isSpoke=(a,b)=>a===0||b===6
-function curve(a,b){
- const [,x,y]=nodes[a], [,u,v]=nodes[b]
- const controls={
- '7-1':'-908 -515 -992 -289','1-2':'-984 272 -917 530',
- '1-3':'-608 -135 -750 540','1-5':'-543 -657 280 -925',
- '1-8':'-456 -700 456 -556','0-1':'-360 -70 -570 -70',
- '0-7':'-225 -164 -394 -504','0-2':'-347 192 -430 540',
- '0-4':'347 192 430 540','0-5':'225 -164 394 -504',
- '3-6':'0 824 0 1020','0-8':'360 -70 570 -70',
- '2-3':'-871 578 -642 742','5-3':'267 -648 525 648',
- '8-3':'610 365 214 677','0-3':'0 240 0 478',
- '2-4':'-252 296 252 296','1-4':'-554 355 204 268','5-4':'478 -234 482 258'
- }
- return `M${x} ${y} C${controls[a+'-'+b]} ${u} ${v}`
+const tour=[7,1,2,5,8,4,3]
+// Relationships describe meaning. Only Profile spokes supply geometry.
+const relationships=[[7,1],[1,2],[1,3],[1,5],[1,8],[2,3],[5,3],[8,3],[2,4],[1,4],[5,4],[4,3]]
+const handles={
+ 9:[0,-198,0,-506],7:[-225,-164,-394,-504],
+ 1:[-360,-70,-570,-70],2:[-347,192,-430,540],
+ 3:[0,240,0,478],4:[347,192,430,540],
+ 5:[225,-164,394,-504],8:[360,-70,570,-70],
+}
+const spokes=Object.keys(handles).map(Number)
+function spoke(i,inward=false){
+ const [,x,y]=nodes[i]
+ const [ax,ay,bx,by]=handles[i]
+ return inward?`M${x} ${y} C${bx} ${by} ${ax} ${ay} 0 0`
+  :`M0 0 C${ax} ${ay} ${bx} ${by} ${x} ${y}`
 }
 // Paired cortical folds built from connected synapses, with a medial gap.
 const folds=[
@@ -99,7 +173,7 @@ function neighbors(id){
  const [,x,y]=nodes[id]
  const results={}
  nodes.forEach(([,u,v],i)=>{
-  if(i===id)return
+  if(i===id||i===6)return
   const dx=u-x,dy=v-y
   const horizontal=Math.abs(dx)>Math.abs(dy)
   const dir=horizontal?(dx>0?'right':'left'):(dy>0?'down':'up')
@@ -110,20 +184,108 @@ function neighbors(id){
 }
 const arrows={up:'↑',down:'↓',left:'←',right:'→'}
 
-function route(from,to){
- const queue=[[from]],seen=new Set([from])
- for(const path of queue){
- const last=path.at(-1)
- if(last===to)return path
- for(const pair of edges){
- if(!pair.includes(last))continue
- const next=pair.find(n=>n!==last)
- if(!seen.has(next)){seen.add(next);queue.push([...path,next])}
- }
- }
-}
 // The same palette connects each route to its miniature on the map.
 const edgeColor=i=>'var(--route-'+i+')'
+function routePath(from,to){
+ if(from===to)return null
+ if(from===0)return spoke(to)
+ if(to===0)return spoke(from,true)
+ // One path keeps a single speed profile across the junction.
+ return spoke(from,true)+spoke(to).slice(4)
+}
+
+function MapConnections({hover}){
+ const related=relationships.filter(pair=>pair.includes(hover))
+ return spokes.map((i,k)=>{
+  const pair=related.find(edge=>edge.includes(i))
+  const selected=hover===i
+  const lit=selected||hover===0||!!pair
+  const strength=pair?weight(...pair):1
+  const line=spoke(i)
+  // Each related pulse starts at the hovered section and exits through Profile.
+  const motion=pair&&!selected?routePath(hover,i):line
+  return <g key={i} data-weight={strength} className={'wire hub '+(hover===null?'':lit?'lit':'muted')}>
+   <path d={line} stroke={edgeColor(i)}/>
+   {(!selected||!related.length)&&<path className="spark" d="M-9 -6 L6 0 L-9 6" fill="none" stroke={edgeColor(i)}>
+    <animateMotion rotate="auto" path={motion} dur={(6.4/strength)+'s'} begin={-k*.63+'s'} repeatCount="indefinite"/>
+   </path>}
+  </g>
+ })
+}
+
+const mix=(a,b,t)=>a+(b-a)*t
+// Ease only at the ends, with a steady middle speed along the arc.
+function pace(t){
+ const ramp=.22
+ if(t<ramp)return t*t/(2*ramp*(1-ramp))
+ if(t>1-ramp)return 1-pace(1-t)
+ return (t-ramp/2)/(1-ramp)
+}
+const transform=(x,y,scale)=>`translate3d(${x}px,${y}px,0) scale(${scale})`
+
+// Sample the SVG once per navigation. The browser plays the transforms and
+// stroke animations together without React state updates on each frame.
+function animateRoute(board,detail,{homeX,homeY,fit,focusScale,anchor,from,to,back,done}){
+ const line=board.querySelector('.route-line')
+ const length=line?.getTotalLength()??0
+ const duration=back?560:!detail?830:Math.min(1180,640+length*.26)
+ const timing={duration,fill:'both'}
+ const animations=[]
+ const frames=[],trail=[],tip=[]
+ const startScale=detail?focusScale:fit
+ const endScale=back?fit:focusScale
+ const [,destX,destY]=nodes[to]
+ const [,sourceX,sourceY]=nodes[from]
+ const lead=Math.min(.08,100/Math.max(1,length*focusScale))
+ for(let i=0;i<=64;i++){
+  const t=i/64
+  const u=pace(t)
+  const progress=u+lead*Math.sin(Math.PI*u)
+  const magnification=mix(startScale,endScale,u)
+  let dx,dy
+  if(!detail){
+   // Interpolate screen translation and scale with the same clock. The
+   // destination moves straight to its anchor without a second acceleration.
+   dx=mix(homeX,-destX*focusScale,u)
+   dy=mix(homeY,anchor-destY*focusScale,u)
+  }else if(back){
+   dx=mix(-sourceX*focusScale,homeX,u)
+   dy=mix(anchor-sourceY*focusScale,homeY,u)
+  }else{
+   const point=line.getPointAtLength(length*u)
+   dx=-point.x*focusScale
+   dy=anchor-point.y*focusScale
+  }
+  frames.push({transform:transform(dx,dy,magnification)})
+  trail.push({strokeDashoffset:String(100*(1-progress))})
+  tip.push({strokeDashoffset:String(-99*progress)})
+ }
+ // Fade the overview labels before they grow large enough to fill the view.
+ if(!detail||back){
+  const opacity=back?[0,0,1]:[1,0,0]
+  for(const label of board.querySelectorAll('.point,.atlas-greeting')){
+   animations.push(label.animate({opacity},timing))
+  }
+ }
+ const motion=board.animate(frames,timing)
+ animations.push(motion)
+ if(detail){
+  animations.push(detail.firstElementChild.animate([{opacity:1},{opacity:0}],
+   {duration:duration*.23,fill:'forwards',easing:'ease-out'}))
+ }
+ animations.push(board.animate([
+  {opacity:detail ? .2 : 1,offset:0},{opacity:1,offset:.21},
+  {opacity:1,offset:.82},{opacity:back ? 1 : .2,offset:1}
+ ],timing))
+ if(line){
+  animations.push(line.animate(trail,timing))
+  animations.push(board.querySelector('.route-tip').animate(
+   tip,timing))
+ }
+ motion.onfinish=done
+ return ()=>{motion.onfinish=null;animations.forEach(animation=>animation.cancel())}
+}
+
 function Overview({id,go}){
  const [open,toggle]=useState(true)
  const [target,preview]=useState(null)
@@ -134,9 +296,9 @@ function Overview({id,go}){
  </button>
  {open&&<svg viewBox="-1460 -1170 2920 2660" aria-label="Portfolio overview">
  {[-1,1].map(side=><polygon key={side} points={outline.map(([x,y])=>[side*x,y].join(',')).join(' ')} fill="var(--map-fill)" stroke="var(--map-outline)" strokeWidth="20"/>)}
- {edges.filter(([a,b])=>isSpoke(a,b)).map(([a,b])=><path key={b} d={curve(a,b)} stroke={(target??id)===b?edgeColor(b):'var(--map-link)'} strokeWidth="24" fill="none"/>)}
- {nodes.map(([name,x,y],i)=><g key={name} color={edgeColor(i)} tabIndex={0} role="button" aria-label={name} onPointerEnter={()=>preview(i)} onFocus={()=>preview(i)} onBlur={()=>preview(null)} onClick={()=>go(i)} onKeyDown={e=>{if(e.key==='Enter')go(i)}}>
- <circle cx={x} cy={y} r={i===3||i===6?239:295} fill="transparent"/>
+ {spokes.map(b=><path key={b} d={spoke(b)} stroke={target===b||id===b?edgeColor(b):'var(--map-link)'} strokeWidth="24" fill="none"/>)}
+ {nodes.map(([name,x,y],i)=>i!==6&&<g key={name} color={edgeColor(i)} tabIndex={0} role="button" aria-label={name} onPointerEnter={()=>preview(i)} onFocus={()=>preview(i)} onBlur={()=>preview(null)} onClick={()=>go(i)} onKeyDown={e=>{if(e.key==='Enter')go(i)}}>
+ <circle cx={x} cy={y} r={i===3?239:295} fill="transparent"/>
  {(id===i||target===i)&&<circle cx={x} cy={y} r="158" fill="none" stroke="currentColor" strokeWidth="26"/>}
  <circle cx={x} cy={y} r={id===i?101:i===3?94:74} fill="currentColor"/></g>)}
  </svg>}
@@ -146,8 +308,9 @@ const size=()=>[innerWidth,innerHeight]
 function Atlas(){
  const [[w,h],resize]=useState(size)
  const [id,set]=useState(0)
- const [flight,fly]=useState(false)
- const drag=useRef(),paths=useRef({}),surface=useRef(null)
+ const [trip,setTrip]=useState(null)
+ const mapRef=useRef(null)
+ const detailRef=useRef(null)
  const mobile=w<850
  const [light,setLight]=useState(()=>{
   try{return localStorage.getItem('hari-mind-theme')==='light'}catch{return false}
@@ -160,49 +323,79 @@ function Atlas(){
  const [hover,highlight]=useState(null)
  const [loss,show]=useState(false)
  const focused=id!==0||loss
- // Keep controls legible on large displays without tying them to canvas zoom.
+ // Fit the static map and detail views independently of the controls.
  const ui=Math.max(1,Math.min(w/1760,h/1020))
  const availableHeight=Math.max(144,h-(mobile?174:76)*ui)
- const fit=Math.min((w-24)/2760,availableHeight/2360)
+ const roomForIntro=!mobile&&w>=1060&&availableHeight>=565&&w/h>=1.54
+ const fit=Math.min((w-24)/2760,availableHeight/2360,roomForIntro?w/4500:Infinity)
+ const compactIntro=!roomForIntro&&h*.49-1172*fit>196
  const focusScale=Math.min(1.55*ui,(w-22)/(mobile?660:1060),Math.max(145,h-(mobile?264:280*ui))/550)
- const camera=useAtlasCamera({width:w,height:h,fit,focusScale,mobile,ui,focused,id,nodes,onFlight:fly})
+ const homeX=roomForIntro?760*fit:0
+ const homeY=h*.49-174*fit
+ const anchor=h*(mobile ? .5 : .46)
+ const [,nodeX,nodeY]=nodes[id]
+ const mapTransform=focused
+  ?transform(-nodeX*focusScale,anchor-nodeY*focusScale,focusScale)
+  :transform(homeX,homeY,fit)
+ const path=trip&&!trip.back?routePath(id,trip.to):null
  const index=tour.indexOf(id)
+ const offTour=focused&&index<0
+ const lastStop=index===tour.length-1
  useEffect(()=>{
- if(!playing||flight||loss)return
- const timer=setTimeout(()=>{
- if(id===6)play(false)
- next()
- },id===0?250:9000)
- return ()=>clearTimeout(timer)
- })
- function next(){go(tour[index+1]??0)}
- function previous(){go(index<0?6:tour[index-1]??0)}
+  if(!playing||offTour||trip)return
+  const timer=setTimeout(()=>{
+   if(lastStop)play(false)
+   go(tour[index+1]??0)
+  },focused?9000:250)
+  return ()=>clearTimeout(timer)
+ },[playing,offTour,trip,index,lastStop,focused])
+ function next(){
+  if(lastStop)play(false)
+  go(tour[index+1]??0)
+ }
+ function previous(){go(offTour?0:index<0?tour.at(-1):tour[index-1]??0)}
  function profileView(){
   play(false)
   highlight(null)
-  camera.travel(null,0,true,()=>{show(true);set(0)})
+  go(0,true)
  }
  function jump(i){
   play(false)
   if(i===0)profileView()
   else go(i)
  }
- function go(to){
+ function go(to,profile=false){
   highlight(null)
-  const path=id===to?null:measureRoute(route(id,to),edges,paths.current)
-  camera.travel(path,to,false,()=>{show(false);set(to)})
+  const back=to===0&&!profile
+  const changed=to!==id||profile!==loss
+  if(changed&&!trip&&id!==6&&to!==6&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   setTrip({to,profile,back})
+   return
+  }
+  if(trip&&!back)return
+  setTrip(null)
+  show(profile)
+  set(to)
  }
+ useLayoutEffect(()=>{
+  if(!trip)return
+  return animateRoute(mapRef.current,detailRef.current,{
+   homeX,homeY,fit,focusScale,anchor,from:id,to:trip.to,back:trip.back,
+   done(){show(trip.profile);set(trip.to);setTrip(null)}
+  })
+ },[trip,id,homeX,homeY,fit,focusScale,anchor])
  useEffect(()=>{
-  const fit=()=>{camera.stop();resize(size())}
-  window.addEventListener('resize',fit)
-  return ()=>window.removeEventListener('resize',fit)
+  const handleResize=()=>resize(size())
+  window.addEventListener('resize',handleResize)
+  return ()=>window.removeEventListener('resize',handleResize)
  },[])
  useEffect(()=>{
  function keys(e){
  if(e.key==='Escape'){play(false);go(0);return}
- if(flight||e.target.closest("button")&&e.key===" ")return
+ if(trip||id===6)return
+ if(e.target.closest("button")&&e.key===" ")return
  const direction=e.key.slice(5).toLowerCase()
- if(focused&&e.key.startsWith('Arrow')&&neighbors(id)[direction]){
+ if(focused&&id!==6&&e.key.startsWith('Arrow')&&neighbors(id)[direction]){
  e.preventDefault()
  jump(neighbors(id)[direction].i)
  return
@@ -213,79 +406,76 @@ function Atlas(){
  window.addEventListener('keydown',keys)
  return ()=>window.removeEventListener('keydown',keys)
  })
- function zoom(factor){
-  highlight(null)
-  play(false)
-  camera.zoom(factor,()=>go(0))
- }
- useEffect(()=>{
-  const element=surface.current
-  function wheel(event){
-   event.preventDefault()
-   highlight(null)
-   play(false)
-   const unit=event.deltaMode===1?16:event.deltaMode===2?h:1
-   if(event.ctrlKey)zoom(Math.exp(-event.deltaY*.01))
-   else camera.pan(event.deltaX*unit,event.deltaY*unit)
-  }
-  element.addEventListener('wheel',wheel,{passive:false})
-  return ()=>element.removeEventListener('wheel',wheel)
- })
-
  return <div className={light?"atlas light":"atlas dark"}>
- <main ref={surface} onPointerDownCapture={()=>play(false)} className={focused?'focused':'global'}
- onPointerDown={e=>{if(!e.target.closest('button,a')){drag.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId)}}}
- onLostPointerCapture={()=>drag.current=null}
- onPointerMove={e=>{if(drag.current){camera.pan(drag.current[0]-e.clientX,drag.current[1]-e.clientY,true);drag.current=[e.clientX,e.clientY]}}}
- style={{backgroundSize:25*ui+'px '+25*ui+'px'}}>
- <div className="board" ref={camera.board}>
+ <main onPointerDownCapture={()=>play(false)} className={focused&&!trip?.back?'focused':'global'}
+ data-moving={!!trip} style={{backgroundSize:25*ui+'px '+25*ui+'px'}}>
+ {id!==6&&<div className="board graph-layer" ref={mapRef} data-travel={!!trip}
+ aria-hidden={focused||trip?true:undefined} style={{transform:mapTransform,opacity:focused ? .2 : 1}}>
  <svg className="roads" width="1" height="1" overflow="visible">
  <Regions/>
  <g className="cortex"><Cortex/></g>
- {edges.map(([a,b],k)=><g key={k} data-weight={weight(a,b)} data-bridge={!isSpoke(a,b)} className={'wire '+(isSpoke(a,b)?'hub ':'cross ')+(hover===null?'':a===hover||b===hover?'lit':'muted')}>
- <path ref={el=>{paths.current[k]=el}} d={curve(a,b)} stroke={edgeColor(b)}/>
- <path className="spark" d="M-9 -6 L6 0 L-9 6" fill="none" stroke={edgeColor(b)}>
- <animateMotion rotate="auto" path={curve(a,b)} dur={(6.4/weight(a,b))+'s'} begin={-k*.63+'s'} repeatCount="indefinite"/>
- </path></g>)}
- <path ref={camera.trace} style={{display:'none'}} pathLength="1" stroke="var(--travel)" strokeDasharray="1 1" className="trace"/>
- <circle ref={camera.dot} style={{display:'none'}} r="9" fill="var(--travel)"/>
+ <MapConnections hover={hover}/>
+ {focused&&!trip?.back&&nodes.map(([,x,y],i)=>i!==6&&
+  <circle key={'anchor-'+i} cx={x} cy={y} r={i===0?15:10} fill={edgeColor(i)}/>)}
+ {path&&<g className="route-signal" strokeLinecap="round">
+  <path className="route-line" d={path} pathLength="100" stroke={edgeColor(trip.to)}/>
+  <path className="route-tip" d={path} pathLength="100" stroke="var(--text)"/>
+ </g>}
  </svg>
- {nodes.map(([name,x,y,Icon,color],i)=><div className="point" key={name} onPointerEnter={()=>{if(!camera.moving()&&!focused)highlight(i)}} onPointerLeave={()=>{if(!camera.moving())highlight(null)}} data-current={id===i} style={{left:x,top:y,'--c':color,zIndex:i===id?2:1}}>
-
- {i===0&&loss?<div className="branch-view loss-view"><h2>{p.name}</h2><small>{identity.role} · {p.location}</small><h3>{identity.approach}</h3><AtlasLandscape/></div>
- :i===0?<button className="core" onClick={profileView}>
- <Orbit className="profile-mark" strokeWidth={1.6}/><b>{p.name}</b><span>{identity.role}</span><small>{identity.approach} <ArrowUpRight size={42}/></small></button>
- :i===2&&id===2?<Skills go={go} interact={()=>play(false)}/>
- :i===id?<Branch id={id} name={titles[i]} caption={captions[i]} interact={()=>play(false)}/>
- :<button className={i===3?"node experience-node":"node"} aria-label={name+' · '+captions[i]} onFocus={()=>highlight(i)} onBlur={()=>highlight(null)} onClick={()=>go(i)}><Icon/><b>{name}</b></button>}
+ {(!focused||trip?.back)&&roomForIntro&&<Greeting onContact={()=>jump(6)} onOffDuty={()=>jump(9)}/>}
+ {(!focused||trip?.back)&&nodes.map(([name,x,y,Icon,color],i)=>i!==6&&<div className="point" key={name}
+ onPointerEnter={()=>{if(!trip)highlight(i)}} onPointerLeave={()=>highlight(null)}
+ style={{left:x,top:y,'--c':color}}>
+ {i===0?<button className="core" onClick={profileView}>
+ <AtlasNodeShape kind="profile"/>
+ <span className="profile-emblem"><Orbit strokeWidth={1.6}/></span>
+ <b>{identity.prompt}</b>
+ <small>{identity.approach} <ArrowUpRight size={40}/></small>
+ </button>
+ :<button className={i===3?"node experience-node":"node"} aria-label={name+' · '+captions[i]} onFocus={()=>highlight(i)} onBlur={()=>highlight(null)} onClick={()=>go(i)}>
+   <AtlasNodeShape kind={i===3?'career':i===9?'contact':x<0?'learning':'creative'}/>
+   <Icon className="section-icon"/><b>{name}</b>
+ </button>}
  </div>)}
- </div></main>
+ </div>}
+ {focused&&<div key={id} className="board" ref={detailRef} style={{transform:transform(0,anchor,focusScale)}}>
+  <div className="point" style={{'--c':nodes[id][4]}}>
+   {loss?<div className="branch-view loss-view"><h2>{identity.approach}</h2><AtlasLandscape/></div>
+    :id===2?<Skills mobile={mobile} go={go} interact={()=>play(false)}/>
+    :<Branch id={id} name={titles[id]} caption={captions[id]} interact={()=>play(false)}/>}
+  </div>
+ </div>}
+ </main>
  <div className="viewport-controls" style={{width:w/ui,height:h/ui,transform:`scale(${ui})`}}>
- <header>{focused?<button className="exit-focus" aria-label="Back to overview" aria-keyshortcuts="Escape" onClick={()=>{play(false);go(0)}}>
-  <ArrowLeft size={18}/><span>Back to overview</span><kbd>Esc</kbd>
- </button>:<button onClick={()=>{play(false);go(0)}}><Orbit color="#67e8df"/>{identity.brand}</button>}<button className="theme-toggle" onClick={switchTheme} aria-label={light?'Switch to dark mode':'Switch to light mode'} title={light?'Dark mode':'Light mode'}>{light?<Moon size={19}/>:<Sun size={19}/>}</button><a href={p.github} aria-label="GitHub"><Github size={19}/></a><a href={p.resume}>Résumé <ArrowUpRight size={16}/></a></header>
- {focused&&<Overview id={id} go={jump}/>}
- {focused&&!flight&&<div className="directions" role="group" aria-label="Nearby sections">
+ <header>{focused?<button className="exit-focus" aria-label="Back to map" aria-keyshortcuts="Escape" onClick={()=>{play(false);go(0)}}>
+  <ArrowLeft size={18}/><span>Back to map</span><kbd>Esc</kbd>
+ </button>:!roomForIntro&&!compactIntro&&<div className="intro-fallback">{p.name}<span>{identity.role}</span></div>}
+ <button className="theme-toggle" onClick={switchTheme} aria-label={light?'Switch to dark mode':'Switch to light mode'} title={light?'Dark mode':'Light mode'}>{light?<Moon size={19}/>:<Sun size={19}/>}</button></header>
+ {!focused&&compactIntro&&<Greeting compact onOffDuty={()=>jump(9)}/>}
+ {focused&&id!==6&&<Overview id={id} go={jump}/>}
+ {focused&&!trip&&id!==6&&<div className="directions" role="group" aria-label="Nearby sections">
  {Object.entries(neighbors(id)).map(([dir,{i}])=><button className={dir} key={dir} onClick={()=>jump(i)} style={{'--c':nodes[i][4]}}>
  <span>{arrows[dir]}</span>{nodes[i][0]}</button>)}
  </div>}
- <aside className="zoom-tools"><button aria-label="Zoom in" onClick={()=>zoom(1.2)}><Plus/></button><button aria-label="Zoom out" onClick={()=>zoom(1/1.2)}><Minus/></button><button aria-label="Show full brain" onClick={()=>{play(false);go(0)}}><Scan/></button></aside>
- <footer><Mouse size={17}/> {hover===null?"Drag or scroll to explore":captions[hover]}</footer>
- <nav aria-label="Portfolio tour" className="tour-dock">
+ {!focused&&<footer className="atlas-footer">
+  {!roomForIntro&&<ContactActions compact onOpen={()=>jump(6)}/>}
+  <span>© {new Date().getFullYear()} {p.name} · {p.location}</span>
+ </footer>}
+ {id!==6&&<nav aria-label="Portfolio tour" className="tour-dock">
   {focused&&<>
-   <button disabled={!!flight} aria-label="Previous section" onClick={()=>{play(false);previous()}}><ArrowLeft/></button>
+   <button disabled={!!trip} aria-label="Previous section" onClick={()=>{play(false);previous()}}><ArrowLeft/></button>
    <span className="tour-position" aria-live="polite">
-    {!loss&&<small>{String(index+1).padStart(2,'0')} / {String(tour.length).padStart(2,'0')}</small>}
+    {!offTour&&<small>{String(index+1).padStart(2,'0')} / {String(tour.length).padStart(2,'0')}</small>}
     {nodes[id][0]}
    </span>
   </>}
-  {!loss&&<button className="play" aria-label={playing?'Pause automatic tour':'Play automatic tour'} title={playing?'Pause tour':'Auto tour'} onClick={()=>play(!playing)}>
+  {!offTour&&<button className="play" aria-label={playing?'Pause automatic tour':'Play automatic tour'} title={playing?'Pause tour':'Auto tour'} onClick={()=>play(!playing)}>
    {playing?<Pause/>:<Play/>}
   </button>}
-  <button disabled={!!flight} onClick={()=>{play(false);next()}}>
-   {id===0?'Start tour':id===6?'Home':'Next'} <ArrowRight/>
+  <button disabled={!!trip} onClick={()=>{play(false);next()}}>
+   {index<0?'Start tour':lastStop?'Home':'Next'} <ArrowRight/>
   </button>
- </nav>
+ </nav>}
  </div>
  </div>
 }

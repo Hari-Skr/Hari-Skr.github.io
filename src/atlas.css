@@ -1,7 +1,6 @@
 *{box-sizing:border-box}
 body{background:#080e15;color:#eef5ff;font:16px Arial,sans-serif;overflow:hidden}
-main{position:fixed;inset:0;overflow:clip;touch-action:none;user-select:none;cursor:grab;background-image:radial-gradient(#273443 1px,transparent 1px);background-size:24px 24px}
-main:active{cursor:grabbing}
+main{position:fixed;inset:0;overflow:clip;background-image:radial-gradient(#273443 1px,transparent 1px);background-size:24px 24px}
 .board,.point{position:absolute;width:0;height:0}
 .board{top:0;left:50%;transform-origin:0 0}
 
@@ -10,10 +9,6 @@ button,a,header,nav,footer,h3,small,section{display:flex;align-items:center;gap:
 button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none;border:0;background:none;padding:10px;justify-content:center;border-radius:10px}
 button:hover,a:hover,button[aria-pressed=true]{background:#223340;color:#80ffe1}
 button:focus-visible,a:focus-visible{outline:2px solid white}
-.node,.tag,article{position:absolute;transform:translate(-50%,-50%)}
-.node{width:64px;height:64px;color:var(--c);border:1px solid var(--c);border-radius:50%;background:color-mix(in srgb,var(--c) 12%,#09111d);box-shadow:0 0 0 6px #101923,0 0 38px color-mix(in srgb,var(--c) 18%,transparent);transition:scale .2s;transform-origin:0 0}
-.node:hover{scale:1.08}
-.node b{position:absolute;top:78px;color:#edf4ff;font-size:16px;text-shadow:0 2px 4px black}
 h1{font-size:43px;letter-spacing:-2px;line-height:1.15;margin:14px 0 4px}
 strong,h3,article a{color:var(--c)}
 h3,small,section{justify-content:center}
@@ -22,13 +17,11 @@ h2{margin:14px 0;line-height:1.15}
 p{color:#b8c6d6;font-size:16px;margin:16px 0}
 small,footer{font:13px monospace;color:#9baec0}
 section{flex-wrap:wrap;margin-top:15px}
-header,nav,footer,.zoom-tools{position:fixed}
+header,nav,footer{position:fixed}
 header{inset:0 0 auto;padding:14px 3%;background:linear-gradient(#080e15,transparent)}
 header button{font-weight:bold;font-size:18px;margin-right:auto}
-header a:last-child,nav,.zoom-tools{border:1px solid #2a3949;background:#101923;border-radius:16px}
-header a:last-child{padding:10px 16px;font-size:14px}
-.zoom-tools{bottom:28px;right:3%;padding:4px}
-.zoom-tools svg,nav svg{width:19px;height:19px}
+nav{border:1px solid #2a3949;background:#101923;border-radius:16px}
+nav svg{width:19px;height:19px}
 footer{left:3%;bottom:48px}
 nav{bottom:24px;left:50%;transform:translateX(-50%);padding:7px;gap:15px;box-shadow:0 8px 28px #0006}
 nav button:last-child{background:#76eed2;color:#09201d;font-weight:bold;padding:12px 17px}
@@ -36,7 +29,6 @@ nav button:last-child:hover{background:#adffed}
 nav small{white-space:nowrap}
 @media(max-width:800px){
  footer{display:none}
- .zoom-tools{display:flex;bottom:87px;right:10px}
  nav{bottom:12px;gap:8px;font-size:14px}
  header{gap:0;padding:8px}
  header button{font-size:15px}
@@ -45,7 +37,7 @@ nav small{white-space:nowrap}
 main{background-color:#080e15;background-image:radial-gradient(#263445 1px,transparent 1px),radial-gradient(ellipse at center,#15353066,transparent 64%);background-size:25px 25px,100% 100%;background-position:inherit,center}
 .roads{position:absolute;fill:none;pointer-events:none}
 .roads path{stroke-width:2.5;opacity:.55}
-.roads .trace,.roads circle{stroke-width:5;opacity:1;filter:drop-shadow(0 0 10px #74ffdc)}
+.roads circle{stroke-width:5;opacity:1;filter:drop-shadow(0 0 10px #74ffdc)}
 .overview{position:fixed;right:2%;top:76px;background:#0d1723ee;border:1px solid #30404f;border-radius:15px;padding:3px}
 .overview button{font:13px monospace;color:#bcd3e7}
 .overview g{cursor:pointer}
@@ -54,7 +46,6 @@ nav button:disabled{opacity:.55}
  footer{display:none}
  .overview{left:10px;right:auto;top:56px}
  .overview button{font-size:11px;padding:4px 7px}
- .zoom-tools{display:flex;top:57px;right:10px;bottom:auto}
  .choices{position:fixed;bottom:80px;display:flex;width:100%;justify-content:center;gap:4px}
  .choices button{font-size:12px;background:#162434;padding:9px 6px}
  nav{bottom:10px}
@@ -72,14 +63,6 @@ main:before{content:"";position:absolute;inset:0;background:radial-gradient(elli
 .roads .spark{stroke-width:7;opacity:1;filter:drop-shadow(0 0 8px #99fbea)}
 .global .roads path{stroke-width:5}
 .global .roads .spark{stroke-width:10}
-.global .node{width:148px;height:148px;border-width:4px;box-shadow:0 0 0 15px #0b1725,0 0 75px color-mix(in srgb,var(--c) 48%,transparent)}
-.global .node svg{width:74px;height:74px}
-.global .node b{top:111%;font-size:49px;padding:5px 20px;background:#07111dee;border-radius:25px}
-.core{position:absolute;transform:translate(-50%,-50%);width:512px;height:512px;border-radius:50%;background:radial-gradient(circle,#163839,#081b25);box-shadow:0 0 0 18px #08212a,0 0 0 21px #55dab880,0 0 155px #58ffc450;flex-direction:column;border:4px solid #66efcf;color:#8ff9df;gap:19px}
-.core:hover{border-color:white;box-shadow:0 0 150px #70ffdc90}
-.core b{font-size:64px;letter-spacing:-3px;color:white}
-.core span,.core small{font-size:32px}
-.core small{font:29px Arial;color:#a9bfcc}
 @keyframes transfer{to{stroke-dashoffset:-60}}
 .choices{display:flex;position:fixed;bottom:100px;justify-content:center;left:50%;transform:translateX(-50%);gap:6px;flex-wrap:wrap;width:80%;pointer-events:none}
 .choices button{pointer-events:auto;font-size:13px;padding:6px 9px;background:#102632;color:#ace4dd}
@@ -90,11 +73,6 @@ nav{white-space:nowrap}
 @media(max-width:849px){
  .choices{bottom:79px;width:98%;gap:3px}
  .choices button{font-size:11px;padding:5px}
- .global .node b{font-size:66px}
- .global .node{width:202px;height:202px}
- .global .core{width:573px;height:573px}
- .global .core b{font-size:75px}
- .global .core small,.global .core span{font-size:40px}
  .global .cortex{stroke-width:5}
  nav{max-width:98vw;gap:6px}
 }
@@ -105,11 +83,6 @@ nav{white-space:nowrap}
 nav button:last-child{white-space:nowrap}
 @media(max-width:470px){
  nav small{display:none}
- .global .node b{font-size:73px}
- .global .node{width:227px;height:227px}
- .global .core{width:602px;height:602px}
- .global .core span,.global .core small{font-size:44px}
- .global .core b{font-size:82px}
 }
 
 /* Color fields and hierarchy */
@@ -128,21 +101,12 @@ main:before{background:radial-gradient(ellipse 48% 54%,#152d4044,transparent)}
 .cortex g:first-child>polyline{stroke-width:4}
 .roads .cortex circle:not(.pulse){fill:currentColor}
 .roads .wire{transition:opacity .22s}
-.wire.cross{opacity:.42}
 .wire.hub{opacity:.85}
 .wire.muted{opacity:.1}
 .wire.lit{opacity:1}
 .global .wire.lit path{opacity:1;stroke-width:7}
 .global .wire.hub path:first-child{stroke-dasharray:10 12;stroke-linecap:round;stroke-width:4}
 .global .wire .spark{stroke-linecap:round;stroke-linejoin:round;stroke-width:8}
-.global .node{background:radial-gradient(circle at 35% 20%,color-mix(in srgb,var(--c) 24%,#0b1020),#0e1321 85%);border-width:3px;box-shadow:0 0 0 13px #0a101cdc,0 0 0 16px color-mix(in srgb,var(--c) 34%,transparent),0 0 70px color-mix(in srgb,var(--c) 24%,transparent)}
-.global .node svg{stroke-width:1.65}
-.global .node b{top:117%;padding:3px 19px 6px;font-weight:600;letter-spacing:-.035em;line-height:1.15;color:#f4f7ff;background:#0a1020ed}
-.node:is(:hover,:focus-visible) b{color:var(--c)}
-.core{gap:15px;background:radial-gradient(circle at 45% 20%,#193942,#0a1422 78%);border-width:3px}
-.core b{font-weight:600;letter-spacing:-.055em;line-height:1.1}
-.core span{font-weight:500;letter-spacing:-.01em}
-.core small{font-weight:500;margin-top:8px;color:#c0cedf}
 header button{letter-spacing:-.05em;font-size:21px}
 nav{border-radius:22px;box-shadow:0 10px 32px #020711aa}
 nav button:last-child{border-radius:15px;background:#86ead9;letter-spacing:-.015em}
@@ -150,7 +114,6 @@ footer{max-width:27vw;line-height:1.35}
 @media(max-width:849px){
  header button{font-size:17px}
  .choices{max-width:390px}
- .global .node b{letter-spacing:-.04em}
 }
 @media(prefers-reduced-motion:reduce){.roads .wire{transition:none}}
 
@@ -160,9 +123,6 @@ main{background-color:#090f16;background-image:radial-gradient(#1b2833 1px,trans
 .global .cortex{opacity:.43}
 main:not(.global) .roads{opacity:.17}
 
-.global .node b{font-weight:650;letter-spacing:-.025em;font-size:52px}
-.core b{font-weight:700;letter-spacing:-.045em}
-.core{background:radial-gradient(circle at 50% 10%,#18313a,#0c1620 82%);border-color:#93dacc;box-shadow:0 0 0 16px #0b1521,0 0 0 18px #89d5c977,0 0 125px #77cec625}
 .overview{background:#0e1821e8;border-color:#263643;padding:8px 10px;border-radius:19px;backdrop-filter:blur(10px)}
 .overview button{font-size:12px;font-weight:500;padding:5px;min-width:70px}
 .overview button[aria-expanded=true]{width:100%;justify-content:space-between}
@@ -174,7 +134,7 @@ main:not(.global) .roads{opacity:.17}
 .stems path{stroke:var(--c);stroke-width:1.5;opacity:.34}
 .stems .selected{opacity:1;stroke-width:2;stroke-dasharray:6 5;animation:branch-flow 1.2s linear infinite}
 @keyframes branch-flow{to{stroke-dashoffset:55}}
-.leaf,.neuron,.applied,.tools-title{position:absolute;transform:translate(-50%,-50%)}
+.leaf{position:absolute;transform:translate(-50%,-50%)}
 .leaf{width:110px;height:90px;flex-direction:column;gap:9px;padding:0;overflow:visible}
 .leaf:hover,.leaf:focus-visible{background:none}
 .leaf span{display:grid;place-items:center;flex:none;width:63px;height:63px;border:1px solid color-mix(in srgb,var(--c) 56%,#112230);background:#101c29;color:var(--c);border-radius:50%;transition:scale .2s,box-shadow .2s}
@@ -190,47 +150,24 @@ main:not(.global) .roads{opacity:.17}
 .reading h3{font:700 23px/1.25 Manrope,sans-serif;letter-spacing:-.04em;margin:5px 0;color:#f3f7fa}
 .reading p{font-size:16px;line-height:1.48;color:#c5d1db;margin:7px auto;max-width:570px;text-wrap:pretty}
 .reading a,.reading button{color:var(--c);margin:5px auto;width:fit-content}
-.neurons h2{margin-bottom:2px}
-.neuron,.applied{background:#122330;border:1px solid #618e91;color:#e0f4f1;font-weight:500;font-size:16px;white-space:nowrap;padding:12px 17px;border-radius:30px}
-.neuron.row-1{border-radius:12px;border-color:#728eab;background:#152233}
-.neuron[aria-pressed=true]{box-shadow:0 0 25px #70d9bf33;background:#1a403f;border-color:var(--c);color:white}
-.neurons .tools-title{left:50%;top:187px;padding:6px 12px;border-radius:20px;background:#090f16}
-.neurons .stems path{opacity:.54;stroke:#7cadc2}
-.neurons .stems circle{fill:#b3e8fb}
-.neurons .energized path{stroke:#88edce;opacity:1;stroke-width:2.25}
-.neurons .energized circle{fill:white;filter:drop-shadow(0 0 5px #75ffda)}
-.applied{left:50%;top:412px;color:#f3d2ab;border-color:#bb9771;background:#211f20}
-.neurons output{position:absolute;left:0;right:0;top:464px;color:#d3e4eb;font-size:16px}
 @media(max-width:849px){
  .overview{padding:4px 6px}
  .overview button{font-size:10px}
- .global .node b{font-size:67px}
- .branch-view small,.leaf b,.reading p,.neurons output{font-size:18px}
+ .branch-view small,.leaf b,.reading p{font-size:18px}
  .reading{padding:0 6px}
  .reading p{line-height:1.33}
- .neuron{font-size:18px;padding:13px}
 }
 @media(max-width:480px){
- .global .node b{font-size:73px}
- .global .node{width:195px;height:195px}
- .core span,.core small{white-space:nowrap}
  .leaf b{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
  .stems .selected{animation:none}
- .neurons .stems circle{display:none}
  .leaf span{transition:none}
 }
 
 /* Stable viewport controls stay outside the moving graph. */
 .exit-focus{border:1px solid #304453;background:#101c27;border-radius:50%;width:45px;height:45px}
-.focused .point[data-current=false]{visibility:hidden}
 .focused .roads{opacity:.23}
-.global .node{width:168px;height:168px}
-.global .node b{font-size:55px;width:max-content;max-width:510px;line-height:1.12}
-.global .core small{font-size:34px}
-.global .wire.cross[data-weight="2"]:not(.muted){opacity:.64}
-.global .wire.cross[data-weight="3"]:not(.muted){opacity:.94}
 .global .wire[data-weight="3"] path:first-child{stroke-width:7}
 .global .wire .spark,.global .wire.lit .spark{stroke-width:5}
 .directions button{position:fixed;background:#0d1924e6;color:#cbd7e3;font-size:14px;font-weight:500;min-height:40px;border:1px solid #273947;border-radius:28px;padding:8px 14px;gap:8px}
@@ -250,29 +187,6 @@ main:not(.global) .roads{opacity:.17}
 .reading h3{font-size:25px}
 .reading p{font-size:17px;line-height:1.4}
 .reading a{font-weight:600;font-size:17px}
-.stages,.handshake,.contact-actions{display:flex;align-items:center;justify-content:center}
-.stages{margin:50px auto;gap:65px}
-.stages button{position:relative;flex-direction:column;padding:0;gap:14px;background:none;width:155px;font-size:18px}
-.stages span{display:grid;place-items:center;width:92px;height:78px;border:1.5px solid var(--c);border-radius:18px;background:#152436;color:var(--c)}
-.stages button:first-child span{border-radius:50%}
-.stages button:last-child span{border-radius:40% / 16%;box-shadow:inset 0 -9px #22324a}
-.stages button[aria-pressed=true] span{background:color-mix(in srgb,var(--c) 25%,#0a1522);box-shadow:0 0 32px color-mix(in srgb,var(--c) 24%,transparent)}
-.stages button:not(:last-child):after{content:"";position:absolute;left:calc(50% + 52px);top:50%;height:2px;width:116px;background:linear-gradient(90deg,#334756 40%,var(--c) 55%,#334756 70%);background-size:220% 100%;animation:flow-line 2s linear infinite}
-@keyframes flow-line{to{background-position:-220px 0}}
-.learning .reading{top:316px}
-.learning h3{font-size:30px}
-.handshake{margin:53px auto 40px;gap:16px}
-.handshake strong{display:grid;place-items:center;width:82px;height:82px;border:1px solid var(--c);border-radius:50%;background:#11242c;font-size:23px;color:var(--c)}
-.channel{width:395px;display:grid;gap:16px;overflow:hidden}
-.channel span{display:block;position:relative;padding:10px;font-size:17px}
-.channel span:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#8ae5d350,transparent);border-bottom:1px solid #72ddca;animation:packet 3s ease-in-out infinite}
-.channel span:nth-child(2):before{animation-direction:reverse;animation-delay:-1s}
-.channel span:nth-child(3):before{animation-delay:-2s}
-.channel b{color:var(--c);margin-right:10px;font:600 15px monospace}
-@keyframes packet{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.contact-actions{gap:10px;font-size:17px}
-.contact-actions a:first-child{background:var(--c);color:#0d1b23}
-.contact-view>button{margin:18px auto;color:var(--c);font-size:18px}
 .loss-view .hero-landscape{position:relative;inset:auto;display:block;padding:0;border:none;background:none}
 .landscape-heading{display:none}
 .loss-visual{position:relative;width:470px;margin:0 auto}
@@ -302,11 +216,8 @@ main:not(.global) .roads{opacity:.17}
  .directions{bottom:72px;flex-wrap:wrap}
  .directions button,.directions .up,.directions .down{font-size:12px;padding:6px 8px;gap:4px}
  .directions span{font-size:16px}
- .global .node{width:203px;height:203px}
- .global .node b{font-size:72px;max-width:500px}
- .global .core small{font-size:40px}
  .branch-view h2{font-size:40px}
- .branch-view small,.reading p,.leaf b,.stages button,.contact-actions,.channel span,.landscape-steps button{font-size:19px}
+ .branch-view small,.reading p,.leaf b,.landscape-steps button{font-size:19px}
  .reading h3{font-size:28px}
  .reading p{line-height:1.25}
  .reading a{margin:0 auto;padding:5px}
@@ -314,7 +225,6 @@ main:not(.global) .roads{opacity:.17}
  .group-5 .leaf span{width:60px;height:60px}
 }
 @media(prefers-reduced-motion:reduce){
- .channel span:before,.stages button:after{animation:none}
  .terrain-runner{display:none}
 }
 .leaf[aria-pressed=true]{background:none}
@@ -329,12 +239,8 @@ main:not(.global) .roads{opacity:.17}
  .loss-view .landscape-steps{margin-top:68px}
 }
 @media(max-width:540px){
- .global .node b{max-width:465px;white-space:normal}
- .global .core{width:626px;height:626px}
- .global .core b{font-size:81px}
- .global .core span{font-size:48px}
  .branch-view h2{font-size:44px}
- .branch-view small,.reading p,.reading a,.learning b,.contact-actions,.channel span,.neurons output,.terrain-tooltip p{font-size:23px}
+ .branch-view small,.reading p,.reading a,.terrain-tooltip p{font-size:23px}
  .branch-view h3{font-size:31px}
  .branch-view .leaf b{font-size:20px}
  .branch-view .leaf span{width:84px;height:84px}
@@ -342,14 +248,7 @@ main:not(.global) .roads{opacity:.17}
  .branch-view .leaf svg{width:38px;height:38px}
  .reading p{line-height:1.34}
  .reading small{font-size:21px}
- .contact-actions{flex-wrap:wrap;gap:4px}
- .contact-view>button{font-size:24px}
- .neuron{font-size:21px;padding:14px 11px}
- .applied{font-size:22px}
- .neurons output{font-size:20px}
  .landscape-steps button{font-size:19px}
- .stages button{width:165px}
- .stages{gap:57px}
  .directions{max-width:100vw}
  .directions button{min-height:36px}
 }
@@ -364,15 +263,13 @@ main:not(.global) .roads{opacity:.17}
 
 /* Scale fixed controls independently of graph coordinates. */
 .viewport-controls{position:fixed;inset:0 auto auto 0;transform-origin:0 0;pointer-events:none}
-.viewport-controls :is(button,a,.overview,.zoom-tools,nav){pointer-events:auto}
+.viewport-controls :is(button,a,.overview,nav){pointer-events:auto}
 .viewport-controls header{padding-inline:2.2%;background:none}
-.viewport-controls header a{font-size:15px}
 .viewport-controls header button{font-size:21px}
 .viewport-controls nav{bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100% - 18px)}
 .viewport-controls nav small,.viewport-controls footer{font-size:14px}
-.viewport-controls .zoom-tools button{width:41px;height:41px}
 .viewport-controls .overview button{font-size:15px}
-.viewport-controls .zoom-tools svg,.viewport-controls nav svg{width:20px;height:20px}
+.viewport-controls nav svg{width:20px;height:20px}
 @media(min-width:1051px){
  .directions button{font-size:16px;font-weight:600;min-height:44px;padding:8px 15px;color:#eaf2fa;background:#111e2af5;border-color:#395064;box-shadow:0 6px 22px #02071055}
  .directions span{font-size:21px}
@@ -388,9 +285,7 @@ main:not(.global) .roads{opacity:.17}
 }
 @media(max-width:650px){
  .viewport-controls header button{font-size:18px}
- .viewport-controls header a{font-size:14px}
  .viewport-controls .overview button{font-size:12px}
- .viewport-controls .zoom-tools button{width:40px;height:40px}
  .directions button,.directions .up,.directions .down{font-size:13px;padding:6px 9px;min-height:38px}
  .viewport-controls nav{gap:4px;font-size:14px}
  .viewport-controls nav button{padding:10px}
@@ -403,32 +298,12 @@ main:not(.global) .roads{opacity:.17}
 }
 @media(max-height:580px){
  .viewport-controls nav{bottom:5px}
- .viewport-controls .zoom-tools button{height:35px;width:35px}
 }
 
 /* Keep cross-hemisphere associations available on demand. */
-main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true])){opacity:0}
-.global .wire.hub:not(.muted) path:first-child{stroke-width:4.5;stroke-dasharray:5 12;opacity:.86}
-/* The profile shares the orbit glyph with the header. */
-.global .core{
- width:600px;height:600px;gap:18px;
- border:3px solid #83d6c7;
- background:radial-gradient(ellipse at 50% 0%,#1b4047,#0b1925 72%);
- box-shadow:0 0 0 14px #0a1723,0 0 0 17px #7fd9ce70,0 0 96px #68d7c833;
- transition:box-shadow .22s,border-color .22s
-}
-.profile-mark{width:105px;height:105px;color:#87ead5;margin-bottom:4px}
-.global .core b{font-size:79px;line-height:1.1;letter-spacing:-.05em}
-.global .core span{font-size:42px;color:#bcced7;font-weight:450}
-.global .core small{font-size:37px;white-space:nowrap;line-height:1.2;font-weight:600;color:#8ce3cf;gap:6px;margin-top:12px}
-.global .core:is(:hover,:focus-visible){border-color:#bbfff0;box-shadow:0 0 0 14px #143340,0 0 0 17px #87f3d6ba,0 0 125px #69d8c764}
-@media(max-width:849px){
- .global .core{width:652px;height:652px}
- .global .core b{font-size:87px}
- .global .core span{font-size:49px}
- .global .core small{font-size:43px}
-}
-
+.global .wire.hub:not(.muted,.lit) path:first-child{stroke-width:4.5;stroke-dasharray:5 12;opacity:.86}
+.global .wire.hub.lit path:first-child{stroke-width:5;opacity:.95;stroke-dasharray:none}
+.global .wire.hub.lit[data-weight="3"] path:first-child{stroke-width:8}
 /* Give the plot, explanation and controls independent rows. */
 .process{position:relative;width:100%;display:grid;grid-template-rows:auto 64px auto;justify-items:center}
 .process>svg,.plot-hits{width:576px;aspect-ratio:640/330}
@@ -441,7 +316,7 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
 .process .landscape-steps button:last-child{width:40px;font-size:16px}
 .process .terrain-checkpoint text{paint-order:stroke;stroke:#0b141d;stroke-width:5px}
 .process .terrain-runner{fill:#ffce87;filter:drop-shadow(0 0 5px #f9ab41)}
-.viewport-controls header .theme-toggle{margin:0;padding:10px;border-radius:50%}
+.viewport-controls header .theme-toggle{margin:0 0 0 auto;padding:10px;border-radius:50%}
 .viewport-controls nav{gap:7px;padding:5px;font-size:14px;border-radius:18px}
 .viewport-controls nav button{padding:8px}
 .viewport-controls nav button:last-child{font-size:14px;padding:10px 14px;border-radius:13px}
@@ -459,7 +334,6 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
  .loss-view .process{grid-template-rows:auto 75px auto}
 }
 @media(max-width:390px){
- .viewport-controls header a:last-child{padding:9px}
  .viewport-controls header button{font-size:16px}
  .viewport-controls nav{font-size:12px;gap:2px}
  .viewport-controls nav button{padding:7px}
@@ -472,27 +346,23 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
 .light .global .fields{opacity:.95}
 .light .global .cortex{opacity:.66}
 .light .point,.light .directions button{--day-color:color-mix(in srgb,var(--c) 45%,#03223c)}
-.light .global .node{color:var(--day-color);background:white;border-color:var(--day-color);box-shadow:0 0 0 12px #ffffffc2,0 8px 55px #374f6529}
-.light .global .node b{background:#faffffeb;color:var(--ink);text-shadow:none}
-.light .global .core{background:radial-gradient(ellipse at top,#d6f3ee,white 78%);border-color:#35897e;box-shadow:0 0 0 14px #ffffffcc,0 0 0 17px #62a19c,0 0 94px #4b928443}
-.light .core b,.light .reading h3,.light .leaf b,.light .landscape-steps button{color:var(--ink)}
-.light .core span,.light :is(small,footer,p),.light .overview button,.light .neurons output{color:var(--soft)}
-.light .core small,.light .profile-mark,.light .loss-view h3,.light nav .play,.light header button svg,.light .theme-toggle{color:#10695f}
-.light :is(nav,.zoom-tools,.overview,.exit-focus,.directions button),.light header a:last-child{
+.light .reading h3,.light .leaf b,.light .landscape-steps button{color:var(--ink)}
+.light :is(small,footer,p),.light .overview button{color:var(--soft)}
+.light .loss-view h3,.light nav .play,.light header button svg,.light .theme-toggle{color:#10695f}
+.light :is(nav,.overview,.exit-focus,.directions button){
  background:#ffffffef;border-color:#c1d1dc;color:var(--ink);box-shadow:0 4px 16px #344f6412
 }
 .light .directions span{color:var(--day-color)}
 .light button:hover,.light a:hover{background:#e0eeef;color:#114943}
-.light nav button:last-child,.light .contact-actions a:first-child{background:#17695f;color:white}
+.light nav button:last-child{background:#17695f;color:white}
 .light :is(button,a):focus-visible{outline-color:#006d65}
 .light .branch-view:before{background:radial-gradient(ellipse,#f4f8fa 35%,#f4f8fae8 55%,transparent 74%)}
-.light .leaf b,.light .tools-title{background:var(--paper)}
-.light .leaf,.light .stages button{background:none}
-.light .leaf span,.light .stages span,.light .neuron,.light .applied,.light .handshake strong{
+.light .leaf b{background:var(--paper)}
+.light .leaf span{
  color:var(--day-color);background:white;border-color:var(--day-color);box-shadow:0 4px 12px #22394910
 }
-.light .leaf[data-active=true] span,.light .stages button[aria-pressed=true] span,.light .neuron[aria-pressed=true],.light .loss-view .landscape-steps button.is-active{background:#d6efe9;color:#114c45;box-shadow:0 0 0 3px #4696884d}
-.light .leaf[data-active=true] b,.light .reading a,.light .channel b,.light .contact-view>button,.light .stages button[aria-pressed=true]{color:var(--day-color)}
+.light .loss-view .landscape-steps button.is-active{background:#d6efe9;color:#114c45;box-shadow:0 0 0 3px #4696884d}
+.light .leaf[data-active=true] b,.light .reading a{color:var(--day-color)}
 .light .stems{filter:brightness(.6) saturate(1.4)}
 .light .terrain-grid{stroke:#d0dce3}
 .light .terrain-band{stroke:#287d77;fill:#1682720a}
@@ -502,13 +372,7 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
 .light .process .terrain-checkpoint text{fill:#1c3847;stroke:var(--paper)}
 
 /* Career is the final stop inside the brain before the contact channel. */
-.global .experience-node{width:218px;height:218px;border-width:4px}
-.global .experience-node svg{width:99px;height:99px}
-.global .experience-node b{font-size:60px;top:111%}
-@media(max-width:849px){
- .global .experience-node{width:246px;height:246px}
- .global .experience-node b{font-size:74px}
-}
+
 @media(min-width:1051px){
  .viewport-controls .directions .down{bottom:84px}
 }
@@ -516,10 +380,8 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
 .dark main:before{background:radial-gradient(ellipse 52% 62%,#39434b66,transparent)}
 .dark .branch-view:before{background:radial-gradient(ellipse,#23262b 36%,#23262be8 57%,transparent 75%)}
 .dark .global .fields{opacity:.87}
-.dark .global .node{background:radial-gradient(circle at 40% 18%,color-mix(in srgb,var(--c) 22%,#292c32),#20242b 86%);box-shadow:0 0 0 12px #202328ce,0 0 0 15px color-mix(in srgb,var(--c) 32%,transparent),0 0 60px color-mix(in srgb,var(--c) 20%,transparent)}
-.dark .global .node b,.dark .leaf b,.dark .neurons .tools-title{background:#22262df5}
-.dark .global .core{background:radial-gradient(ellipse at 50% 20%,#354c50,#20252c 76%);box-shadow:0 0 0 14px #24282d,0 0 0 17px #88d9ce6b,0 0 102px #80e2d329}
-.dark :is(.overview,.zoom-tools,nav,.exit-focus,.directions button),.dark header a:last-child{background:#2b2f36;border-color:#454c55}
+.dark .leaf b{background:#22262df5}
+.dark :is(.overview,nav,.exit-focus,.directions button){background:#2b2f36;border-color:#454c55}
 .dark :is(footer,small,.overview button){color:#bdc6cf}
 .dark .terrain-grid{stroke:#3c474f}
 .dark .process .terrain-checkpoint text{stroke:#23262b}
@@ -536,17 +398,16 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
  --route-0:#87dfcf;--route-1:#c1baff;--route-2:#83debf;
  --route-3:#ffa797;--route-4:#8ccdfc;--route-5:#f2d18a;
  --route-6:#8cdad0;--route-7:#a9cbff;--route-8:#e5b4d6;
- --travel:#9af4dd;--map-fill:#323c45;--map-outline:#566775;--map-link:#7b909e
+ --signal-glow:#9af4dd;--map-fill:#323c45;--map-outline:#566775;--map-link:#7b909e
 }
 .light{
  --route-0:#15796e;--route-1:#6652a3;--route-2:#167d60;
  --route-3:#b84737;--route-4:#176ba1;--route-5:#96600c;
  --route-6:#08776f;--route-7:#436caa;--route-8:#9d477b;
- --travel:#006b61;--map-fill:#ebf2f5;--map-outline:#98b0bf;--map-link:#7995a6
+ --signal-glow:#006b61;--map-fill:#ebf2f5;--map-outline:#98b0bf;--map-link:#7995a6
 }
-.atlas .roads .spark{filter:drop-shadow(0 0 5px var(--travel))}
-.atlas .roads .trace,.atlas .roads>circle{filter:drop-shadow(0 0 6px var(--travel))}
-.light .roads .spark,.light .roads .trace,.light .roads>circle{filter:none}
+.atlas .roads .spark{filter:drop-shadow(0 0 5px var(--signal-glow))}
+.light .roads .spark{filter:none}
 .light .cortex{filter:brightness(.7) saturate(1.25)}
 .light .global .fields{opacity:.74}
 .dark .global .cortex{opacity:.5}
@@ -555,12 +416,6 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
 .light .roads .cortex .pulse{fill:#14675f;filter:none}
 .light .branch-view .stems{filter:none;color:var(--day-color)}
 .light .branch-view .stems path{stroke:var(--day-color)}
-.light .neurons .stems path{stroke:#66849a}
-.light .neurons .stems circle{fill:#34657e}
-.light .neurons .energized path{stroke:#087461}
-.light .neurons .energized circle{fill:#006a56;filter:none}
-.light .stages button:not(:last-child):after{background-image:linear-gradient(90deg,#aec6d1 40%,var(--day-color) 55%,#aec6d1 70%)}
-.light .channel span:before{border-color:#218276}
 .light .process .terrain-band{stroke:#257b74}
 .light .process .terrain-grid{stroke:#c5d5de}
 
@@ -599,7 +454,6 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
 .viewport-controls .tour-dock button{min-height:38px;min-width:38px}
 .viewport-controls .tour-dock .play{border-radius:12px}
 @media(min-width:850px){
- .viewport-controls .zoom-tools{right:2.2%;bottom:88px}
  .viewport-controls footer{bottom:37px}
 }
 @media(min-width:1051px){
@@ -619,23 +473,14 @@ main .roads .wire[data-bridge=true]:not(.lit):not(:has(>path[data-travel=true]))
  .tour-position{flex-direction:column;gap:1px;align-items:flex-start;padding:0 4px}
  .tour-position small{display:flex;font-size:11px}
  .viewport-controls header .exit-focus span{font-size:0}
- .viewport-controls header .exit-focus span:after{content:"Overview";font-size:14px}
+ .viewport-controls header .exit-focus span:after{content:"Map";font-size:14px}
 }
 @media(max-width:355px){
  .viewport-controls .tour-dock button:first-child:not(.play){min-width:30px;padding:4px}
  .viewport-controls .tour-dock button:last-child{gap:4px;padding:7px}
 }
 
-/* The camera sets the transform and vertical anchor in one frame. */
-.board[data-motion]{will-change:transform}
-.board[data-motion=flight] .point{pointer-events:none}
-.board[data-motion] .roads .spark,.board[data-motion] .cortex .pulse{filter:none}
 @media(prefers-reduced-motion:no-preference){
- .board .point{transition:opacity .18s ease}
- .global .board[data-motion=flight] .point{opacity:.32}
- .focused .board[data-motion=flight] .point{opacity:0}
- .focused .board[data-motion=flight] .roads{opacity:.65}
- .board .branch-view{animation:arrive .22s ease-out}
- .board .roads{transition:opacity .2s ease}
+ .board .branch-view{animation:arrive .18s ease-out}
  @keyframes arrive{from{opacity:0}to{opacity:1}}
 }

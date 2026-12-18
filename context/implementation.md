@@ -9,8 +9,10 @@ The project uses React 19, React DOM 19, Vite 7 with the React plugin, and Lucid
 | [atlas.html](../atlas.html) | Preview document, metadata, fonts and mount point |
 | [vite.config.js](../vite.config.js) | Multi-page build with index.html and atlas.html |
 | [src/atlas.jsx](../src/atlas.jsx) | Node positions, cubic paths, hemisphere fields, tour, minimap and controls |
-| [src/useAtlasCamera.js](../src/useAtlasCamera.js) | Route sampling, camera travel, zoom, drag and wheel smoothing |
-| [src/AtlasBranches.jsx](../src/AtlasBranches.jsx) | Skills, education stages, project and job nodes, credentials, mentoring and contact |
+| [src/AtlasBranches.jsx](../src/AtlasBranches.jsx) | Education stages, project and job nodes, credentials, mentoring and contact |
+| [src/AtlasNodeShape.jsx](../src/AtlasNodeShape.jsx) | Centered SVG outlines for the profile, learning, creative, career and Off duty nodes |
+| [src/AtlasSkills.jsx](../src/AtlasSkills.jsx) | Skill graph, active paths, Collaboration and linked destinations |
+| [src/atlasDetails.css](../src/atlasDetails.css) | Theme materials, packet exchange, skill signals and medal |
 | [src/AtlasLandscape.jsx](../src/AtlasLandscape.jsx) | Preview-specific contour geometry, checkpoints and playback |
 | [src/atlas.css](../src/atlas.css) | Responsive layout, palette, states, motion and both themes |
 | [src/data/atlasCopy.js](../src/data/atlasCopy.js) | Graph-specific editorial copy |
@@ -20,7 +22,7 @@ The main site's HeroLossLandscape, LinearLayerStage and Footer informed the cont
 
 ## Coordinate system
 
-The canvas origin is the profile. Node coordinates are listed in [mind-maps.md](mind-maps.md). The board translates by the negative camera position and scales into the available space. Overview centers on (0, 174) to leave room for the contact path. Focus centers on the selected node. Profile focus and Overview both use ID 0, with the loss flag distinguishing them.
+The canvas origin is the profile. Node coordinates are listed in [mind-maps.md](mind-maps.md). The board fits the available space on load and resize. Overview centers on (−760, 174) with the side introduction and (0, 174) otherwise to leave room for the contact path. Detail views retain the graph behind the selected section at 20% opacity. Contact sits outside the graph. Profile focus and Overview both use ID 0, with the loss flag distinguishing them.
 
 Current responsive calculations use viewport width w and height h in CSS pixels.
 
@@ -28,7 +30,8 @@ Current responsive calculations use viewport width w and height h in CSS pixels.
 const mobile = w < 850
 const ui = Math.max(1, Math.min(w / 1760, h / 1020))
 const availableHeight = Math.max(144, h - (mobile ? 174 : 76) * ui)
-const fit = Math.min((w - 24) / 2760, availableHeight / 2360)
+const roomForIntro = !mobile && w >= 1060 && availableHeight >= 565 && w / h >= 1.54
+const fit = Math.min((w - 24) / 2760, availableHeight / 2360, roomForIntro ? w / 4500 : Infinity)
 const focusScale = Math.min(
   1.55 * ui,
   (w - 22) / (mobile ? 660 : 1060),
@@ -36,30 +39,30 @@ const focusScale = Math.min(
 )
 ~~~
 
-The zoom multiplier applies to fit or focusScale. The controls live outside the board and scale by ui. The first zoom step from home uses 1.06 and reserves clearance below Contact. Later steps use 1.2. Check both layout math and CSS when altering either scale.
+Map and detail views have independent fit scales. Browser zoom remains available.
 
 ## Routing and animation
 
-The stable numeric IDs index geometry, copy and branch data. Edges are directed for signals. Camera routing uses breadth-first search in either direction. The tour order is a separate array. Direction buttons choose the nearest destination per dominant axis with an extra penalty for perpendicular distance.
+The stable numeric IDs index geometry, copy and branch data. Edges are directed for signals. Contact is excluded from spatial navigation and opens directly. The tour order is a separate array. Direction buttons choose the nearest destination per dominant axis with an extra penalty for perpendicular distance.
 
 | Mechanism | Timing |
 |---|---|
-| Zoom and wheel smoothing | 72 ms exponential time constant, retargeted on each input |
-| Camera travel | 620 ms plus 0.37 ms per canvas unit, capped at 1650 ms |
-| Tour dwell | 9 seconds per section |
+| Section transition | 830 ms to enter, 640–1180 ms between sections by path length and 560 ms to return. Join both spokes through Profile into a single timed path for every section pair. Profile itself uses one spoke. Contact and reduced motion skip travel. |
+| Tour dwell | 9 seconds per guided section |
 | Edge pulse | 6.4 seconds divided by weight 1, 2 or 3 |
-| Skill pulse | 2.6 seconds idle, 1.12 seconds highlighted |
+| Skill pulse | 2.4 seconds per highlighted edge |
+| Contact handshake | Three four-second packets per 12-second loop |
 | Landscape | 3 seconds per decision, 940 ms travel or final fade |
 
-An SVG path supplies both the rendered edge and the camera track. The camera caches arc-length samples by SVG element and path data. During motion it updates transforms through refs. Keep frame-by-frame changes out of React state. Ambient SVG pulses pause during travel and resume after settling. Keep the map paths and focus targets derived from the same coordinates. The minimap labels use a fixed grid to avoid resizing. The graph uses native buttons and links, and the minimap uses keyboard-focusable SVG groups.
+Navigation uses the full overview SVG. Sample the selected curve once into 65 synchronized Web Animations keyframes for the board transform, stroke and signal. The view follows slightly behind the signal. Between focused sections both endpoints use focusScale, so only the translation changes. The final transform is also the resting background transform. Zoom only on entry from the overview or return to the map. Manual pan and zoom stay disabled. The minimap labels use a fixed grid to avoid resizing. The graph uses native buttons and links, and the minimap uses keyboard-focusable SVG groups.
 
 ## Extending the graph
 
 1. Reserve a stable ID. Append new entries to sections and node geometry in the same order. Changing the tour alone should never renumber nodes.
 2. Add content to the relevant branch, using shared facts where available. Choose an icon, a compact label, focused heading and accessible hint.
-3. Add an edge and its matching cubic control points. Confirm the destination is reachable. Decide whether it is a primary spoke or an on-demand relationship. Update the map if required.
+3. Add cubic control points to `handles` for the new Profile spoke. Add related section pairs to `relationships` for hover and keyboard focus. Update the map if required.
 4. Assign the new route variable in both themes. Review contrast, collision with adjacent labels and tab order.
-5. If the number of stops changes, update the tour counter, Home condition, previous/next handling and automation. The current design assumes eight guided stops, ending at Contact.
+5. If the number of stops changes, update the tour counter, Home condition, previous/next handling and automation. The current design assumes seven guided stops, ending at Experience.
 6. Update the maps, copy inventory and review cases. Recheck the original page and the preview independently.
 
 ## Local commands
@@ -74,3 +77,12 @@ npm run preview -- --open /atlas.html
 ~~~
 
 Before sharing, verify both build entries, check the [review cases](user-stories.md), confirm public claims and links, and configure access control for the intended audience. Keep this folder out of public assets.
+
+## Personal interests
+
+Off duty is an optional spoke above the profile. Keep it outside the seven tour stops. Add a record to `interests` in `src/data/atlasCopy.js` with a short label, title and detail. Keep at least one entry. The branch groups entries five at a time. Available icon keys are `knight`, `puzzle`, `film`, `science` and `moon`. Omit the icon for a star.
+
+
+## Skills layout
+
+The desktop columns share a vertical midpoint of 265 canvas units. Below 850 CSS pixels, the four layers run down the canvas. Keep the half-widths for desktop and half-heights for mobile in `radii` in sync with the node dimensions in `atlasDetails.css`. The SVG uses those offsets to draw only the visible part of each link. Test hover, keyboard focus and tap on a tool to check all three incoming signals and both destinations.
