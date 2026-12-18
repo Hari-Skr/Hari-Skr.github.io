@@ -97,7 +97,7 @@ const nodes=[
 ].map((geometry,i)=>[sections[i].label,...geometry])
 const titles=sections.map(section=>section.title)
 const captions=sections.map(section=>section.hint)
-const tour=[7,1,2,5,8,4,3]
+const tour=[0,7,1,2,5,8,4,3]
 // Relationships describe meaning. Only Profile spokes supply geometry.
 const relationships=[[7,1],[1,2],[1,3],[1,5],[1,8],[2,3],[5,3],[8,3],[2,4],[1,4],[5,4],[4,3]]
 const handles={
@@ -315,6 +315,9 @@ function Atlas(){
  const [light,setLight]=useState(()=>{
   try{return localStorage.getItem('hari-mind-theme')==='light'}catch{return false}
  })
+ useEffect(()=>{
+  document.querySelector('link[rel="icon"]')?.setAttribute('href',light?'/atlas-icon.svg':'/atlas-icon-dark.svg')
+ },[light])
  function switchTheme(){
   setLight(!light)
   try{localStorage.setItem('hari-mind-theme',light?'dark':'light')}catch{/* Storage may be disabled. */}
@@ -338,22 +341,23 @@ function Atlas(){
   ?transform(-nodeX*focusScale,anchor-nodeY*focusScale,focusScale)
   :transform(homeX,homeY,fit)
  const path=trip&&!trip.back?routePath(id,trip.to):null
- const index=tour.indexOf(id)
+ const index=focused?tour.indexOf(id):-1
  const offTour=focused&&index<0
  const lastStop=index===tour.length-1
  useEffect(()=>{
   if(!playing||offTour||trip)return
-  const timer=setTimeout(()=>{
-   if(lastStop)play(false)
-   go(tour[index+1]??0)
-  },focused?9000:250)
+  const timer=setTimeout(next,focused?9000:250)
   return ()=>clearTimeout(timer)
  },[playing,offTour,trip,index,lastStop,focused])
+ function visitStop(stop){
+  // Profile and the overview share node 0. Only a tour stop opens its detail.
+  go(stop??0,stop===0)
+ }
  function next(){
   if(lastStop)play(false)
-  go(tour[index+1]??0)
+  visitStop(tour[index+1])
  }
- function previous(){go(offTour?0:index<0?tour.at(-1):tour[index-1]??0)}
+ function previous(){visitStop(offTour?undefined:index<0?tour.at(-1):tour[index-1])}
  function profileView(){
   play(false)
   highlight(null)

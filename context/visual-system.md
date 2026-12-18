@@ -27,7 +27,7 @@ The first color column drives node accents and soft brain fields. Route variable
 | Signal glow | #9af4dd | #006b61 |
 | Minimap fill / outline / links | #323c45 / #566775 / #7b909e | #ebf2f5 / #98b0bf / #7995a6 |
 
-Dark is the initial theme. The header sun or moon toggles it. Store the choice under `hari-mind-theme` in localStorage. Color complements text, icons, geometric shapes, active rings and keyboard focus. Transparent plot hit areas must never cover the numbered points.
+Dark is the initial theme. The header sun or moon toggles it. The connected H favicon follows the saved theme, mint on charcoal in dark mode and charcoal on mint in light mode. Store the choice under `hari-mind-theme` in localStorage. Color complements text, icons, geometric shapes, active rings and keyboard focus. Transparent plot hit areas must never cover the numbered points.
 
 ## Type and scale
 

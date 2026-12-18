@@ -62,10 +62,10 @@ Skills has the strongest influence on Projects and Experience. University and Ce
 
 ~~~mermaid
 flowchart LR
- O[Overview] --> S[School] --> U[University] --> K[Skills] --> C[Certifications] --> M[Mentoring] --> P[Projects] --> E[Experience] --> O
+ O[Overview] --> F[Profile] --> S[School] --> U[University] --> K[Skills] --> C[Certifications] --> M[Mentoring] --> P[Projects] --> E[Experience] --> O
 ~~~
 
-Profile and Off duty are available separately. Every pair of outer nodes travels through Profile. Dotted arrows in the relationship diagram describe associations that light up both spokes on hover or focus.
+Profile opens the tour. Off duty is available separately. Every pair of outer nodes travels through Profile. Dotted arrows in the relationship diagram describe associations that light up both spokes on hover or focus.
 
 ## Detail maps
 

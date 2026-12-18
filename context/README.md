@@ -4,7 +4,7 @@ Project context for S Hari Sankar’s interactive engineering portfolio. Start h
 
 ## Brief
 
-Help a visitor understand what Hari builds, which decisions he makes, and where his experience comes from. The opening screen is a complete, top-down map of a brain. The map stays still until a selection triggers a guided move along the graph. A visitor can inspect the work in any order or take a seven-stop tour without dragging.
+Help a visitor understand what Hari builds, which decisions he makes, and where his experience comes from. The opening screen is a complete, top-down map of a brain. The map stays still until a selection triggers a guided move along the graph. A visitor can inspect the work in any order or take a eight-stop tour without dragging.
 
 **Identity** — S Hari Sankar and Backend & AI Engineer lead the introduction and identify the browser tab. The overview has no logo or wordmark. The center opens From problem to release.
 

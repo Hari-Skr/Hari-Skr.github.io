@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "v2": "vite --open /atlas.html",
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint ."
