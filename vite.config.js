@@ -4,5 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: { rollupOptions: { input: ['index.html', 'atlas.html'] } },
   base:"/"
 })
