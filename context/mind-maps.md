@@ -34,7 +34,7 @@ Solid lines are the resting structure. Dashed lines are additional relationships
 ~~~mermaid
 flowchart TD
  P((S Hari Sankar)) --> S[School]
- P --> H[Side quests]
+ H[Side quests]
  P --> U[University]
  P --> K[Skills]
  P --> E[Experience]
@@ -62,10 +62,12 @@ Skills has the strongest influence on Projects and Experience. University and Ce
 
 ~~~mermaid
 flowchart LR
- O[Overview] --> F[Profile] --> S[School] --> U[University] --> K[Skills] --> C[Certifications] --> M[Mentoring] --> P[Projects] --> E[Experience] --> O
+ O[Overview] --> F[Profile] --> S[School] --> U[University] --> K[Skills] --> C[Certifications] --> M[Mentoring] --> P[Projects] --> E[Experience] --> Q{Where to next?}
+ Q --> H[Side quests]
+ Q --> T[Contact]
 ~~~
 
-Profile opens the tour. Side quests is available separately. Every pair of outer nodes travels through Profile. Dotted arrows in the relationship diagram describe associations that light up both spokes on hover or focus.
+Profile opens the tour. After Experience, the tour stops at a choice between Side quests and Contact. Side quests zooms in from its independent node, the introduction or the final choice. It opens on Chess. Travel between professional nodes passes through Profile. Dotted arrows in the relationship diagram describe associations that light up both spokes on hover or focus.
 
 ## Detail maps
 

@@ -2,10 +2,9 @@
   "name": "S Hari Sankar",
   "role": "Backend & AI Engineer",
   "location": "Trivandrum, India",
+  "locationMapLabel": "Open in Google Maps in a new tab",
   "locationJoke": {
-    "image": "detectives.jpg",
-    "line": "അതെ, സാധനം കയ്യിലുണ്ടേ!",
-    "transliteration": "athe sadhanam kayilundee 😄"
+    "line": "അതെ, സാധനം കയ്യിലുണ്ടേ! 😄"
   },
   "email": "harisankar.builds@gmail.com",
   "resume": "https://rxresu.me/harisankar.builds/hari-sankar-ai-engineer",

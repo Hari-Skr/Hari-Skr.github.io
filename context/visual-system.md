@@ -50,9 +50,9 @@ These are desktop design values before scaling. A graph unit becomes a CSS pixel
 ## Composition and motion
 
 - Preserve the breathing room around the center and the clear path to Contact. Resize the graph and controls independently. Reserve the lower edge for the tour.
-- Use rounded squares for learning, diamonds for creative work, a larger octagon for Experience and a circle for Side quests. The profile has a wide hexagonal frame with four connection points. In the detail views, use rounded project squares, diamond credentials and original employer logos. Selection changes the outline, glow and reading area. Keep focused descriptions on the graph.
+- Use rounded squares for learning, diamonds for creative work, a larger octagon for Experience and an upright rounded hexagon of similar size for Side quests. The profile has a wide hexagonal frame with left, right and bottom connection points. In the detail views, use rounded project squares, diamond credentials and original employer logos. Selection changes the outline, glow and reading area. Keep focused descriptions on the graph.
 - Stable header and bottom controls frame the map. Place Back to map at top left, the theme switch at top right, minimap below it and tour controls above the footer divider at bottom right and the attribution centered underneath. Compact layouts rearrange these controls.
-- Keep Trivandrum beneath the name and role in the introduction on both homepages. A pin, dotted underline and pointer icon identify the interactive location. Leave the location out of both footers.
+- Keep Trivandrum beneath the name and role on both homepages. Mark the Google Maps link with a pin, dotted underline and outward arrow. Show the Malayalam line and emoji together beside the link, or below it on narrow screens, without a background panel. Leave the location out of both footers.
 - Keep a faint network behind focused sections. Zoom in on entry and follow the signal at a constant scale between sections. Zoom out only on return to the map. Keep primary paths visible at rest and reveal secondary lines for the active relationship. Avoid constant motion on every path.
 - Follow the signal through the overview graph. Fade surrounding labels first and keep the selected node visible as the detail starts to appear during the final 38% of the initial zoom. Skip travel and fades for reduced motion. The reader controls playback. Do not move the reading area as descriptions change.
 
@@ -80,8 +80,14 @@ Use Kalam 400 for the map note. On wide screens break the line after “built,�
 
 ## Detail selection
 
-In light mode the active outline and soft glow follow the node shape. Keep the surrounding hit area transparent and employer logos on white. Arrange the six Side quests in a wheel around a moon. Use a thicker outer arc and an accent outline for the selected sector. On wide screens, place details in the wider left column and the wheel on the right. Fit covers to the available height, pair the Road Rash and Gaming reactions when space permits, and keep the details below the wheel on portrait phones. Use poster art for Entertainment and round channel avatars for YouTube.
+In light mode the active outline and soft glow follow the node shape. Keep the surrounding hit area transparent and employer logos on white. Arrange the six Side quests in a wheel around a moon. Use a thicker outer arc and an accent outline for the selected sector. On wide screens, place details in the wider left column and the wheel on the right. Fit covers to the available height, keep all five games in one selectable row, and keep the details below the wheel on portrait phones. Use poster art for Screen time and round channel avatars for YouTube.
 
-Keep the Entertainment heading and category controls in place when the poster grid changes. Mark the selected category with a solid fill and the movie collection with a lighter outline and count. The movie and game favourites pair a cover with a personal note. Keep the GIF still by default under reduced motion.
+Use the regular map camera and focused graph behind Side quests. Fade the reader and wheel in together at the end of the zoom. Tint the wheel rings with the selected interest’s accent.
+
+Keep the My watch history heading and category controls in place when the poster grid changes. Mark the selected category with a solid fill and the movie collection with a lighter outline and count. Align the posters with the left edge of the featured cover. Keep gaps close to one text line’s font size and let the images fill their columns. Give landscape stills a separate row below the portrait artwork. The movie and game favourites pair a cover with a personal note. Keep the GIF still by default under reduced motion.
+
+Place the YouTube meme directly below the introduction, before the channel list. Give each channel its own row. Align category headings with the first channel in each group on wide screens and move them above the links on narrow screens.
+
+Keep the Gaming reaction below the introduction and leave room under the covers for a stable selection note. Give the reaction image and Malayalam caption more space in Chess, Puzzles and Sleep. Stack them on narrow screens, with the Chess.com link below the caption.
 
 Place the Side quests shortcut below the social row with extra breathing room. Use a lavender crescent with two mint stars. On hover or keyboard focus, the stars twinkle once in sequence and a hand-drawn underline appears. Keep it still for reduced motion and use the moon icon in compact layouts.

@@ -44,11 +44,13 @@ Map and detail views have independent fit scales. Browser zoom remains available
 
 ## Routing and animation
 
-The stable numeric IDs index geometry, copy and branch data. Edges are directed for signals. Contact is excluded from spatial navigation and opens directly. The tour order is a separate array. Direction buttons choose the nearest destination per dominant axis with an extra penalty for perpendicular distance.
+The stable numeric IDs index geometry, copy and branch data. Edges are directed for signals. Contact and the completion screen open directly. Side quests uses the same map zoom as Profile and the other nodes. It has no connecting path and stays outside directional navigation. The tour order is a separate array. Direction buttons choose the nearest destination per dominant axis with an extra penalty for perpendicular distance.
 
 | Mechanism | Timing |
 |---|---|
-| Section transition | 830 ms to enter, 260 ms for Shift + arrow jumps, 640–1180 ms for other trips between sections by path length and 560 ms to return. Join both spokes through Profile into a single timed path for every section pair. Profile itself uses one spoke. Contact and reduced motion skip travel. |
+| Section transition | 830 ms to enter, 260 ms for Shift + arrow jumps, 640–1180 ms for other trips between sections by path length and 560 ms to return. Join both spokes through Profile into a single timed path for every section pair. Profile itself uses one spoke. Side quests zooms from the overview or the completion screen and returns to the overview. Reduced motion skips travel. |
+| Standalone pages | Fade the outgoing view over 320 ms on entry or return. The completion screen animates the tour markers. Changing a wheel selection reveals its contents over 260 ms. |
+| Theme switch | Reveal the new palette from top to bottom over 380 ms, including the viewport controls. Pause moving map signals through both snapshots and coalesce repeated clicks into the latest requested palette. |
 | Tour dwell | 9 seconds per guided section |
 | Edge pulse | 6.4 seconds divided by weight 1, 2 or 3 |
 | Skill pulse | 2.4 seconds per highlighted edge |
@@ -57,7 +59,9 @@ The stable numeric IDs index geometry, copy and branch data. Edges are directed 
 
 Navigation uses 65 synchronized Web Animations keyframes. Entry and return interpolate the logarithm of the scale while the selected node moves directly between its overview position and the detail anchor. Between sections the signal follows the exact SVG path at constant map scale. The camera averages nearby samples to soften sharp turns through Profile. The route cache stores graph coordinates keyed by the SVG path, so changes to the viewport only require new screen transforms. Each trip keeps its original start time.
 
-The route signal has its own SVG. The main SVG pauses its ambient pulses during travel and while a section is open. The incoming detail fades in during the last part of the move and stays inert until arrival. Manual pan and zoom stay disabled. The minimap labels use a fixed grid to avoid resizing. The graph uses native buttons and links, and the minimap uses keyboard-focusable SVG groups.
+Standalone pages and the theme switch use the document View Transition API. React commits the change between snapshots. Browsers without this API still show the wheel and completion screen entrances and switch palettes immediately. Reduced motion skips both the snapshots and entrance animations.
+
+The route signal has its own SVG. The live SVG and mobile cache share the same 2640 × 2112 view box. The main SVG pauses its ambient pulses during travel and while a section is open. The incoming detail fades in during the last part of the move and stays inert until arrival. Manual pan and zoom stay disabled. The minimap labels use a fixed grid to avoid resizing. The graph uses native buttons and links, and the minimap uses keyboard-focusable SVG groups.
 
 ### Mobile rendering
 
@@ -71,7 +75,7 @@ Atlas selects the layer at the start of each trip and restores the live SVG on a
 2. Add content to the relevant branch, using shared facts where available. Choose an icon, a compact label, focused heading and accessible hint.
 3. Add cubic control points to `handles` for the new Profile spoke. Add related section pairs to `relationships` for hover and keyboard focus. Update the map if required.
 4. Assign the new route variable in both themes. Review contrast, collision with adjacent labels and tab order.
-5. If the number of stops changes, update the tour counter, Home condition, previous/next handling and automation. The current design has eight guided stops, ending at Experience.
+5. If the number of stops changes, update the tour counter, Finish tour condition, previous/next handling and automation. The current design has eight guided stops. After Experience, manual and automatic playback open the same completion screen with choices for Side quests and Contact.
 6. Update the maps, copy inventory and review cases. Recheck the original page and the preview independently.
 
 ## Local commands
@@ -91,7 +95,7 @@ Before sharing, verify both build entries, check the [review cases](user-stories
 
 ## Personal interests
 
-Side quests is an optional spoke above Profile, outside the guided tour. [AtlasSideQuests.jsx](../src/AtlasSideQuests.jsx) builds the wheel from [interests.json](../src/content/atlas/interests.json) and opens the first entry. Each interest has a label, title, icon and optional detail. Entertainment uses a library of titles, YouTube uses channel groups and Chess gets its profile URL from the identity file. See the [library guide](../src/content/README.md#side-quests-library) for adding titles. The reader scrolls independently on wide screens. On portrait phones the wheel and reader scroll together.
+Side quests is a standalone node above Profile. It has no spoke, minimap entry or tour controls. [AtlasSideQuests.jsx](../src/AtlasSideQuests.jsx) builds the wheel from [interests.json](../src/content/atlas/interests.json) and opens the first entry, Chess. Each interest has a label, title, icon and optional detail. Screen time uses a library of titles, YouTube uses channel groups and Chess gets its profile URL from the identity file. See the [library guide](../src/content/README.md#side-quests-library) for adding titles. The reader scrolls independently on wide screens. On portrait phones the wheel and reader scroll together.
 
 
 ## Skills layout

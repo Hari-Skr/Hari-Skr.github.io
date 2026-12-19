@@ -1,11 +1,25 @@
 [
   {
-    "label": "Entertainment",
+    "label": "Chess",
+    "icon": "knight",
+    "title": "Two moves ahead",
+    "linkLabel": "View my Chess.com profile",
+    "detail": "I usually see the best move just after I’ve made a different one.",
+    "meme": {
+      "image": "phone.jpg",
+      "alt": "A man trying to explain himself over the phone",
+      "setup": "Explaining my queen sacrifice to a friend.",
+      "line": "ത്യാഗമൊന്നുമല്ലടാ, കൈ തട്ടിയതാ."
+    }
+  },
+  {
+    "label": "Screen time",
     "icon": "film",
-    "title": "Entertainment",
+    "title": "My watch history",
     "library": [
       {
         "label": "Movies",
+        "summary": "One evening for a Nolan film. One week for the explanations.",
         "feature": {
           "name": "The Dark Knight",
           "image": "the-dark-knight.jpg",
@@ -44,12 +58,25 @@
               { "name": "Oblivion", "image": "oblivion.jpg" },
               { "name": "Edge of Tomorrow", "image": "edge-of-tomorrow.jpg" }
             ]
+          },
+          {
+            "label": "Mollywood",
+            "placeholder": "This list deserves a shelf of its own. I’m still putting it together.",
+            "items": []
+          },
+          {
+            "label": "Bollywood",
+            "items": [
+              { "name": "12th Fail", "image": "12th-fail.jpg", "caption": "My favourite Indian film", "favourite": true },
+              { "name": "Dhurandhar", "image": "dhurandhar.jpg", "caption": "Another favourite", "favourite": true },
+              { "name": "Dhurandhar: The Revenge", "image": "dhurandhar-revenge.jpg", "caption": "Another favourite", "favourite": true }
+            ]
           }
-        ],
-        "aside": "And the list goes on…"
+        ]
       },
       {
         "label": "Anime",
+        "summary": "Vampires, demons and an elf who takes her time.",
         "feature": {
           "name": "Castlevania",
           "image": "castlevania.jpg",
@@ -74,32 +101,34 @@
       },
       {
         "label": "Series",
+        "summary": "I finished every series here. I’m still catching up on sleep.",
         "feature": {
           "name": "Supernatural",
           "image": "supernatural.jpg",
           "caption": "My all-time favourite series",
           "detail": "I finished it in a month. The first few notes of “Carry On Wayward Son” still put me right back in the Impala."
         },
-        "placeholder": "I’m between shows.",
-        "items": [
-          { "name": "The Big Bang Theory", "image": "big-bang-theory.jpg", "caption": "Favourite comedy. Finished this one in a month too.", "favourite": true },
-          { "name": "Brooklyn Nine-Nine", "image": "brooklyn-nine-nine.jpg" },
-          { "name": "The Boys", "image": "the-boys.jpg" },
-          { "name": "Dark Matter", "image": "dark-matter.jpg", "wide": true, "caption": "Apple TV+ · 2024" },
-          { "name": "Loki", "image": "loki.jpg", "caption": "Marvel favourite", "favourite": true }
+        "collections": [
+          {
+            "label": "Drama & sci-fi",
+            "items": [
+              { "name": "Dark Matter", "image": "dark-matter-2024.jpg", "caption": "Apple TV+ · 2024" },
+              { "name": "The Good Doctor", "image": "the-good-doctor.jpg", "caption": "A drama I really enjoyed" },
+              { "name": "The Boys", "image": "the-boys.jpg" },
+              { "name": "Loki", "image": "loki.jpg", "caption": "Marvel favourite", "favourite": true }
+            ]
+          },
+          {
+            "label": "Comedy",
+            "items": [
+              { "name": "The Big Bang Theory", "image": "big-bang-theory.jpg", "caption": "My favourite. Finished in a month.", "favourite": true },
+              { "name": "Modern Family", "image": "modern-family.jpg" },
+              { "name": "How I Met Your Mother", "image": "how-i-met-your-mother.jpg" },
+              { "name": "Brooklyn Nine-Nine", "image": "brooklyn-nine-nine.jpg" },
+              { "name": "Marimayam", "image": "marimayam.jpg", "caption": "My favourite Malayalam show", "favourite": true }
+            ]
+          }
         ]
-      },
-      {
-        "label": "Malayalam",
-        "feature": {
-          "name": "Marimayam",
-          "image": "marimayam.jpg",
-          "caption": "My favourite Malayalam show",
-          "detail": "Some days it’s satire. Other days I’m pretty sure I’ve been to that exact office."
-        },
-        "heading": "Malayalam cinema",
-        "placeholder": "This list deserves a shelf of its own. I’m still putting it together.",
-        "items": []
       }
     ]
   },
@@ -166,7 +195,7 @@
         "label": "San Andreas",
         "image": "san-andreas.jpg",
         "caption": "The 3D era",
-        "detail": "I can forget a password I set yesterday and still remember HESOYAM."
+        "detail": "How do I still remember the cheat codes but forget the controls?"
       },
       {
         "name": "GTA: Vice City",
@@ -179,6 +208,7 @@
         "name": "Road Rash",
         "label": "Road Rash",
         "image": "road-rash.jpg",
+        "narrow": true,
         "caption": "A throwback",
         "detail": "I slow down so the other riders can catch up. It’s hard to kick them from that far away."
       }
@@ -188,19 +218,6 @@
       "alt": "Manavalan takes off his sunglasses to reveal tears",
       "setup": "Me turning off cheats to see how good I really am.",
       "line": "ആ കോഡ് ഒന്നു കൂടി പറഞ്ഞേ…"
-    }
-  },
-  {
-    "label": "Chess",
-    "icon": "knight",
-    "title": "Two moves ahead",
-    "linkLabel": "View my Chess.com profile",
-    "detail": "I usually see the best move just after I’ve made a different one.",
-    "meme": {
-      "image": "phone.jpg",
-      "alt": "A man trying to explain himself over the phone",
-      "setup": "Explaining my queen sacrifice to a friend.",
-      "line": "ത്യാഗമൊന്നുമല്ലടാ, കൈ തട്ടിയതാ."
     }
   },
   {

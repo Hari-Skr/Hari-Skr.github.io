@@ -2,10 +2,11 @@
   --accent: var(--lilac);
   --rule: color-mix(in srgb, var(--line) 55%, transparent);
   position: absolute;
-  top: 46vh;
+  left: 50%;
+  top: 51%;
   transform: translate(-50%, -50%);
-  width: min(72em, calc(94vw - 380px));
-  height: min(40em, calc(100dvh - 154px));
+  width: min(72em, 90vw);
+  height: min(42em, calc(100dvh - 134px));
   container-type: size;
   display: grid;
   grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
@@ -17,27 +18,31 @@
   color: var(--text);
   isolation: isolate;
 }
-.side-quests::before {
-  content: "";
+.quest-layer {
   position: absolute;
-  inset: -15%;
-  background: radial-gradient(ellipse, var(--scene) 32%, transparent 74%);
-  z-index: -1;
-  pointer-events: none;
+  inset: 0;
 }
 .side-quests [data-icon="youtube"] {--accent:var(--coral)}
 .side-quests :is([data-icon="film"], [data-icon="puzzle"]) {--accent:var(--blue)}
 .side-quests :is([data-icon="knight"], [data-icon="gaming"]) {--accent:var(--mint)}
+.quest-node[data-icon="moon"] {--accent:var(--lilac)}
 
 .quest-wheel {
   grid-area: wheel;
   position: relative;
-  width: min(100%, 32em, calc(100vh - 200px));
+  width: min(100%, 32em, 100cqh);
   justify-self: center;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   container-type: inline-size;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--scene) 88%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent),
+    0 0 0 1.25em color-mix(in srgb, var(--accent) 4%, transparent),
+    0 0 0 calc(1.25em + 1px) color-mix(in srgb, var(--accent) 16%, transparent),
+    0 1.6em 4em #0a142433;
 }
 .quest-wheel > svg {
   position: absolute;
@@ -119,6 +124,15 @@
 }
 .quest-reader:focus-visible {outline:2px solid var(--mint);outline-offset:2px;border-radius:10px}
 .quest-reader[data-icon="film"] {height:100%}
+.quest-reader[data-icon="film"] .quest-story {
+  max-width: 34em;
+  margin-inline: auto;
+}
+.quest-reader[data-icon="film"] .quest-story > [aria-live] p {
+  font-size: .92em;
+  margin-top: .4em;
+  text-wrap: balance;
+}
 .quest-story h3 {
   display: block;
   margin: 0;
@@ -128,7 +142,7 @@
 }
 .quest-story p {
   color: var(--secondary);
-  margin: .56em 0 0;
+  margin: .72em 0 0;
   font: inherit;
   text-wrap: pretty;
 }
@@ -137,7 +151,7 @@
   place-items: center;
   width: 5em;
   aspect-ratio: 1;
-  margin: 0 0 1.45em;
+  margin: .55em 0 1.8em .45em;
   border-radius: 50%;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 8%, var(--scene));
@@ -146,35 +160,53 @@
 }
 .quest-channels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
-  gap: 0 1em;
+  margin-top: 1.4em;
+}
+.quest-group {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 1.25em;
+  align-items: start;
+}
+.quest-group + .quest-group {
+  border-top: 1px solid var(--rule);
+  margin-top: .55em;
+  padding-top: .55em;
 }
 .quest-group h4 {
   display: flex;
   align-items: center;
-  gap: 1em;
+  min-height: 3.95em;
   font-size: .75em;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: var(--secondary);
-  margin: 1.3em 0 .4em;
+  text-wrap: balance;
+  color: var(--accent);
+  margin: 0;
 }
-.quest-group h4::after {content:"";height:1px;flex:1;background:var(--rule)}
 .quest-group ul {list-style:none;padding:0;margin:0}
 .quest-group a {
   justify-content: flex-start;
-  min-height: 2.6em;
-  gap: .55em;
-  font-size: .94em;
-  padding: .2em .5em .2em 0;
+  min-height: 3.05em;
+  gap: .9em;
+  font-size: .97em;
+  padding: .35em .6em;
   font-weight: 550;
   overflow-wrap: anywhere;
 }
-.quest-group img {width:2em;height:2em;border-radius:50%;flex:none}
-.quest-group a > svg {margin-left:auto;color:var(--secondary);flex:none}
+.quest-group img {width:2.15em;height:2.15em;border-radius:50%;flex:none}
+.quest-group a > svg {margin-left:auto;color:var(--secondary);flex:none;width:1em;height:1em}
 .atlas .quest-group a:is(:hover,:focus-visible) {
   color: var(--text);
   background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.quest-group a:is(:hover,:focus-visible) svg {color:var(--accent)}
+@container (max-width: 27em) {
+  .quest-group {grid-template-columns:1fr;gap:.35em}
+  .quest-group h4 {min-height:0}
+  .quest-group + .quest-group {padding-top:.85em}
+  .quest-group a {padding-inline:.1em}
 }
 
 .quest-filters, .quest-collections {
@@ -183,6 +215,14 @@
   align-items: center;
   gap: .2em;
   margin: .85em 0 1.15em;
+}
+.quest-filters {
+  width: fit-content;
+  max-width: 100%;
+  padding: .2em;
+  border-radius: 2em;
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
 .quest-filters button, .quest-collections button {
   color: var(--secondary);
@@ -201,6 +241,12 @@
 }
 .quest-collections {margin:1em 0 .7em;gap:.45em}
 .quest-collections button {border-radius:.65em;font-size:.83em;padding:.55em .75em}
+.quest-collections:has(button:nth-child(6)) {gap:.18em}
+.quest-collections:has(button:nth-child(6)) button {
+  gap: .35em;
+  padding-inline: .45em;
+  font-size: .8em;
+}
 .quest-collections span {
   font-size: .88em;
   font-variant-numeric: tabular-nums;
@@ -224,14 +270,25 @@
   gap: 1.15em;
   margin: 1em 0;
 }
-.quest-covers {position:relative}
-.quest-covers img, .quest-posters img {
+.quest-covers {position:relative;isolation:isolate}
+.quest-covers::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  z-index: -1;
+  background: var(--art) center/cover;
+  filter: blur(1.2em);
+  opacity: .55;
+}
+.quest-covers img, .quest-posters img, .quest-stills img {
   width: 100%;
   display: block;
   aspect-ratio: 2/3;
   object-fit: cover;
   border-radius: .6em;
-  box-shadow: 0 3px 9px #0d18252e;
+  box-shadow: 0 4px 12px #0d182530;
+  outline: 1px solid #ffffff24;
+  outline-offset: -1px;
 }
 .quest-covers img {box-shadow:0 6px 18px #0d18253b}
 .quest-covers:has(img + img) {aspect-ratio:2/3}
@@ -257,35 +314,52 @@
   font: 750 1.34em/1.2 Manrope, system-ui, sans-serif;
   letter-spacing: -.035em;
 }
+.quest-feature h4 {font-size:1.52em}
 .quest-library p {font-size:.92em}
-.quest-library h4 + .quest-posters {margin-top:.85em}
-.quest-library .quest-aside {font:1.02em Kalam,Geist,sans-serif;transform:rotate(-1deg)}
-.quest-posters {
+.quest-feature p {max-width:45ch;text-wrap:pretty;line-height:1.5}
+.quest-posters, .quest-stills {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .8em;
+  gap: 1.3em .9em;
   margin: 0 0 .85em;
   padding: 0;
 }
-.quest-posters[data-count="4"]:not(:has([data-wide=true])) {grid-template-columns:repeat(4,minmax(0,1fr))}
-.quest-posters[data-count="2"]:not(:has([data-wide=true])) {grid-template-columns:repeat(2,minmax(0,1fr));max-width:20em}
-.quest-posters li {display:flex;flex-direction:column;gap:.4em;min-width:0}
-.quest-posters b {font-size:.86em;line-height:1.24;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
-.quest-posters span {font-size:.77em;line-height:1.28;color:var(--secondary)}
-.quest-posters span svg {color:var(--route-5);vertical-align:-.06em;margin-right:.35em}
-.quest-posters li[data-wide=true] {grid-column:span 2}
-.quest-posters li[data-wide=true] img {aspect-ratio:16/9}
-.quest-posters [data-wide=true] + li:not([data-wide=true]) img {aspect-ratio:.87;object-position:50% 65%}
-.quest-reaction, .quest-throwback {
-  margin: 1.1em 0 .2em;
+.quest-posters {
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, var(--poster-width, 1fr)));
+  justify-content: start;
+}
+.quest-posters[data-count="4"] {--columns:4}
+.quest-posters[data-count="5"] {--columns:5}
+.quest-posters[data-count="2"] {--columns:2;max-width:20em}
+.quest-posters li {display:flex;flex-direction:column;gap:.48em;min-width:0}
+:is(.quest-posters, .quest-stills) b {
+  display: block;
+  font-size: .84em;
+  line-height: 1.24;
+  font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:is(.quest-posters, .quest-stills) span {
+  display: block;
+  margin-top: .3em;
+  font-size: .75em;
+  line-height: 1.32;
+  color: var(--secondary);
+}
+:is(.quest-posters, .quest-stills) span svg {color:var(--route-5);vertical-align:-.06em;margin-right:.35em}
+.quest-stills {margin:1.1em 0 .25em}
+.quest-stills li {display:flex;gap:1.1em;align-items:center}
+.quest-stills img {width:min(42%, 9em);aspect-ratio:16/9}
+.quest-reaction {
+  margin: 1.55em 0 .2em;
   display: flex;
   align-items: center;
-  gap: 1em;
+  gap: 1.4em;
   font-size: .9em;
   line-height: 1.35;
 }
-.quest-reaction p, .quest-throwback p {font-size:1em;margin:.28em 0 0}
+.quest-reaction p {font-size:1em;margin:.5em 0 0}
 .quest-reaction button {
   flex: none;
   position: relative;
@@ -305,56 +379,77 @@
   padding: .4em;
   border-radius: 50%;
 }
-.quest-throwback {
-  padding: .8em 1em;
-  border-radius: .8em;
-  background: color-mix(in srgb, var(--route-5) 9%, var(--scene));
-}
-.quest-throwback img {flex:none;width:3.6em;border-radius:.3em;box-shadow:0 2px 6px #0003;transform:rotate(-6deg)}
-.quest-throwback b {display:flex;align-items:center;gap:.42em;color:var(--route-5);font-size:1.1em}
 .quest-meme {
   display: flex;
   align-items: center;
-  gap: 1em;
-  margin: 1.5em 0 .5em;
+  gap: 1.4em;
+  margin: 1.55em 0 .3em .2em;
   font-size: .92em;
   color: var(--secondary);
 }
 .quest-meme img {
   display: block;
   flex: none;
-  width: min(33%, 9em);
+  width: min(26%, 9.5em, 22cqh);
+  border: .2em solid var(--panel);
   border-radius: .6em;
   box-shadow: 0 4px 12px #10182024;
   transform: rotate(-2deg);
 }
 .quest-meme figcaption {text-wrap:pretty}
 .quest-meme [lang="ml"] {
-  display: block;
-  color: var(--text);
+  display: table;
+  margin-top: .65em;
+  padding: .44em .88em;
+  border-radius: .9em .9em .9em .12em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--scene));
   font: 650 1.04em/1.65 "Noto Sans Malayalam", "Kartika", sans-serif;
-  margin-top: .5em;
+}
+/* Give the reaction the lead in the shorter, single-story quests. */
+.quest-reader:is([data-icon="knight"], [data-icon="puzzle"], [data-icon="moon"]) .quest-meme {
+  margin: 2.6em .4em .8em;
+  gap: 2em;
+  font-size: 1.02em;
+}
+.quest-reader[data-icon="puzzle"] .quest-meme img {width:min(46%, 20em, 50cqh);aspect-ratio:4/3}
+.quest-reader[data-icon="moon"] .quest-meme img {width:min(41%, 16em, 38cqh);aspect-ratio:1}
+.quest-reader[data-icon="knight"] .quest-meme img {width:min(47%, 20em, 52cqh);aspect-ratio:16/9}
+.quest-reader[data-icon="youtube"] .quest-meme img {aspect-ratio:1920/1616}
+.quest-reader[data-icon="gaming"] .quest-meme {margin-block:1.65em 2.2em}
+.quest-reader[data-icon="gaming"] .quest-meme img {
+  width: min(26%, 8.5em, 21cqh);
+  aspect-ratio: 2895/3264;
+  transform: rotate(-4deg);
+}
+@container (max-width: 32em) {
+  .quest-collections:has(button:nth-child(6)) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quest-posters[data-count="5"] {--columns:3}
+}
+@container (max-width: 24em) {
+  .quest-collections:has(button:nth-child(6)) {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container (max-width: 340px) {
   .quest-collections {display:grid;grid-template-columns:1fr 1fr}
 }
 @container (max-width: 390px) {
   .quest-filters, .quest-collections {justify-content:space-between;gap:0}
+  .quest-filters {width:100%}
   .quest-filters button, .quest-collections button {font-size:clamp(12px, 4cqw, 14px);padding:.68em .5em}
   .quest-feature {gap:.85em}
   .quest-library h4 {font-size:1.18em}
-  .quest-posters[data-count="4"]:not(:has([data-wide=true])) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quest-posters[data-count="4"] {--columns:2}
   .quest-posters span {font-size:.8em}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .quest-posters img, .quest-covers img {transition:translate .2s,rotate .2s}
-  .quest-posters li:hover img {translate:0 -.22em;rotate:-1.5deg}
+  .quest-posters img, .quest-covers img, .quest-stills img {transition:translate .2s,rotate .2s}
+  :is(.quest-posters, .quest-stills) li:hover img {translate:0 -.22em;rotate:-1.5deg}
   .quest-covers:hover img:first-child:not(:only-child) {translate:7% 4%;rotate:4deg}
 }
 
 .atlas .quest-profile {
-  margin-top: 1.4em;
-  padding: .8em 1em;
+  margin-top: 2.65em;
+  padding: 1em 1.2em;
   border: 1px solid color-mix(in srgb, var(--mint) 45%, var(--scene));
   border-radius: 16px;
   background: color-mix(in srgb, var(--mint) 6%, var(--scene));
@@ -365,6 +460,7 @@
 }
 .quest-piece {
   display: grid;
+  flex: none;
   place-items: center;
   width: 3.6em;
   aspect-ratio: 1;
@@ -375,19 +471,87 @@
 .quest-profile > svg {margin-left:auto}
 .atlas .quest-profile:is(:hover,:focus-visible) {border-color:var(--mint);background:var(--panel)}
 @media(prefers-reduced-motion:no-preference) {
+  .quest-filters button, .quest-collections button {transition:background-color .16s,color .16s}
   .quest-sector, .quest-rim {transition:fill .15s,stroke .15s,opacity .15s,stroke-width .15s}
+  .quest-wheel {transition:box-shadow .32s}
+  .quest-feature, .game-note, .quest-posters, .quest-stills {animation:arrive 210ms ease-out}
+  .quest-profile > svg {transition:translate .18s ease}
+  .quest-profile:is(:hover,:focus-visible) > svg {translate:.15em -.15em}
 }
 
-.quest-reader[data-icon="gaming"] .quest-notes {display:grid;gap:1em;margin-top:1em}
-.quest-reader[data-icon="gaming"] .quest-notes > * {margin:0}
-@container (min-width: 30em) {
-  .quest-notes {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .quest-throwback {padding:.7em .8em}
-  .quest-reader[data-icon="gaming"] .quest-notes > * {font-size:.86em;gap:.8em;line-height:1.35}
-  .quest-reader[data-icon="gaming"] .quest-meme img {width:37%}
+.game-covers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: clamp(10px, 3.3cqw, 26px);
+  padding: 0 .28em;
+  align-items: start;
+}
+.atlas .game-covers button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: .7em;
+  padding: 0;
+  border-radius: .6em;
+  color: var(--secondary);
+  background: none;
+  font-size: .83em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.game-covers img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: .6em;
+  box-shadow: 0 .22em .75em #0b121f36;
+}
+.game-covers img[data-narrow=true] {object-fit:contain;background:#191928}
+.atlas .game-covers button[aria-pressed=true] {color:var(--mint)}
+.game-covers button[aria-pressed=true] img {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.atlas .game-covers button:focus-visible {outline:2px dashed var(--text);outline-offset:6px}
+.game-note {margin-top:2em;min-height:7.5em}
+.game-note > span {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  color: var(--route-5);
+  font-weight: 600;
+  font-size: .84em;
+}
+.game-note h4 {
+  margin: .28em 0 0;
+  font: 750 1.32em/1.24 Manrope, system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+.game-note p {margin-top:.55em;font-size:.96em}
+@container (max-width: 28em) {
+  .quest-reader[data-icon] .quest-meme {gap:1em;margin-inline:.15em;font-size:.94em}
+  .quest-reader:is([data-icon="knight"], [data-icon="puzzle"], [data-icon="moon"]) .quest-meme {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5em;
+    margin-top: 1.8em;
+  }
+  .quest-reader:is([data-icon="knight"], [data-icon="puzzle"], [data-icon="moon"]) .quest-meme img {
+    width: min(82%, 16em);
+    align-self: center;
+  }
+  .quest-reader[data-icon="moon"] .quest-meme img {width:min(70%, 12em)}
+  .atlas .quest-profile {margin-top:1.8em;gap:.8em;padding:.85em}
+  .game-covers span {display:none}
+  .game-note {min-height:9.5em}
+  .game-note h4 {font-size:1.2em}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .game-covers img {transition:transform .16s ease}
+  .game-covers button[aria-pressed=true] img {transform:translateY(-.2em)}
 }
 
-/* Size artwork against the height left by the tour controls. */
 @media (min-width:681px), (orientation:landscape) {
   .quest-feature {
     grid-template-columns: min(24%, 6.5em, max(4em, 15cqh)) minmax(0, 1fr);
@@ -395,21 +559,25 @@
   }
   .quest-filters {margin:.55em 0 .85em}
   .quest-collections {margin:.7em 0}
+  /* The gutter belongs to the grid. The images fill their tracks. */
   .quest-posters {
+    --poster-width: clamp(4.5em, 16cqh, 7em);
     margin-bottom: .65em;
-    gap: .7em 1em;
   }
-  .quest-posters li {gap:.3em;align-items:center;text-align:center}
-  .quest-posters img {width:min(100%, 7em, max(4.5em, 16cqh))}
-  .quest-reaction {margin-top:.7em}
-  .quest-emblem {margin-bottom:1em}
-  .quest-meme {margin-top:1em}
-  .quest-meme img {max-width:25cqh}
-  .quest-posters:has([data-wide=true]) img {
-    width:min(100%, 4.5em, max(3.5em, 11cqh));
+  .quest-posters:has(+ .quest-stills) {--poster-width:clamp(4.5em, 15.5cqh, 6.55em)}
+  .quest-library:has(.quest-stills) .quest-feature {
+    grid-template-columns: min(22%, 6em, 15cqh) minmax(0, 1fr);
   }
-  .quest-posters li[data-wide=true] img {width:min(100%,10em,23cqh)}
-  .quest-posters [data-wide=true] + li img {width:min(100%,4.9em,11.25cqh)}
+  @container (min-height: 41em) {
+    @container (min-width: 32em) {
+      .quest-filters {margin:.7em 0 1.15em}
+      .quest-feature {gap:1.5em;margin:1.15em 0 1.35em}
+      .quest-library:has(.quest-collections) .quest-feature {
+        grid-template-columns: min(24%, 6.8em, 16cqh) minmax(0, 1fr);
+      }
+      .quest-collections {margin:1.1em 0 .95em}
+    }
+  }
 }
 
 /* Reserve room for captions and reactions on shorter screens. */
@@ -419,57 +587,49 @@
   .quest-story h3 {font-size:1.65em}
   .quest-filters, .quest-collections {margin:.4em 0}
   .quest-story p {margin-top:.35em}
-  .quest-group h4 {margin-top:.7em}
-  .quest-posters img {width:min(100%,5.8em)}
+  .quest-channels {margin-top:.75em}
+  .quest-group a {min-height:2.8em;padding-block:.25em}
+  .quest-group + .quest-group {margin-top:.35em;padding-top:.35em}
+  .quest-posters {--poster-width:5.8em}
+  .quest-stills img {width:min(40%, 7em)}
+  .quest-reaction {margin-top:.75em}
   .quest-reaction button {width:5em}
-  .quest-reader[data-icon="gaming"] .quest-notes {margin-top:.6em;gap:.65em}
-}
-@container (max-width: 30em) {
-  .quest-reader[data-icon="gaming"] .quest-posters img {width:min(100%,5em)}
-  .quest-reader[data-icon="gaming"] .quest-posters li {align-items:center;text-align:center}
-  .quest-reader[data-icon="gaming"] .quest-feature {grid-template-columns:5em minmax(0, 1fr)}
-  .quest-reader[data-icon="gaming"] .quest-meme img {width:5.5em}
-  .quest-throwback {padding:.5em .75em}
-  .quest-throwback img {width:2.9em}
-}
-
-@media(min-width:1051px) and (max-width:1250px) {
-  .side-quests {width:calc(100vw - 360px);left:-26px;gap:3%}
+  .quest-emblem {margin-bottom:1em}
+  .quest-reader[data-icon="gaming"] .quest-meme {margin:.75em 0 1.15em}
+  .game-note {margin-top:1em}
 }
 @media(max-width:1050px) {
   .side-quests {
-    --top: 92px;
-    --bottom: 136px;
-    top: var(--top);
-    transform: translateX(-50%);
+    top: calc(50% + 22px);
     width: 94vw;
-    height: calc(100dvh - var(--top) - var(--bottom));
+    height: min(44em, calc(100dvh - 98px));
     gap: 2%;
     font-size: 15px;
   }
-  .side-quests[data-expanded=true] {--top:278px}
-  .quest-wheel {width:min(100%, calc(100dvh - var(--top) - var(--bottom)))}
   .quest-group a, .quest-filters button, .quest-collections button {min-height:44px}
-}
-@media(max-width:849px) {
-  .side-quests {--top:104px;--bottom:124px}
-  .side-quests[data-expanded=true] {--top:188px}
-}
-@media(max-height:580px) and (max-width:1050px) {
-  .side-quests, .side-quests[data-expanded=true] {--top:54px;--bottom:114px}
 }
 @media(max-width:680px) and (orientation:portrait) {
   .side-quests {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    top: 58px;
+    transform: translateX(-50%);
+    height: calc(100dvh - 58px - env(safe-area-inset-bottom));
+    gap: 10px;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
-  .quest-wheel {flex:none;width:min(100%, 320px, max(290px, 37dvh))}
+  .quest-wheel {
+    flex: none;
+    width: min(100%, 320px, max(290px, 37dvh));
+    box-shadow: 0 0 0 1px var(--rule), 0 .8em 1.8em #0a142426;
+  }
   .quest-reader[data-icon="film"] {height:auto}
-  .side-quests::before {inset:0}
+  .quest-filters {margin:1em 0 1.45em}
+  .quest-collections {margin:1.5em 0 1.15em}
+  .quest-feature {margin-bottom:1.65em}
+  .quest-posters {--poster-width:1fr;gap:1.35em .85em}
   .quest-reader {
     width: min(100%, 460px);
     flex: none;
@@ -479,7 +639,4 @@
   }
   .quest-story h3 {font-size:23px}
   .quest-emblem {display:none}
-}
-@media(max-width:400px) and (min-height:581px) {
-  .side-quests {--bottom:164px}
 }

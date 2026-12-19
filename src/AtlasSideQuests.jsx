@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef, useState} from 'react'
+import {useEffect, useId, useLayoutEffect, useRef, useState} from 'react'
 import {
   ArrowUpRight, Clapperboard, Film, Flag, Gamepad2, MoonStar,
   Pause, Play, Puzzle, Star, Youtube,
@@ -28,14 +28,18 @@ function arc(radius, reverse = false) {
 const sector = `M${arc(235)} L${arc(106, true)} Z`
 const rim = `M${arc(242)}`
 
-function QuestWheel({active, choose, readerId, reveal, children}) {
+function QuestWheel({active, choose, readerId, reveal, moving, children}) {
   const previewTimer = useRef(null)
+  const wheel = useRef(null)
+  useLayoutEffect(() => {
+    if (!moving) wheel.current.querySelector('[aria-pressed="true"]')?.focus({preventScroll: true})
+  }, [moving])
   function cancelPreview() {
     clearTimeout(previewTimer.current)
   }
   useEffect(() => cancelPreview, [])
 
-  return <div className="quest-wheel">
+  return <div className="quest-wheel" data-icon={interests[active].icon} ref={wheel}>
     <div className="quest-hub">{children}<h2>{sections[9].title}</h2></div>
     <svg viewBox="-250 -250 500 500" role="group" aria-label={sections[9].label}>
       <circle r="99" className="quest-dial" aria-hidden="true"/>
@@ -100,24 +104,28 @@ function ChannelGroup({group}) {
 function Favourite({feature}) {
   const {name, image, caption, detail, companion} = feature
   return <div className="quest-feature">
-    <div className="quest-covers">
+    <div className="quest-covers" style={{'--art': `url("/side-quests/${image}")`}}>
       {companion && <img src={'/side-quests/' + companion.image} alt={companion.name}/>}
       <img src={'/side-quests/' + image} alt=""/>
     </div>
     <div>
       <span><Star size={14} fill="currentColor" aria-hidden="true"/>{caption}</span>
       <h4>{name}</h4>
-      <p>{detail}</p>
+      {detail && <p>{detail}</p>}
     </div>
   </div>
 }
 
-function Posters({items}) {
-  return <ul className="quest-posters" data-count={items.length}>
-    {items.map(({name, image, wide, caption, favourite}) => <li key={name} data-wide={wide}>
+function Posters({items, wide = false}) {
+  const covers = items.filter(item => Boolean(item.wide) === wide)
+  if (!covers.length) return null
+  return <ul className={wide ? 'quest-stills' : 'quest-posters'} data-count={covers.length}>
+    {covers.map(({name, image, caption, favourite}) => <li key={name}>
       {image ? <img src={'/side-quests/' + image} alt="" loading="lazy"/> : <Film aria-hidden="true"/>}
-      <b>{name}</b>
-      {caption && <span>{favourite && <Star size={12} fill="currentColor" aria-hidden="true"/>}{caption}</span>}
+      <div>
+        <b>{name}</b>
+        {caption && <span>{favourite && <Star size={12} fill="currentColor" aria-hidden="true"/>}{caption}</span>}
+      </div>
     </li>)}
   </ul>
 }
@@ -154,18 +162,20 @@ function Games({games, label, selected, select}) {
   const Mark = game.favourite ? Star : Flag
   return <div className="quest-games">
     <div className="game-covers" role="group" aria-label={label}>
-      {games.map(({name, image, label}, index) => <button key={name} type="button"
+      {games.map(({name, image, label, narrow}, index) => <button key={name} type="button"
         aria-label={name} aria-pressed={selected === index}
         onFocus={() => select(index)} onClick={() => select(index)}
         onPointerEnter={event => {if (event.pointerType === 'mouse') select(index)}}>
-        <img src={'/side-quests/' + image} alt=""/>
+        <img src={'/side-quests/' + image} data-narrow={narrow} alt=""/>
         <span>{label}</span>
       </button>)}
     </div>
-    <div className="game-note" aria-live="polite" aria-atomic="true">
-      <span><Mark size={15} fill={game.favourite ? 'currentColor' : 'none'} aria-hidden="true"/>{game.caption}</span>
-      <h4>{game.name}</h4>
-      <p>{game.detail}</p>
+    <div aria-live="polite" aria-atomic="true">
+      <div className="game-note" key={game.name}>
+        <span><Mark size={15} fill={game.favourite ? 'currentColor' : 'none'} aria-hidden="true"/>{game.caption}</span>
+        <h4>{game.name}</h4>
+        <p>{game.detail}</p>
+      </div>
     </div>
   </div>
 }
@@ -174,36 +184,48 @@ function Selector({options, title, selected, select, showCounts = false}) {
   return <div className={showCounts ? 'quest-collections' : 'quest-filters'} role="group" aria-label={title}>
     {options.map(({label, items}, index) => <button key={label} type="button"
       aria-pressed={index === selected} onClick={() => select(index)}>
-      {label}{showCounts && <span>{items.length}</span>}
+      {label}{showCounts && items.length > 0 && <span>{items.length}</span>}
     </button>)}
   </div>
 }
 
 function Library({entry, collection, selectCollection}) {
-  const {label, heading, feature, collections, items, placeholder, reaction, aside} = entry
-  const posters = collections ? collections[collection].items : items
+  const {label, feature, collections, reaction} = entry
+  const group = collections?.[collection] ?? entry
+  const {items: posters, placeholder} = group
   return <div className="quest-library">
     {feature && <Favourite feature={feature}/>}
     {collections && <Selector options={collections} title={label} showCounts
       selected={collection} select={selectCollection}/>}
     <div aria-live="polite">
-      {heading && <h4>{heading}</h4>}
-      {posters.length ? <Posters items={posters}/> : <p>{placeholder}</p>}
-      {aside && <p className="quest-aside">{aside}</p>}
+      {posters.length ? <>
+        <Posters key={collection} items={posters}/>
+        <Posters items={posters} wide/>
+      </> : <p>{placeholder}</p>}
     </div>
     {reaction && <Reaction reaction={reaction}/>}
   </div>
 }
 
-export default function SideQuests({children}) {
+export default function SideQuests({children, moving}) {
   const [active, select] = useState(0)
   const [game, selectGame] = useState(0)
   const [shelf, selectShelf] = useState(0)
-  const [collection, selectCollection] = useState(0)
+  const [collections, setCollections] = useState({})
   const reader = useRef(null)
   const readerId = useId()
   const current = interests[active]
+  const summary = current.library?.[shelf].summary ?? current.detail
   const CurrentIcon = icons[current.icon] ?? Star
+  // Animate the contents in place so the live heading and focused reader survive.
+  useLayoutEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const motion = reader.current.firstElementChild.animate(
+      [{opacity: 0, transform: 'translateX(-10px)'}, {opacity: 1, transform: 'none'}],
+      {duration: 260, easing: 'ease-out'},
+    )
+    return () => motion.cancel()
+  }, [active])
   function choose(index) {
     if (index === active) return
     reader.current.scrollTop = 0
@@ -222,7 +244,7 @@ export default function SideQuests({children}) {
   }
 
   return <div className="side-quests">
-    <QuestWheel active={active} choose={choose} readerId={readerId} reveal={reveal}>{children}</QuestWheel>
+    <QuestWheel active={active} choose={choose} readerId={readerId} reveal={reveal} moving={moving}>{children}</QuestWheel>
     <div className="quest-reader" ref={reader} id={readerId} role="region" tabIndex={0}
       aria-label={current.label} data-icon={current.icon}>
       <div className="quest-story">
@@ -230,12 +252,13 @@ export default function SideQuests({children}) {
           <span className="quest-emblem"><CurrentIcon size={46} aria-hidden="true"/></span>}
         <div aria-live="polite" aria-atomic="true">
           <h3>{current.title}</h3>
-          {current.detail && <p>{current.detail}</p>}
+          {summary && <p>{summary}</p>}
         </div>
         {current.library && <Selector options={current.library} title={current.title}
           selected={shelf} select={selectShelf}/>}
-        {current.library && <Library entry={current.library[shelf]}
-          collection={collection} selectCollection={selectCollection}/>}
+        {current.library && <Library key={shelf} entry={current.library[shelf]}
+          collection={collections[shelf] ?? 0} selectCollection={index => setCollections({...collections, [shelf]: index})}/>}
+        {current.meme && <Meme meme={current.meme}/>}
         {current.groups && <div className="quest-channels">
           {current.groups.map(group => <ChannelGroup key={group.label} group={group}/>)}
         </div>}
@@ -244,7 +267,6 @@ export default function SideQuests({children}) {
           <span><b>@{current.url.split('/').at(-1)}</b>{current.linkLabel}</span>
           <ArrowUpRight size={20} aria-hidden="true"/>
         </a>}
-        {current.meme && <Meme meme={current.meme}/>}
         {current.games && <Games games={current.games} label={current.label} selected={game} select={selectGame}/>}
       </div>
     </div>

@@ -58,6 +58,6 @@ Use first person. Allow an occasional understated observation or dry joke where 
 
 Use the shared `identity.aside` text beside the arrow. On landscape phones the note moves to the left of the map.
 
-Keep the Trivandrum joke hidden until the visitor interacts with the location. Show the line in Malayalam with a Latin transliteration. For the Side quests memes, pair a short English setup with the Malayalam punchline.
+Keep the Trivandrum joke hidden until the visitor interacts with the location. Show only the Malayalam line and its emoji. For the Side quests memes, pair a short English setup with the Malayalam punchline.
 
 Use **Back to map** for the return action and **Map** where space is limited. Keep the technical packet names visible. The visitor opens with “Hari, can I share an idea?” Hari replies “I’m listening.” The visitor continues “What if we could…” Edit the three lines in `handshake` in `src/content/atlas/handshake.json`. They illustrate a conversation. Only explicit contact links open external destinations.

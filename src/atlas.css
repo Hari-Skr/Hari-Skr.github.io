@@ -35,7 +35,7 @@ nav small{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){.board,.node{transition:none}}
 main{background-color:#080e15;background-image:radial-gradient(#263445 1px,transparent 1px),radial-gradient(ellipse at center,#15353066,transparent 64%);background-size:25px 25px,100% 100%;background-position:inherit,center}
-.roads{position:absolute;fill:none;pointer-events:none}
+.roads{position:absolute;left:0;top:0;translate:-50% -50%;fill:none;pointer-events:none}
 .roads path{stroke-width:2.5;opacity:.55}
 .roads circle{stroke-width:5;opacity:1;filter:drop-shadow(0 0 10px #74ffdc)}
 .overview{position:fixed;right:2%;top:76px;background:#0d1723ee;border:1px solid #30404f;border-radius:15px;padding:3px}
@@ -420,7 +420,8 @@ main:not(.global) .roads{opacity:.17}
 }
 .atlas .roads .spark{filter:drop-shadow(0 0 5px var(--signal-glow))}
 .light .roads .spark{filter:none}
-.light .cortex{filter:brightness(.7) saturate(1.25)}
+.cortex .fold{color:var(--fold-color)}
+.light .cortex .fold{color:color-mix(in srgb,var(--fold-color) 70%,#0a2032)}
 .light .global .fields{opacity:.74}
 .dark .global .cortex{opacity:.5}
 .dark .focused .roads{opacity:.26}
@@ -571,10 +572,48 @@ main:not(.global) .roads{opacity:.17}
 }
 
 @media(prefers-reduced-motion:no-preference){
+ .tour-end[inert],.tour-dock[inert],
  main[data-moving=true].global + .viewport-controls :is(.atlas-greeting,.atlas-footer,.intro-fallback,.intro-map){
   animation:depart .24s ease-out both
  }
  @keyframes depart{to{opacity:0;visibility:hidden}}
  .overview,.directions,.exit-focus{animation:arrive .18s ease-out}
  @keyframes arrive{from{opacity:0}to{opacity:1}}
+}
+
+/* The snapshot includes both the scene and the fixed controls. */
+html[data-atlas-transition="theme"] .atlas *,
+html[data-atlas-transition="theme"] .atlas *::before,
+html[data-atlas-transition="theme"] .atlas *::after {transition:none !important}
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation:none;
+  mix-blend-mode:normal;
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-atlas-transition="theme"]::view-transition-new(root) {
+    animation:atlas-wipe 380ms cubic-bezier(.65,0,.35,1) both;
+  }
+  @keyframes atlas-wipe {
+    from {clip-path:inset(0 0 100% 0)}
+    to {clip-path:inset(0)}
+  }
+  html[data-atlas-transition="page"]::view-transition-old(root) {
+    z-index:1;
+    animation:atlas-leave 320ms cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes atlas-leave {to {opacity:0}}
+  @keyframes atlas-rise {
+    from {opacity:0;translate:0 14px}
+    to {opacity:1;translate:0 0}
+  }
+  .tour-end-trail i {
+    animation:stop-in 260ms calc(50ms + var(--step) * 42ms) backwards;
+  }
+  @keyframes stop-in {from {scale:.25;opacity:0}}
+  .tour-end h1 {animation:atlas-rise 370ms ease-out backwards}
+  .tour-end-options {animation:atlas-rise 330ms 110ms ease-out backwards}
+  .tour-end-options button svg:last-child {transition:translate .16s ease}
+  .tour-end-options button:is(:hover,:focus-visible) svg:last-child {translate:.2em 0}
 }

@@ -2,14 +2,13 @@ import {useEffect,useLayoutEffect,useRef} from 'react'
 
 // The overview and focused map have different fields, wires and node markers.
 // Cap the two bitmap buffers at about 13 MiB of RGBA pixels combined.
-const width=2640
-const height=2112
+export const mapWidth=2640
+export const mapHeight=2112
 const pixelWidth=1440
-const pixelHeight=pixelWidth*height/width
+const pixelHeight=pixelWidth*mapHeight/mapWidth
 
 function snapshotSource(roads){
  const svg=roads.cloneNode(true)
- svg.setAttribute('viewBox',[-width/2,-height/2,width,height].join(' '))
  svg.setAttribute('width',pixelWidth)
  svg.setAttribute('height',pixelHeight)
  svg.setAttribute('fill','none')
@@ -83,7 +82,7 @@ function MapLayer({prepare,travel}){
  },[travel])
 
  return <canvas ref={ref} className="map-cache" aria-hidden="true"
-  style={{width,height,left:-width/2,top:-height/2}}/>
+  style={{width:mapWidth,height:mapHeight,left:-mapWidth/2,top:-mapHeight/2}}/>
 }
 
 export default function AtlasMapCache({focused,trip,hover}){

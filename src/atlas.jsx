@@ -1,11 +1,12 @@
 import ui from './content/atlas/atlas.json'
 import {memo,useCallback,useEffect,useState,useRef,useLayoutEffect} from 'react'
+import {flushSync} from 'react-dom'
 import {createRoot} from 'react-dom/client'
 import {Orbit, GraduationCap,Network,BriefcaseBusiness,Layers, Award, Send, ArrowUpRight, ArrowLeft,ArrowRight, ArrowUp, ArrowDown, Github, Linkedin, Mail, Play, Pause, X, Users, BookOpen, Cpu, Sun, Moon, MoonStar} from 'lucide-react'
 import {profile as p} from './data/portfolio'
 import {identity,sections} from './data/atlasCopy'
 import AtlasLandscape from './AtlasLandscape'
-import AtlasMapCache from './AtlasMapCache'
+import AtlasMapCache, {mapWidth,mapHeight} from './AtlasMapCache'
 import AtlasNodeShape from './AtlasNodeShape'
 import Skills, {skillsWidth, minSkillsHeight} from './AtlasSkills'
 import SideQuests from './AtlasSideQuests'
@@ -139,6 +140,8 @@ function spoke(i,inward=false){
  return inward?`M${x} ${y} C${bx} ${by} ${ax} ${ay} 0 0`
   :`M0 0 C${ax} ${ay} ${bx} ${by} ${x} ${y}`
 }
+// The live drawing and both travel buffers share the same origin and bounds.
+const mapViewBox=[-mapWidth/2,-mapHeight/2,mapWidth,mapHeight].join(' ')
 // Paired cortical folds built from connected synapses, with a medial gap.
 const folds=[
  [[51,-726],[119,-917],[280,-998],[490,-978],[659,-905],[825,-803],[971,-697],[1090,-546],[1140,-407],[1230,-245],[1211,-96],[1260,58],[1218,214],[1135,330],[1110,481],[989,608],[919,731],[758,823],[627,949],[430,1012],[252,987],[105,890],[56,742]],
@@ -180,7 +183,7 @@ function Cortex(){
  const [cx,cy]=row[Math.floor(row.length/2)]
  const distance=n=>Math.hypot(n[1]-side*cx,n[2]-cy)
  const nearest=nodes.reduce((a,b)=>distance(a)<distance(b)?a:b)
- return <g key={i} style={{color:nearest[4]}}>
+ return <g key={i} className="fold" style={{'--fold-color':nearest[4]}}>
  <polyline points={line}/>
  {row.map(([x,y],j)=><circle key={j} cx={x+side*16*Math.sin(j)} cy={y+side*19*Math.cos(x)} r={j%3?6:10}/>)}
  <circle className="pulse" r="7"><animateMotion dur={i?'4s':'10s'} begin={-i*.63+'s'} repeatCount="indefinite" path={'M'+line}/></circle>
@@ -339,7 +342,7 @@ function animateRoute(board,detail,incoming,{homeX,homeY,fit,focusScale,anchor,f
   ],timing))
  }
  animations.push(board.animate([
-  {opacity:detail ? .2 : 1,offset:0},{opacity:1,offset:.21},
+  {opacity:from===tourEnd ? 0 : detail ? .2 : 1,offset:0},{opacity:1,offset:.21},
   {opacity:1,offset:zoom ? .56 : .8},{opacity:back ? 1 : .2,offset:1}
  ],timing))
  if(line){
@@ -376,12 +379,38 @@ function Overview({id,go,open,toggle}){
  </svg>}
  </div>
 }
-function TourEnd({go}){
+// Only one snapshot transition can own the document at a time. A new page
+// can interrupt a wipe without the previous cleanup resetting its styles.
+let activeTransition
+function transitionAtlas(kind,update,roads){
+ const root=document.documentElement
+ if(!document.startViewTransition||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  update()
+  return
+ }
+ // Keep both snapshots on the same signal frame. A focused or travelling
+ // map already owns its pause and must stay paused when the wipe ends.
+ const freeze=roads&&!roads.animationsPaused()
+ if(freeze)roads.pauseAnimations()
+ root.dataset.atlasTransition=kind
+ const transition=document.startViewTransition(()=>flushSync(update))
+ activeTransition=transition
+ transition.ready.catch(()=>{}) // A second navigation may skip the snapshots.
+ function cleanup(){
+  if(freeze&&roads.isConnected&&!roads.closest('[inert]'))roads.unpauseAnimations()
+  if(activeTransition!==transition)return
+  delete root.dataset.atlasTransition
+  activeTransition=null
+ }
+ return transition.finished.then(cleanup,cleanup)
+}
+
+function TourEnd({go,moving}){
  const heading=useRef(null)
  useLayoutEffect(()=>{heading.current.focus()},[])
- return <div className="tour-end">
+ return <div className="tour-end" inert={moving}>
   <div className="tour-end-trail" aria-hidden="true">
-   {tour.map(stop=><i key={stop} style={{background:edgeColor(stop)}}/>)}
+   {tour.map((stop,index)=><i key={stop} style={{background:edgeColor(stop),'--step':index}}/>)}
   </div>
   <h1 ref={heading} tabIndex={-1}><span>{ui.completed}</span>{ui.whereNext}</h1>
   <div className="tour-end-options">
@@ -443,27 +472,47 @@ export default function Atlas(){
  useEffect(()=>{
   document.querySelector('link[rel="icon"]')?.setAttribute('href',light?'/atlas-icon.svg':'/atlas-icon-dark.svg')
  },[light])
- function switchTheme(){
-  setLight(!light)
-  try{localStorage.setItem('hari-mind-theme',light?'dark':'light')}catch{/* Storage may be disabled. */}
+ const themeRequest=useRef({light,busy:false})
+ async function switchTheme(){
+  // Rapid clicks change the target palette without overlapping snapshots.
+  const request=themeRequest.current
+  request.light=!request.light
+  if(request.busy)return
+  request.busy=true
+  try{
+   let next
+   do{
+    next=request.light
+    await transitionAtlas('theme',()=>{
+     setLight(next)
+     try{localStorage.setItem('hari-mind-theme',next?'light':'dark')}catch{/* Storage may be disabled. */}
+    },mapRef.current?.querySelector('.roads'))
+   }while(next!==request.light)
+  }finally{
+   request.busy=false
+  }
  }
  const [playing,play]=useState(false)
  const [hover,highlight]=useState(null)
  const [loss,show]=useState(false)
  const focused=id!==0||loss
  const standalone=!onGraph(id)
+ // Side quests has a camera position but no spoke or tour controls.
+ const enteringQuests=trip?.to===9
+ const fromEnd=id===tourEnd&&enteringQuests
+ const hasMap=!standalone||id===9||fromEnd
  // Fit the static map and detail views independently of the controls.
  const uiScale=Math.max(1,Math.min(w/1760,h/1020))
  const layout=overviewLayout(w,h,uiScale)
  const {mobile,landscape,roomForIntro,compactIntro,fit,homeX,homeY}=layout
  const focusScale=Math.min(1.55*uiScale,(w-22)/(mobile?660:1060),Math.max(145,h-(mobile?264:280*uiScale))/550)
  const anchor=h*(mobile ? .5 : .46)
- const mapTransform=focused&&!standalone
+ const mapTransform=focused&&hasMap&&!fromEnd
   ?transform(-nodes[id][1]*focusScale,anchor-nodes[id][2]*focusScale,focusScale)
   :transform(homeX,homeY,fit)
- const path=trip&&!trip.back?routePath(id,trip.to):null
+ const path=trip&&!trip.back&&!enteringQuests?routePath(id,trip.to):null
  const details=focused&&id!==tourEnd&&id!==9?[id]:[]
- if(trip&&!trip.back)details.push(trip.to)
+ if(trip&&!trip.back&&!enteringQuests)details.push(trip.to)
  const skillsMapOpen=mapOpen??(h>=700)
  let expanded=mapOpen??true
  if(mobile&&id===2)expanded=skillsMapOpen
@@ -486,14 +535,20 @@ export default function Atlas(){
   if(back||!onGraph(to))queueNode(null)
   if(!focused||standalone)setMapOpen(null)
   const changed=to!==id||profile!==loss
-  if(changed&&!trip&&!standalone&&onGraph(to)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const questZoom=(to===9&&(!focused||id===tourEnd))||(id===9&&back)
+  const canTravel=questZoom||(!standalone&&onGraph(to))
+  if(changed&&!trip&&canTravel&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
    setTrip({to,profile,back,quick,startTime:document.timeline.currentTime})
    return
   }
   if(trip&&!back)return
-  setTrip(null)
-  show(profile)
-  set(to)
+  function open(){
+   setTrip(null)
+   show(profile)
+   set(to)
+  }
+  if(changed&&(standalone||!onGraph(to)))transitionAtlas('page',open)
+  else open()
  },[id,loss,trip,focused,standalone])
  const visitStop=useCallback(stop=>{
   // Profile and the overview share node 0. Only a tour stop opens its detail.
@@ -546,7 +601,7 @@ export default function Atlas(){
   if(!roads||!pauseMap)return
   roads.pauseAnimations()
   return ()=>roads.unpauseAnimations()
- },[pauseMap,standalone])
+ },[pauseMap,hasMap])
  useLayoutEffect(()=>{
   if(!trip)return
   return animateRoute(mapRef.current,detailRef.current,incomingRef.current,{
@@ -563,6 +618,7 @@ export default function Atlas(){
   function keys(e){
    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
    if(e.key==='Escape'){play(false);go(0);return}
+   if(enteringQuests)return
    if(id===tourEnd&&(e.key==='ArrowLeft'||e.key==='ArrowUp')&&!e.shiftKey){
     e.preventDefault()
     if(!e.repeat)previous()
@@ -594,18 +650,17 @@ export default function Atlas(){
   return ()=>window.removeEventListener('keydown',keys)
  })
  return <div className={light?"atlas light":"atlas dark"} data-layout={mobile?(landscape?'landscape':'portrait'):'desktop'}>
- <main onPointerDownCapture={()=>play(false)} className={focused&&!trip?.back?'focused':'global'}
+ <main onPointerDownCapture={()=>play(false)} className={focused&&!trip?.back&&!fromEnd?'focused':'global'}
  data-moving={!!trip} style={{backgroundSize:25*uiScale+'px '+25*uiScale+'px'}}>
- {id===tourEnd&&<TourEnd go={jump}/>}
- {id===9&&<SideQuests><MoonDoodle/></SideQuests>}
- {!standalone&&<div className="board graph-layer" ref={mapRef} data-travel={!!trip}
+ {id===tourEnd&&<TourEnd go={jump} moving={fromEnd}/>}
+ {hasMap&&<div className="board graph-layer" ref={mapRef} data-travel={!!trip}
  inert={pauseMap} style={{transform:mapTransform,opacity:focused ? .2 : 1,
   '--tap-size':mobile?Math.min(420,44/fit)+'px':undefined}}>
  {mobile&&<AtlasMapCache key={light?'light':'dark'} focused={focused} trip={trip} hover={hover}/>}
- <svg className="roads" width="1" height="1" overflow="visible">
+ <svg className="roads" width={mapWidth} height={mapHeight} viewBox={mapViewBox} overflow="visible">
  <Brain/>
  <MapConnections hover={hover}/>
- {focused&&!trip?.back&&nodes.map(([,x,y],i)=>onGraph(i)&&
+ {focused&&!trip?.back&&!fromEnd&&nodes.map(([,x,y],i)=>onGraph(i)&&
   <circle key={'anchor-'+i} cx={x} cy={y} r={i===0?15:10} fill={edgeColor(i)}/>)}
  </svg>
  {path&&<svg className="route-signal" width="1" height="1" overflow="visible" strokeLinecap="round" fill="none">
@@ -613,7 +668,7 @@ export default function Atlas(){
   <path className="route-tip" d={path} pathLength="100" stroke="var(--text)"/>
  </svg>}
  {(!focused||trip?.back)&&roomForIntro&&<Greeting moving={!!trip} onContact={()=>jump(6)} onOffDuty={()=>jump(9)}/>}
- {(!focused||trip?.back)&&nodes.map(([name,x,y,Icon,color],i)=>i!==6&&<div className="point" key={name} data-node={i}
+ {(!focused||trip?.back||fromEnd)&&nodes.map(([name,x,y,Icon,color],i)=>i!==6&&<div className="point" key={name} data-node={i}
  onPointerEnter={e=>{if(!trip&&e.pointerType!=='touch')highlight(i)}} onPointerLeave={()=>highlight(null)}
  style={{left:x,top:y,'--c':color}}>
  {i===0?<button className="core" onClick={profileView}>
@@ -627,6 +682,10 @@ export default function Atlas(){
    {i===9?<MoonDoodle/>:<Icon className="section-icon"/>}<b>{name}</b>
  </button>}
  </div>)}
+ </div>}
+ {(id===9||enteringQuests)&&<div className="quest-layer" inert={!!trip}
+  ref={id===9?detailRef:incomingRef}>
+  <SideQuests moving={!!trip}><MoonDoodle/></SideQuests>
  </div>}
  {details.map(section=><div key={section} className="board detail-layer" inert={!!trip}
   ref={focused&&section===id?detailRef:incomingRef}
@@ -661,7 +720,7 @@ export default function Atlas(){
   {!roomForIntro&&<ContactActions compact onOpen={()=>jump(6)}/>}
   <span>© {new Date().getFullYear()} {p.name}</span>
  </footer>}
- {!standalone&&<nav aria-label={ui.tour} className="tour-dock">
+ {!standalone&&<nav aria-label={ui.tour} className="tour-dock" inert={enteringQuests}>
   {focused&&<>
    <button disabled={!!trip} aria-label={ui.previous} aria-keyshortcuts={trip?undefined:'ArrowLeft ArrowUp'}
     title={`${ui.previous} (${arrows.left.symbol} / ${arrows.up.symbol})`} onClick={previous}>
