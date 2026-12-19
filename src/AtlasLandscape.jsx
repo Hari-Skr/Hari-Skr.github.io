@@ -1,6 +1,7 @@
+import ui from './content/atlas/AtlasLandscape.json'
 import { useEffect, useRef, useState } from 'react'
 import { decisions } from './data/atlasCopy'
-import { Code2, PackageCheck, Search, TestTube2, Workflow } from 'lucide-react'
+import { Code2, PackageCheck, Pause, Play, Search, TestTube2, Workflow } from 'lucide-react'
 
 const descentSegments = [
   'M150 118 C181.5 113.7 277.3 80 339 92',
@@ -19,6 +20,8 @@ const terrainBands = [
   'M362 279 C361 269 370 260 385 255 C401 249 420 251 430 258 C440 265 438 273 428 281 C418 289 401 290 388 286 C379 283 363 284 362 279 Z',
 ]
 
+// The same ramp connects the numbered stops to the controls below the plot.
+const stepColor=i=>({ '--step': 'var(--depth-'+[0,1,3,5,6][i]+')' })
 const checkpoints = [
   [150, 118, Search],
   [339, 92, Workflow],
@@ -31,7 +34,7 @@ const checkpoints = [
 const hold=3000
 const travel=940
 const squash=.74
-export default function AtlasLandscape(){
+export default function AtlasLandscape({moving}){
  const [index,setIndex]=useState(0)
  const [preview,setPreview]=useState(null)
  const [pinned,pin]=useState(null)
@@ -42,6 +45,7 @@ export default function AtlasLandscape(){
  const active=preview??pinned??index
  const stoppedAt=preview??pinned??(paused?index:null)
  useEffect(()=>{
+  if(moving)return
   const dot=runner.current
   if(stoppedAt!==null){
    dot.style.opacity=1
@@ -67,7 +71,7 @@ export default function AtlasLandscape(){
   }
   frame=requestAnimationFrame(tick)
   return ()=>cancelAnimationFrame(frame)
- },[stoppedAt])
+ },[stoppedAt,moving])
  function handlers(i){
   return {
    onMouseEnter:()=>setPreview(i),
@@ -79,26 +83,30 @@ export default function AtlasLandscape(){
   }
  }
  return <div className="process">
-  <svg viewBox="0 0 640 330" aria-label="Loss landscape showing five stages from understanding to delivery">
+  <svg viewBox="0 0 640 330" aria-label={ui.diagram}>
    <g transform={`scale(1 ${squash})`}>
     <path className="terrain-grid" fill="none" d="M25 78H616 M25 166H616 M25 254H616 M25 342H616 M82 31V389 M190 31V389 M298 31V389 M406 31V389 M514 31V389"/>
-    {terrainBands.map((d,i)=><path key={d} d={d} className="terrain-band" style={{'--terrain-level':i}}/>)}
+    {terrainBands.map((d,i)=><g key={d} style={{color:'var(--depth-'+i+')'}}>
+     {/* Cut the next contour out of each fill so adjacent colors stay distinct. */}
+     <path d={d+(terrainBands[i+1]??'')} fillRule="evenodd" fill="currentColor" fillOpacity={.1+i*.04}/>
+     <path d={d} className="terrain-band" stroke="currentColor" strokeOpacity={.55+i*.06} fill="none"/>
+    </g>)}
     {descentSegments.map((d,i)=><path key={d} d={d} ref={el=>{paths.current[i]=el}} fill="none" className="descent-segment"/>)}
    </g>
-   {checkpoints.map(({x,y,step},i)=><g key={step} transform={`translate(${x} ${y*squash})`} className={'terrain-checkpoint '+(active===i?'is-active':'')}>
+   {checkpoints.map(({x,y,step},i)=><g key={step} style={stepColor(i)} transform={`translate(${x} ${y*squash})`} className={'terrain-checkpoint '+(active===i?'is-active':'')}>
     <circle className="checkpoint-halo" r="18"/><circle className="checkpoint-shell" r="10"/>
     <circle className="checkpoint-core" r="3.5"/>
     <text y={i===4?38:-23}>0{i+1}</text>
    </g>)}
-   <circle className="terrain-runner" ref={runner} r="6"/>
+   <circle className="terrain-runner" ref={runner} cx={checkpoints[0].x} cy={checkpoints[0].y*squash} r="6"/>
   </svg>
   <div className="plot-hits">
    {checkpoints.map(({step,x,y},i)=><button key={step} aria-label={step} style={{left:x/640*100+'%',top:y*squash/330*100+'%'}} {...handlers(i)}/>)}
   </div>
   <p className="process-detail">{checkpoints[active].detail}</p>
   <div className="landscape-steps">
-   {checkpoints.map(({step,Icon},i)=><button key={step} className={active===i?'is-active':''} {...handlers(i)}><Icon size={17}/>{step}</button>)}
-   <button aria-label={paused||pinned!==null?'Resume animation':'Pause animation'} onClick={()=>{pause(!paused&&pinned===null);pin(null);setPreview(null)}}>{paused||pinned!==null?'▶':'Ⅱ'}</button>
+   {checkpoints.map(({step,Icon},i)=><button key={step} style={stepColor(i)} className={active===i?'is-active':''} {...handlers(i)}><Icon size={17}/>{step}</button>)}
+   <button aria-label={paused||pinned!==null?ui.resume:ui.pause} onClick={()=>{pause(!paused&&pinned===null);pin(null);setPreview(null)}}>{paused||pinned!==null?<Play size={18}/>:<Pause size={18}/>}</button>
   </div>
  </div>
 }

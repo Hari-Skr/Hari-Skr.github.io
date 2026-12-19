@@ -1,12 +1,13 @@
+import ui from '../content/portfolio/Header.json'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { BriefcaseBusiness, Code2, GraduationCap, Mail, Menu, UsersRound, X } from 'lucide-react'
 
 const links = [
-  { label: 'Profession', href: '#experience', icon: BriefcaseBusiness },
-  { label: 'Projects', href: '#projects', icon: Code2 },
-  { label: 'Education', href: '#education', icon: GraduationCap },
-  { label: 'Collaboration', href: '#credentials', icon: UsersRound },
-  { label: 'Reach me', href: '#contact', icon: Mail },
+  { label: ui.profession, href: '#experience', icon: BriefcaseBusiness },
+  { label: ui.projects, href: '#projects', icon: Code2 },
+  { label: ui.education, href: '#education', icon: GraduationCap },
+  { label: ui.collaboration, href: '#credentials', icon: UsersRound },
+  { label: ui.contact, href: '#contact', icon: Mail },
 ]
 
 const getAnchorOffset = () => {
@@ -14,13 +15,13 @@ const getAnchorOffset = () => {
   return (document.querySelector('.nav')?.getBoundingClientRect().bottom ?? 70) + 28
 }
 
-export function Logo({ href = '#top', onClick, active = false, ariaLabel = 'S Hari Sankar, home', anchorRef }) {
+export function Logo({ href = '#top', onClick, active = false, ariaLabel = ui.home, anchorRef }) {
   return (
     <a ref={anchorRef} className={`logo ${active ? 'is-active' : ''}`} href={href} aria-label={ariaLabel} onClick={onClick}>
-      <span className="logo-mark">HS</span>
+      <span className="logo-mark">{ui.initials}</span>
       <span className="logo-copy">
-        <strong>Hari Sankar</strong>
-        <small>Software × AI</small>
+        <strong>{ui.name}</strong>
+        <small>{ui.role}</small>
       </span>
     </a>
   )
@@ -186,17 +187,17 @@ export default function Header() {
           onClick={(event) => scrollToSection(event, '#top')}
           active={activeNavItem === 'identity'}
           anchorRef={(node) => itemRefs.current.set('identity', node)}
-          ariaLabel="Introduction and about me"
+          ariaLabel={ui.intro}
         />
         <nav
           ref={menuRef}
           id="primary-navigation"
           className={open ? 'nav-links is-open' : 'nav-links'}
-          aria-label="Primary navigation"
+          aria-label={ui.navigation}
         >
           <div className="nav-sheet-heading" aria-hidden="true">
-            <span>Portfolio index</span>
-            <small>Jump to a signal</small>
+            <span>{ui.index}</span>
+            <small>{ui.jump}</small>
           </div>
           {links.map((link, index) => {
             const Icon = link.icon
@@ -215,13 +216,13 @@ export default function Header() {
               </a>
             )
           })}
-          <p className="nav-sheet-status"><i /> Available for thoughtful engineering work</p>
+          <p className="nav-sheet-status"><i /> {ui.availability}</p>
         </nav>
         {open && (
           <button
             className="nav-scrim"
             type="button"
-            aria-label="Close navigation"
+            aria-label={ui.close}
             onClick={() => setOpen(false)}
           />
         )}
@@ -229,7 +230,7 @@ export default function Header() {
           ref={toggleRef}
           className="nav-toggle"
           type="button"
-          aria-label={open ? 'Close navigation' : 'Open navigation'}
+          aria-label={open ? ui.close : ui.open}
           aria-expanded={open}
           aria-controls="primary-navigation"
           onClick={() => setOpen((value) => !value)}

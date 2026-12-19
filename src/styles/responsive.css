@@ -313,7 +313,7 @@
   }
 
   .layer-stack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -801,7 +801,7 @@
   }
 
   .layer-stack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
   }
 
@@ -1052,7 +1052,7 @@
   }
 
   .layer-stack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
   }
 
@@ -1956,10 +1956,6 @@
     gap: 7px;
   }
 
-  .footer-location-item {
-    width: 100%;
-  }
-
   .footer-back-to-top {
     min-height: 40px;
     padding-inline: 13px;
@@ -2143,6 +2139,18 @@
 
 /* Tablet layouts get breathing room without changing the desktop dock. */
 @media (min-width: 721px) and (max-width: 980px) {
+  .layer-stack-tools {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .layer-stack-tools > .layer-node {
+    grid-column: span 2;
+  }
+
+  .layer-stack-tools > .layer-node:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+
   .hero {
     padding-top: 132px;
   }

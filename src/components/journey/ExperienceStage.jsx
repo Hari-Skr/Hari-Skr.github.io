@@ -1,3 +1,4 @@
+import ui from '../../content/portfolio/ExperienceStage.json'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Globe2 } from 'lucide-react'
 import { experience } from '../../data/portfolio'
@@ -110,33 +111,33 @@ export default function ExperienceStage() {
     <>
       <div className="career-stage-header">
         <StageHeading
-          kicker="Experience / Sequence"
-          title="Professional"
-          accent="Progression"
-          description="My professional journeys"
+          kicker={ui.kicker}
+          title={ui.title}
+          accent={ui.accent}
+          description={ui.description}
         />
 
         {experience.length > 1 && hasOverflow && (
-          <div className="career-carousel-controls" aria-label="Carousel navigation">
+          <div className="career-carousel-controls" aria-label={ui.navigation}>
             <button
               type="button"
               className="career-nav-btn"
               onClick={() => scrollToIndex(activeIndex - 1)}
               disabled={activeIndex === 0}
-              aria-label="Previous role"
+              aria-label={ui.previous}
             >
               <ChevronLeft size={18} strokeWidth={2} />
             </button>
-            <div className="career-step-list" role="group" aria-label="Select an experience">
+            <div className="career-step-list" role="group" aria-label={ui.select}>
               {experience.map((item, index) => (
                 <button
                   key={`step-${item.company}-${item.period}`}
                   type="button"
                   className={`career-step ${activeIndex === index ? 'is-active' : ''}`}
                   onClick={() => scrollToIndex(index)}
-                  aria-label={`${String(index + 1).padStart(2, '0')}: ${item.role} at ${item.company}`}
+                  aria-label={`${String(index + 1).padStart(2, '0')}: ${item.role} ${ui.at} ${item.company}`}
                   aria-current={activeIndex === index ? 'step' : undefined}
-                  title={`${item.role} at ${item.company}`}
+                  title={`${item.role} ${ui.at} ${item.company}`}
                 >
                   {String(index + 1).padStart(2, '0')}
                 </button>
@@ -147,7 +148,7 @@ export default function ExperienceStage() {
               className="career-nav-btn"
               onClick={() => scrollToIndex(activeIndex + 1)}
               disabled={activeIndex === experience.length - 1}
-              aria-label="Next role"
+              aria-label={ui.next}
             >
               <ChevronRight size={18} strokeWidth={2} />
             </button>
@@ -155,7 +156,7 @@ export default function ExperienceStage() {
         )}
       </div>
 
-      <section className="career-timeline career-carousel-section" data-reveal aria-label="Professional experience">
+      <section className="career-timeline career-carousel-section" data-reveal aria-label={ui.region}>
         <div
           className="career-carousel-frame"
           ref={carouselRef}
@@ -178,7 +179,7 @@ export default function ExperienceStage() {
                     href={item.website}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Visit ${item.company} website`}
+                    aria-label={`${ui.visit} ${item.company} ${ui.website}`}
                     onClick={handleCardClick}
                     onMouseEnter={() => setHoveredCard(index)}
                     onMouseLeave={() => setHoveredCard(null)}
@@ -200,7 +201,7 @@ export default function ExperienceStage() {
                     <div className="company-meta">
                       <span className="company-site">
                         <Globe2 size={13} aria-hidden="true" />
-                        Click the card to visit {item.company}
+                        {ui.visitHint} {item.company}
                         <ExternalLink size={11} aria-hidden="true" />
                       </span>
                     </div>
@@ -215,7 +216,7 @@ export default function ExperienceStage() {
                         hoveredCard === index + 1 ? 'is-target-active' : ''
                       } ${hoveredLink === index ? 'is-hovered' : ''}`}
                       data-link-index={index}
-                      aria-label={`Show next role: ${experience[index + 1].role}`}
+                      aria-label={`${ui.showNext} ${experience[index + 1].role}`}
                       onClick={() => scrollToIndex(index + 1)}
                       onMouseEnter={() => setHoveredLink(index)}
                       onMouseLeave={() => setHoveredLink(null)}
@@ -242,14 +243,14 @@ export default function ExperienceStage() {
 
         {/* Carousel Pagination Dots */}
         {experience.length > 1 && (
-          <div className="career-carousel-pagination" aria-label="Role quick jump navigation">
+          <div className="career-carousel-pagination" aria-label={ui.pagination}>
             {experience.map((item, index) => (
               <button
                 key={`dot-${item.company}-${item.period}`}
                 type="button"
                 className={`career-pagination-dot ${hoveredCard === index ? 'is-card-hovered' : ''}`}
                 onClick={() => scrollToIndex(index)}
-                aria-label={`Jump to ${item.role} at ${item.company}`}
+                aria-label={`${ui.jump} ${item.role} ${ui.at} ${item.company}`}
                 aria-current={activeIndex === index ? 'true' : undefined}
               >
                 <span className="dot-pill" />

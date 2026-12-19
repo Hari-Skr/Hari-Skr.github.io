@@ -1,3 +1,4 @@
+import ui from '../content/portfolio/ThemeToggle.json'
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Moon, SunMedium } from 'lucide-react'
@@ -117,9 +118,9 @@ export default function ThemeToggle() {
     <button
       className={`theme-toggle ${isDark ? 'is-dark' : ''}`}
       type="button"
-      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      aria-label={isDark ? ui.switchLight : ui.switchDark}
       aria-pressed={isDark}
-      title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      title={isDark ? ui.switchLight : ui.switchDark}
       onClick={toggleTheme}
     >
       <span className="theme-toggle-icon" aria-hidden="true">

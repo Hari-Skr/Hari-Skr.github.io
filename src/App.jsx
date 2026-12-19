@@ -1,3 +1,4 @@
+import ui from './content/portfolio/App.json'
 import { useEffect } from 'react'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -38,7 +39,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#portfolio">Skip to selected work</a>
+      <a className="skip-link" href="#portfolio">{ui.skip}</a>
       <PageMotion />
       <Header />
       <ThemeToggle />

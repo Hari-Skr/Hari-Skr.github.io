@@ -1,0 +1,230 @@
+[
+  {
+    "label": "Entertainment",
+    "icon": "film",
+    "title": "Entertainment",
+    "library": [
+      {
+        "label": "Movies",
+        "feature": {
+          "name": "The Dark Knight",
+          "image": "the-dark-knight.jpg",
+          "caption": "My all-time favourite",
+          "detail": "I’m a huge Batman fan. I love how Bruce Wayne can own a room before he’s said a word."
+        },
+        "collections": [
+          {
+            "label": "More Nolan",
+            "items": [
+              { "name": "Interstellar", "image": "interstellar.jpg" },
+              { "name": "Tenet", "image": "tenet.jpg" },
+              { "name": "Inception", "image": "inception.jpg" }
+            ]
+          },
+          {
+            "label": "Marvel",
+            "items": [
+              { "name": "Doctor Strange", "image": "doctor-strange.jpg" },
+              { "name": "Avengers: Infinity War", "image": "infinity-war.jpg" },
+              { "name": "Captain America: Civil War", "image": "civil-war.jpg" },
+              { "name": "Guardians of the Galaxy", "image": "guardians.jpg" }
+            ]
+          },
+          {
+            "label": "DC",
+            "items": [
+              { "name": "Man of Steel", "image": "man-of-steel.jpg", "caption": "DC favourite", "favourite": true },
+              { "name": "Zack Snyder’s Justice League", "image": "justice-league.jpg", "caption": "DC favourite", "favourite": true },
+              { "name": "The Dark Knight Rises", "image": "rises.jpg" }
+            ]
+          },
+          {
+            "label": "Sci-fi",
+            "items": [
+              { "name": "Oblivion", "image": "oblivion.jpg" },
+              { "name": "Edge of Tomorrow", "image": "edge-of-tomorrow.jpg" }
+            ]
+          }
+        ],
+        "aside": "And the list goes on…"
+      },
+      {
+        "label": "Anime",
+        "feature": {
+          "name": "Castlevania",
+          "image": "castlevania.jpg",
+          "caption": "My Western favourite",
+          "detail": "I’ve watched every season, including all of Nocturne. I’d happily go back for another round.",
+          "companion": { "name": "Castlevania: Nocturne", "image": "nocturne.jpg" }
+        },
+        "items": [
+          { "name": "Frieren", "image": "frieren.jpg", "caption": "My Japanese favourite", "favourite": true },
+          { "name": "Demon Slayer", "image": "demon-slayer.jpg", "caption": "Following" },
+          { "name": "Attack on Titan", "image": "attack-on-titan.jpg", "caption": "Finished" }
+        ],
+        "reaction": {
+          "title": "Me after the Attack on Titan finale",
+          "detail": "I finished the show. I’m still working on understanding the ending.",
+          "image": "math-cat.gif",
+          "still": "math-cat-still.gif",
+          "alt": "A confused cat surrounded by equations",
+          "play": "Play cat GIF",
+          "pause": "Stop cat GIF"
+        }
+      },
+      {
+        "label": "Series",
+        "feature": {
+          "name": "Supernatural",
+          "image": "supernatural.jpg",
+          "caption": "My all-time favourite series",
+          "detail": "I finished it in a month. The first few notes of “Carry On Wayward Son” still put me right back in the Impala."
+        },
+        "placeholder": "I’m between shows.",
+        "items": [
+          { "name": "The Big Bang Theory", "image": "big-bang-theory.jpg", "caption": "Favourite comedy. Finished this one in a month too.", "favourite": true },
+          { "name": "Brooklyn Nine-Nine", "image": "brooklyn-nine-nine.jpg" },
+          { "name": "The Boys", "image": "the-boys.jpg" },
+          { "name": "Dark Matter", "image": "dark-matter.jpg", "wide": true, "caption": "Apple TV+ · 2024" },
+          { "name": "Loki", "image": "loki.jpg", "caption": "Marvel favourite", "favourite": true }
+        ]
+      },
+      {
+        "label": "Malayalam",
+        "feature": {
+          "name": "Marimayam",
+          "image": "marimayam.jpg",
+          "caption": "My favourite Malayalam show",
+          "detail": "Some days it’s satire. Other days I’m pretty sure I’ve been to that exact office."
+        },
+        "heading": "Malayalam cinema",
+        "placeholder": "This list deserves a shelf of its own. I’m still putting it together.",
+        "items": []
+      }
+    ]
+  },
+  {
+    "label": "YouTube",
+    "icon": "youtube",
+    "title": "One last video",
+    "detail": "I came for a phone review. I stayed to find out why jet engines don’t melt.",
+    "meme": {
+      "image": "manavalan.jpg",
+      "alt": "Manavalan goes from calm to wide-eyed in two frames",
+      "setup": "I opened YouTube for a five-minute tutorial.",
+      "line": "അല്ല, ഇതെപ്പോ നേരം വെളുത്തു?"
+    },
+    "groups": [
+      {
+        "label": "Science & engineering",
+        "items": [
+          { "name": "Kurzgesagt", "image": "kurzgesagt.jpg", "url": "https://www.youtube.com/@kurzgesagt" },
+          { "name": "Real Engineering", "image": "real-engineering.jpg", "url": "https://www.youtube.com/@RealEngineering" },
+          { "name": "Quanta Magazine", "image": "quanta.jpg", "url": "https://www.youtube.com/@QuantaScienceChannel" }
+        ]
+      },
+      {
+        "label": "Code & tech",
+        "items": [
+          { "name": "Fireship", "image": "fireship.jpg", "url": "https://www.youtube.com/@Fireship" },
+          { "name": "Marques Brownlee", "image": "mkbhd.jpg", "url": "https://www.youtube.com/@mkbhd" },
+          { "name": "Mrwhosetheboss", "image": "mrwhosetheboss.jpg", "url": "https://www.youtube.com/@Mrwhosetheboss" }
+        ]
+      },
+      {
+        "label": "History",
+        "items": [
+          { "name": "OverSimplified", "image": "oversimplified.jpg", "url": "https://www.youtube.com/@OverSimplified" }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Gaming",
+    "icon": "gaming",
+    "title": "Unlimited lives",
+    "detail": "I play with cheats. The games have enough rules already.",
+    "games": [
+      {
+        "name": "Assassin’s Creed IV: Black Flag",
+        "label": "Black Flag",
+        "image": "black-flag.jpg",
+        "caption": "My all-time favourite",
+        "favourite": true,
+        "detail": "The mission can wait. The crew just started another sea shanty."
+      },
+      {
+        "name": "Grand Theft Auto V",
+        "label": "GTA V",
+        "image": "gta-v.jpg",
+        "caption": "Another favourite",
+        "favourite": true,
+        "detail": "I’m taking the scenic route. The helicopter was free."
+      },
+      {
+        "name": "GTA: San Andreas",
+        "label": "San Andreas",
+        "image": "san-andreas.jpg",
+        "caption": "The 3D era",
+        "detail": "I can forget a password I set yesterday and still remember HESOYAM."
+      },
+      {
+        "name": "GTA: Vice City",
+        "label": "Vice City",
+        "image": "vice-city.jpg",
+        "caption": "The 3D era",
+        "detail": "Sometimes I drive past the mission marker just to finish a song."
+      },
+      {
+        "name": "Road Rash",
+        "label": "Road Rash",
+        "image": "road-rash.jpg",
+        "caption": "A throwback",
+        "detail": "I slow down so the other riders can catch up. It’s hard to kick them from that far away."
+      }
+    ],
+    "meme": {
+      "image": "shades.jpg",
+      "alt": "Manavalan takes off his sunglasses to reveal tears",
+      "setup": "Me turning off cheats to see how good I really am.",
+      "line": "ആ കോഡ് ഒന്നു കൂടി പറഞ്ഞേ…"
+    }
+  },
+  {
+    "label": "Chess",
+    "icon": "knight",
+    "title": "Two moves ahead",
+    "linkLabel": "View my Chess.com profile",
+    "detail": "I usually see the best move just after I’ve made a different one.",
+    "meme": {
+      "image": "phone.jpg",
+      "alt": "A man trying to explain himself over the phone",
+      "setup": "Explaining my queen sacrifice to a friend.",
+      "line": "ത്യാഗമൊന്നുമല്ലടാ, കൈ തട്ടിയതാ."
+    }
+  },
+  {
+    "label": "Puzzles",
+    "icon": "puzzle",
+    "title": "Just one more",
+    "detail": "I close the puzzle. It keeps running in the background.",
+    "meme": {
+      "image": "doubt.jpg",
+      "alt": "Jagathy squinting at a glass",
+      "setup": "Me after reading the official solution twice.",
+      "line": "കലങ്ങിയില്ല."
+    }
+  },
+  {
+    "label": "Sleep",
+    "icon": "moon",
+    "title": "Professional sleeper",
+    "detail": "Years of experience. Flexible hours. Available for overtime.",
+    "meme": {
+      "image": "sleepy.jpg",
+      "alt": "A very contented sleeper settling back onto his pillow",
+      "setup": "My alarm and I have an agreement.",
+      "line": "നീ അടിച്ചോ. ഞാൻ കേട്ടോളാം."
+    }
+  }
+]

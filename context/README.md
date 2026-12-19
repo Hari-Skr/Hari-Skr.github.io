@@ -34,4 +34,4 @@ Help a visitor understand what Hari builds, which decisions he makes, and where 
 
 For a new session, read this folder, then inspect the live sources linked below. The owner currently runs the app, build and tests locally. Keep code edits and review separate from execution unless that preference changes.
 
-The [shared facts](../src/data/portfolio.js) and [preview copy](../src/data/atlasCopy.js) are the live sources for public content. Keep contact details there to avoid stale copies. This context folder is project documentation and is outside the site's public asset directory. If behavior changes, update the relevant guide in the same change.
+The [JSON file guide](../src/content/README.md) lists the live sources for both pages. Keep contact details there to avoid stale copies. This context folder is project documentation and is outside the site's public asset directory. If behavior changes, update the relevant guide in the same change.

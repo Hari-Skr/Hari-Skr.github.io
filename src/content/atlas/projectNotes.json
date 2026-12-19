@@ -1,0 +1,22 @@
+{
+  "01": {
+    "title": "Project discovery",
+    "detail": "I’m building the publishing tools and APIs that let developers share milestones, and designing how readers discover related projects."
+  },
+  "02": {
+    "title": "Weekly planning",
+    "detail": "I built a scheduler that turns a list of unfinished tasks into a plan for the week."
+  },
+  "03": {
+    "title": "Code visualization",
+    "detail": "I connected a language model to a Django backend to turn code or written logic into an explorable graph."
+  },
+  "04": {
+    "title": "Customer support",
+    "detail": "I built the semantic search pipeline that retrieves support material and fine-tuned the model that answers questions."
+  },
+  "05": {
+    "title": "Autonomous landing",
+    "detail": "I used reinforcement learning to teach an agent to land a spacecraft in a simulator."
+  }
+}

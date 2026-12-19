@@ -1,30 +1,31 @@
+import ui from '../../content/portfolio/AboutStage.json'
 import { BrainCircuit, Network } from 'lucide-react'
 import { about } from '../../data/portfolio'
 
 const operatingRange = [
   {
-    title: 'Backend engineering',
-    detail: 'APIs · Scalability · Reliability',
+    title: ui.backend,
+    detail: ui.backendDetail,
   },
   {
-    title: 'Data systems',
-    detail: 'ETL pipelines · Automation · Observability',
+    title: ui.data,
+    detail: ui.dataDetail,
   },
   {
-    title: 'Applied AI',
-    detail: 'Models · Evaluation · Integration',
+    title: ui.ai,
+    detail: ui.aiDetail,
   },
 ]
 
 const profileNotes = [
   {
-    label: 'How I work',
+    label: ui.work,
     detail: about.approach,
     Icon: Network,
   },
   {
-    label: 'What I am exploring now',
-    detail: 'Agentic systems, System evaluation, Fine tuning, Reinforcement learning, and the production patterns that make emerging models dependable.',
+    label: ui.exploring,
+    detail: ui.exploringDetail,
     Icon: BrainCircuit,
   },
 ]
@@ -33,9 +34,9 @@ export default function AboutStage() {
   return (
     <section className="about-profile" data-reveal aria-labelledby="about-heading">
       <div className="about-profile-lead">
-        <h2 id="about-heading">About <span>/</span> Working range</h2>
-        <p>End-to-end engineering across the layers that bridge intelligence and infrastructure.</p>
-        <div className="about-range-list" aria-label="Core operating range">
+        <h2 id="about-heading">{ui.title} <span>/</span> {ui.accent}</h2>
+        <p>{ui.description}</p>
+        <div className="about-range-list" aria-label={ui.range}>
           {operatingRange.map(({ title, detail }, index) => (
             <article key={title}>
               <span>0{index + 1}</span>

@@ -171,7 +171,8 @@ main:not(.global) .roads{opacity:.17}
 .global .wire[data-weight="3"] path:first-child{stroke-width:7}
 .global .wire .spark,.global .wire.lit .spark{stroke-width:5}
 .directions button{position:fixed;background:#0d1924e6;color:#cbd7e3;font-size:14px;font-weight:500;min-height:40px;border:1px solid #273947;border-radius:28px;padding:8px 14px;gap:8px}
-.directions span{color:var(--c);font-size:20px;line-height:1}
+.directions kbd{color:var(--c);gap:3px}
+.directions kbd svg{display:block}
 .directions button:hover{border-color:var(--c);color:white}
 .directions .left{left:2%;top:46%}
 .directions .right{right:2%;top:46%;flex-direction:row-reverse}
@@ -191,23 +192,14 @@ main:not(.global) .roads{opacity:.17}
 .landscape-heading{display:none}
 .loss-visual{position:relative;width:470px;margin:0 auto}
 .loss-visual>svg{display:block;width:100%;height:auto;aspect-ratio:640/420;fill:none}
-.terrain-grid{stroke:#223743}
-.terrain-band{stroke:#7cdad1;stroke-opacity:calc(.23 + var(--terrain-level)*.11);stroke-width:2;fill:#65dfce08}
 .terrain-readings,.terrain-target-label{fill:#93afbd;font:14px Geist,sans-serif}
-.descent-segment{stroke:#9ff1df;stroke-width:3}
-.terrain-checkpoint text,.terrain-target text{fill:#d5e9eb;font:600 17px Geist,sans-serif;text-anchor:middle}
-.checkpoint-halo{fill:#85edda22}
-.checkpoint-shell,.target-ring{fill:#0c1720;stroke:#8be9d9;stroke-width:2}
-.target-core,.checkpoint-core,.terrain-runner{fill:#f4ca91}
 .terrain-target path{stroke:#8be9d9}
-.is-active .checkpoint-halo{fill:#f4ca9188}
 .terrain-node-hit{position:absolute;left:var(--node-x);top:var(--node-y);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%}
 .terrain-tooltip{position:absolute;top:calc(100% + 10px);width:620px;left:50%;transform:translateX(-50%);font-size:16px;line-height:1.35;pointer-events:none;text-wrap:balance}
 .terrain-tooltip span,.terrain-tooltip strong{display:none}
 .terrain-tooltip p{margin:0;font-size:16px}
 .landscape-steps{display:flex;justify-content:center;gap:3px;margin-top:61px}
 .landscape-steps button{flex-direction:column;width:120px;font-size:16px;padding:8px 4px}
-.landscape-steps button.is-active{color:#94efdb;background:#132a33}
 @media(max-width:1050px){
  .directions{position:fixed;display:flex;justify-content:center;bottom:89px;left:0;width:100%;gap:5px;pointer-events:none}
  .directions button,.directions .up,.directions .down{position:static;transform:none;pointer-events:auto;min-height:36px;font-size:13px;padding:7px 11px}
@@ -215,7 +207,6 @@ main:not(.global) .roads{opacity:.17}
 @media(max-width:849px){
  .directions{bottom:72px;flex-wrap:wrap}
  .directions button,.directions .up,.directions .down{font-size:12px;padding:6px 8px;gap:4px}
- .directions span{font-size:16px}
  .branch-view h2{font-size:40px}
  .branch-view small,.reading p,.leaf b,.landscape-steps button{font-size:19px}
  .reading h3{font-size:28px}
@@ -232,7 +223,6 @@ main:not(.global) .roads{opacity:.17}
 .loss-view h3{margin:13px 0 0;font:600 19px/1.25 Manrope,sans-serif;color:#99dece;letter-spacing:-.02em}
 .loss-view h2{font-size:34px}
 .loss-view .terrain-tooltip p{font-size:16px;line-height:1.35}
-.loss-view .landscape-steps button.is-active{background:#153039;color:#a7efde}
 @media(max-width:540px){
  .loss-view h3{font-size:24px}
  .loss-view .terrain-tooltip p{font-size:20px;line-height:1.2}
@@ -272,11 +262,13 @@ main:not(.global) .roads{opacity:.17}
 .viewport-controls nav svg{width:20px;height:20px}
 @media(min-width:1051px){
  .directions button{font-size:16px;font-weight:600;min-height:44px;padding:8px 15px;color:#eaf2fa;background:#111e2af5;border-color:#395064;box-shadow:0 6px 22px #02071055}
- .directions span{font-size:21px}
  .directions .down{bottom:91px}
  .directions .left,.directions .right{top:46%;transform:translateY(-50%)}
  .directions .left{left:2.2%}
  .directions .right{right:2.2%}
+ .directions[data-narrow=true] :is(.left,.right){
+  flex-direction:column-reverse;gap:5px;padding:8px 10px;border-radius:16px;font-size:14px
+ }
  .viewport-controls nav{font-size:16px;gap:10px;padding:6px}
 }
 @media(max-width:1050px){
@@ -310,12 +302,44 @@ main:not(.global) .roads{opacity:.17}
 .process>svg{display:block}
 .plot-hits{position:absolute;top:0;left:50%;transform:translateX(-50%);pointer-events:none}
 .plot-hits button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:40px;height:40px;border-radius:50%}
-.process-detail{align-self:center;font-size:17px;line-height:1.38;text-wrap:balance;margin:0;color:#d2dee6}
+.dark .process{
+ --depth-0:#ffa58f;--depth-1:#f499bf;--depth-2:#c5a1ff;--depth-3:#9caeff;
+ --depth-4:#70c6fa;--depth-5:#55dce8;--depth-6:#77f3c6;
+ --trajectory:#fff9e9
+}
+.light .process{
+ --depth-0:#b64c32;--depth-1:#b2386d;--depth-2:#8b48bd;--depth-3:#5058bd;
+ --depth-4:#1b6fbc;--depth-5:#047881;--depth-6:#00694e;
+ --trajectory:#172640
+}
+.process-detail{
+ align-self:center;font-size:17px;font-weight:500;line-height:1.38;text-wrap:balance;
+ margin:0;color:var(--text)
+}
+.terrain-grid{stroke:var(--line);stroke-opacity:.46}
+.terrain-band{stroke-width:1.8}
+.descent-segment{stroke:var(--trajectory);stroke-width:3.5;stroke-linecap:round}
+.terrain-checkpoint text{
+ fill:var(--text);font:650 17px Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+ text-anchor:middle;paint-order:stroke;stroke:var(--scene);stroke-width:5px;stroke-linejoin:round
+}
+.checkpoint-halo{fill:var(--step);opacity:.16}
+.checkpoint-shell{fill:var(--scene);stroke:var(--step);stroke-width:2}
+.checkpoint-core{fill:var(--step)}
+.is-active .checkpoint-halo{opacity:.45}
+.is-active .checkpoint-shell{stroke-width:3;stroke:var(--trajectory)}
+.terrain-checkpoint.is-active text{fill:var(--step);font-weight:800}
+.terrain-runner{fill:var(--trajectory);stroke:var(--scene);stroke-width:1.6}
+.process .landscape-steps button{color:var(--secondary);font-weight:500}
+.process .landscape-steps button svg{color:var(--step,var(--mint))}
+.process .landscape-steps button:is(:hover,.is-active){
+ color:var(--step,var(--mint));
+ background:color-mix(in srgb,currentColor 13%,var(--scene))
+}
+.process .landscape-steps button.is-active{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 45%,transparent)}
 .process .landscape-steps{margin:0;align-items:center;gap:4px}
 .process .landscape-steps button{width:110px;padding:8px 3px;min-height:51px}
 .process .landscape-steps button:last-child{width:40px;font-size:16px}
-.process .terrain-checkpoint text{paint-order:stroke;stroke:#0b141d;stroke-width:5px}
-.process .terrain-runner{fill:#ffce87;filter:drop-shadow(0 0 5px #f9ab41)}
 .viewport-controls header .theme-toggle{margin:0 0 0 auto;padding:10px;border-radius:50%}
 .viewport-controls nav{gap:7px;padding:5px;font-size:14px;border-radius:18px}
 .viewport-controls nav button{padding:8px}
@@ -327,10 +351,11 @@ main:not(.global) .roads{opacity:.17}
  .viewport-controls nav{font-size:13px;gap:4px}
  .viewport-controls nav button:last-child{padding:10px;font-size:13px}
  .viewport-controls header .theme-toggle{padding:7px}
- .process-detail{font-size:21px;line-height:1.25}
- .process .landscape-steps button{font-size:18px}
+ .process-detail{font-size:23px;line-height:1.25}
+ .process .landscape-steps button{font-size:21px}
+ .process .landscape-steps svg{width:23px;height:23px}
  .process .landscape-steps button:last-child{width:54px}
- .process .terrain-checkpoint text{font-size:20px}
+ .process .terrain-checkpoint text{font-size:22px}
  .loss-view .process{grid-template-rows:auto 75px auto}
 }
 @media(max-width:390px){
@@ -346,13 +371,13 @@ main:not(.global) .roads{opacity:.17}
 .light .global .fields{opacity:.95}
 .light .global .cortex{opacity:.66}
 .light .point,.light .directions button{--day-color:color-mix(in srgb,var(--c) 45%,#03223c)}
-.light .reading h3,.light .leaf b,.light .landscape-steps button{color:var(--ink)}
+.light .reading h3,.light .leaf b{color:var(--ink)}
 .light :is(small,footer,p),.light .overview button{color:var(--soft)}
 .light .loss-view h3,.light nav .play,.light header button svg,.light .theme-toggle{color:#10695f}
 .light :is(nav,.overview,.exit-focus,.directions button){
  background:#ffffffef;border-color:#c1d1dc;color:var(--ink);box-shadow:0 4px 16px #344f6412
 }
-.light .directions span{color:var(--day-color)}
+.light .directions kbd{color:var(--day-color)}
 .light button:hover,.light a:hover{background:#e0eeef;color:#114943}
 .light nav button:last-child{background:#17695f;color:white}
 .light :is(button,a):focus-visible{outline-color:#006d65}
@@ -361,15 +386,8 @@ main:not(.global) .roads{opacity:.17}
 .light .leaf span{
  color:var(--day-color);background:white;border-color:var(--day-color);box-shadow:0 4px 12px #22394910
 }
-.light .loss-view .landscape-steps button.is-active{background:#d6efe9;color:#114c45;box-shadow:0 0 0 3px #4696884d}
 .light .leaf[data-active=true] b,.light .reading a{color:var(--day-color)}
 .light .stems{filter:brightness(.6) saturate(1.4)}
-.light .terrain-grid{stroke:#d0dce3}
-.light .terrain-band{stroke:#287d77;fill:#1682720a}
-.light .descent-segment,.light .checkpoint-shell{stroke:#11645c}
-.light .checkpoint-shell{fill:white}
-.light .checkpoint-core,.light .terrain-runner{fill:#bf5217}
-.light .process .terrain-checkpoint text{fill:#1c3847;stroke:var(--paper)}
 
 /* Career is the final stop inside the brain before the contact channel. */
 
@@ -383,15 +401,9 @@ main:not(.global) .roads{opacity:.17}
 .dark .leaf b{background:#22262df5}
 .dark :is(.overview,nav,.exit-focus,.directions button){background:#2b2f36;border-color:#454c55}
 .dark :is(footer,small,.overview button){color:#bdc6cf}
-.dark .terrain-grid{stroke:#3c474f}
-.dark .process .terrain-checkpoint text{stroke:#23262b}
 .atlas .plot-hits button,.atlas .plot-hits button:is(:hover,:focus,:active){background:transparent;box-shadow:none}
 .atlas .plot-hits button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .light .plot-hits button:focus-visible{outline-color:#076c64}
-.light .process .is-active .checkpoint-halo{fill:#0d948833}
-.light .process .is-active .checkpoint-shell{fill:white;stroke:#006e62;stroke-width:3}
-.light .process .is-active text{fill:#006155;stroke:#f4f8fa;stroke-width:6px}
-.light .process .terrain-runner{fill:#b64c15;filter:none}
 
 /* Navigation lines, in portfolio section order. */
 .dark{
@@ -416,8 +428,6 @@ main:not(.global) .roads{opacity:.17}
 .light .roads .cortex .pulse{fill:#14675f;filter:none}
 .light .branch-view .stems{filter:none;color:var(--day-color)}
 .light .branch-view .stems path{stroke:var(--day-color)}
-.light .process .terrain-band{stroke:#257b74}
-.light .process .terrain-grid{stroke:#c5d5de}
 
 /* The label changes within a fixed-size row, independent of SVG content. */
 .viewport-controls .overview[data-open=true]{width:178px}
@@ -440,9 +450,16 @@ main:not(.global) .roads{opacity:.17}
  width:auto;height:40px;gap:9px;padding:0 10px 0 13px;border-radius:14px;
  font:500 14px Geist,system-ui,sans-serif;letter-spacing:0;white-space:nowrap
 }
-.exit-focus kbd{
- border:1px solid currentColor;border-radius:5px;padding:2px 5px;
- opacity:.67;font:500 11px Geist,system-ui,sans-serif
+.viewport-controls kbd{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ height:22px;padding:0 6px;border-radius:6px;
+ border:1px solid color-mix(in srgb,currentColor 42%,transparent);
+ font:550 12px/1 Geist,system-ui,sans-serif;letter-spacing:normal
+}
+.exit-focus kbd{color:var(--secondary)}
+@media(max-width:849px){
+ .directions kbd span{display:none}
+ .directions kbd{border:0;padding:0;height:auto}
 }
 .viewport-controls header .exit-focus:hover{border-color:#69b3aa}
 .viewport-controls .tour-dock{
@@ -453,6 +470,79 @@ main:not(.global) .roads{opacity:.17}
 .tour-position small{font-variant-numeric:tabular-nums}
 .viewport-controls .tour-dock button{min-height:38px;min-width:38px}
 .viewport-controls .tour-dock .play{border-radius:12px}
+
+.tour-end {
+  position:absolute;
+  inset:64px 0 20px;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px;
+  font-size:clamp(16px,1.2vw,22px);
+  text-align:center;
+}
+.tour-end-trail {
+  display:flex;
+  align-items:center;
+  gap:.83em;
+  margin:auto 0 1.25em;
+  background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;
+}
+.tour-end-trail i {
+  width:.5em;
+  aspect-ratio:1;
+  border-radius:50%;
+  box-shadow:0 0 0 3px var(--scene);
+}
+.tour-end-trail i:last-child {outline:1px solid var(--route-3);outline-offset:3px}
+.tour-end h1 {
+  color:var(--text);
+  font:800 clamp(34px,4.5vw,84px)/1.14 Manrope,sans-serif;
+  letter-spacing:-.055em;
+  margin:0;
+  outline:none;
+}
+.tour-end h1 span {
+  display:block;
+  margin-bottom:.85em;
+  font:600 clamp(12px,1vw,17px)/1.4 Geist,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--secondary);
+}
+.tour-end-options {
+  display:flex;
+  gap:1em;
+  margin:2em auto auto;
+}
+.atlas .tour-end-options button {
+  --choice:var(--mint);
+  gap:.8em;
+  width:15em;
+  max-width:88vw;
+  padding:1.1em;
+  font-weight:600;
+  color:var(--text);
+  background:color-mix(in srgb,var(--choice) 6%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--choice) 48%,var(--panel));
+  border-radius:1em;
+}
+.atlas .tour-end-options button:first-child {--choice:var(--lilac)}
+.tour-end-options svg {width:1.55em;height:1.55em;color:var(--choice)}
+.tour-end-options svg:last-child {margin-left:auto;width:1.1em}
+.atlas .tour-end-options button:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--choice) 14%,var(--panel));
+  border-color:var(--choice);
+}
+@media(max-width:570px) {
+  .tour-end-options {flex-direction:column}
+}
+@media(max-height:420px) {
+  .tour-end {inset:48px 0 0}
+  .tour-end-options {margin-top:1em;gap:.6em}
+  .atlas .tour-end-options button {padding:.65em}
+}
 @media(min-width:850px){
  .viewport-controls footer{bottom:37px}
 }
@@ -473,7 +563,7 @@ main:not(.global) .roads{opacity:.17}
  .tour-position{flex-direction:column;gap:1px;align-items:flex-start;padding:0 4px}
  .tour-position small{display:flex;font-size:11px}
  .viewport-controls header .exit-focus span{font-size:0}
- .viewport-controls header .exit-focus span:after{content:"Map";font-size:14px}
+ .viewport-controls header .exit-focus span:after{content:attr(data-short);font-size:14px}
 }
 @media(max-width:355px){
  .viewport-controls .tour-dock button:first-child:not(.play){min-width:30px;padding:4px}
@@ -481,6 +571,10 @@ main:not(.global) .roads{opacity:.17}
 }
 
 @media(prefers-reduced-motion:no-preference){
- .board .branch-view{animation:arrive .18s ease-out}
+ main[data-moving=true].global + .viewport-controls :is(.atlas-greeting,.atlas-footer,.intro-fallback,.intro-map){
+  animation:depart .24s ease-out both
+ }
+ @keyframes depart{to{opacity:0;visibility:hidden}}
+ .overview,.directions,.exit-focus{animation:arrive .18s ease-out}
  @keyframes arrive{from{opacity:0}to{opacity:1}}
 }

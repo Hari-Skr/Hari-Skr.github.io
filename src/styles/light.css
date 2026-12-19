@@ -896,11 +896,7 @@ body::after {
   letter-spacing: 0.12em;
 }
 
-.stage:nth-child(1)::after { content: "NODE / 01"; }
-.stage:nth-child(2)::after { content: "NODE / 02"; }
-.stage:nth-child(3)::after { content: "NODE / 03"; }
-.stage:nth-child(4)::after { content: "NODE / 04"; }
-.stage:nth-child(5)::after { content: "NODE / 05"; }
+.stage::after { content: attr(data-node-label); }
 
 .stage-heading {
   grid-template-columns: minmax(0, 1fr) minmax(340px, 450px);

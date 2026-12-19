@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "v2": "vite --open /atlas.html",
+    "v2": "vite --host --open /atlas.html",
     "build": "vite build",
     "preview": "vite preview",
+    "preview:v2": "vite preview --host --open /atlas.html",
     "lint": "eslint ."
   },
   "dependencies": {

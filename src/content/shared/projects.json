@@ -1,0 +1,73 @@
+[
+  {
+    "id": "01",
+    "title": "StratLog",
+    "type": "Developer platform",
+    "period": "2026 — Present",
+    "summary": "A social network where developers share project milestones and discover open projects.",
+    "contribution": "I’m building the web app and its APIs, running services in Docker, and designing how projects are recommended.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "PostgreSQL",
+      "Docker"
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Efficiently AI",
+    "type": "Full-Stack & Applied AI",
+    "period": "2024 — 2025",
+    "summary": "A planning app that helps users organize unfinished tasks into a weekly schedule.",
+    "contribution": "I built the full-stack application and its AI-assisted scheduling logic.",
+    "stack": [
+      "Python",
+      "Django",
+      "JavaScript",
+      "Tailwind",
+      "AI/ML"
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Code2Graph",
+    "type": "Developer Tool",
+    "period": "2024",
+    "summary": "A developer tool that turns code or written logic into an explorable graph.",
+    "contribution": "I connected the language model that generates the graph data to the Django backend and web interface.",
+    "stack": [
+      "Django",
+      "Applied AI",
+      "Knowledge Graphs",
+      "Web"
+    ]
+  },
+  {
+    "id": "04",
+    "title": "AssistAI",
+    "type": "Applied AI",
+    "period": "2024",
+    "summary": "A customer support agent that searches for relevant material before generating an answer.",
+    "contribution": "I built the retrieval workflow using semantic search and fine-tuned a language model.",
+    "stack": [
+      "RAG",
+      "Semantic Search",
+      "NLP",
+      "Python"
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Lunar Lander Automation",
+    "type": "Deep Reinforcement Learning",
+    "period": "2024",
+    "summary": "A reinforcement learning agent that learns to land a spacecraft in a simulator.",
+    "contribution": "I built and trained the agent using OpenAI Gym; training converged within 300 simulation episodes.",
+    "stack": [
+      "Reinforcement Learning",
+      "OpenAI Gym",
+      "Python",
+      "Optimization"
+    ]
+  }
+]

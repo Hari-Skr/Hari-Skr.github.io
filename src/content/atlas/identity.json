@@ -1,0 +1,15 @@
+{
+  "chess": "https://www.chess.com/member/hari-skr",
+  "role": "Backend & AI Engineer",
+  "prompt": "My process",
+  "approach": "How I build software",
+  "greeting": "Hello, I’m",
+  "aside": "A mind map of what I build and learn.\nPick a node to explore.",
+  "offDuty": "Where my evenings go",
+  "work": [
+    "I build backend services and AI systems.",
+    "I build pipelines that turn raw data into reports.",
+    "I fine-tune models and deploy them in the cloud.",
+    "I built a tool that turns code into an explorable graph."
+  ]
+}

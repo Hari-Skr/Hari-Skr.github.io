@@ -1,0 +1,51 @@
+[
+  {
+    "label": "Profile",
+    "hint": "How I design, test, and release software"
+  },
+  {
+    "label": "University",
+    "title": "Computer science",
+    "hint": "Amrita Vishwa Vidyapeetham"
+  },
+  {
+    "label": "Skills",
+    "title": "Technical skills",
+    "hint": "From algorithms to infrastructure"
+  },
+  {
+    "label": "Experience",
+    "title": "Experience",
+    "hint": "Data engineering and applied AI"
+  },
+  {
+    "label": "Projects",
+    "title": "Selected projects",
+    "hint": "Developer tools, AI applications and simulations"
+  },
+  {
+    "label": "Certifications",
+    "title": "Certifications",
+    "hint": "DataCamp · freeCodeCamp · CodeChef"
+  },
+  {
+    "label": "Contact",
+    "title": "Get in touch",
+    "hint": "Email, GitHub and social links"
+  },
+  {
+    "label": "School",
+    "title": "School education",
+    "hint": "CBSE · Computer science"
+  },
+  {
+    "label": "Mentoring",
+    "title": "ACM mentoring",
+    "hint": "Intercampus AI Student Interest Group"
+  },
+  {
+    "label": "Side quests",
+    "title": "Side quests",
+    "hint": "What I play, watch, and laugh at"
+  }
+]

@@ -1,3 +1,4 @@
+import ui from '../../content/portfolio/EducationStage.json'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { ArrowRight, BrainCircuit, ChevronLeft, ChevronRight, GraduationCap, Medal } from 'lucide-react'
 import { education } from '../../data/portfolio'
@@ -5,25 +6,25 @@ import { StageHeading } from './Stage'
 
 const educationCards = [
   {
-    label: 'Degree',
-    shortLabel: 'Degree',
+    label: ui.degree,
+    shortLabel: ui.degreeShort,
     title: education.degree,
     copy: education.university,
     detail: education.period,
     Icon: GraduationCap,
   },
   {
-    label: 'Specialization',
-    shortLabel: 'AI & ML',
+    label: ui.specialization,
+    shortLabel: ui.specializationShort,
     title: education.specialization,
-    copy: 'Computer Science',
+    copy: ui.field,
     Icon: BrainCircuit,
   },
   {
-    label: 'Academic recognition',
-    shortLabel: 'Silver medal',
-    title: 'Silver Medal',
-    copy: 'Academic Excellence',
+    label: ui.recognition,
+    shortLabel: ui.medalShort,
+    title: ui.medal,
+    copy: ui.award,
     Icon: Medal,
     isAward: true,
   },
@@ -116,24 +117,24 @@ export default function EducationStage() {
     <>
       <div className="career-stage-header education-stage-header">
         <StageHeading
-          kicker="Education / Foundation"
-          title="Education and"
-          accent="recognition."
-          description="A computer-science degree, an AI and machine-learning specialization, and a Silver Medal for Academic Excellence."
+          kicker={ui.kicker}
+          title={ui.title}
+          accent={ui.accent}
+          description={ui.description}
         />
 
         {hasOverflow && (
-          <div className="career-carousel-controls" aria-label="Education carousel navigation">
+          <div className="career-carousel-controls" aria-label={ui.navigation}>
             <button
               type="button"
               className="career-nav-btn"
               onClick={() => scrollToIndex(activeIndex - 1)}
               disabled={activeIndex === 0}
-              aria-label="Previous education card"
+              aria-label={ui.previous}
             >
               <ChevronLeft size={18} strokeWidth={2} />
             </button>
-            <div className="career-step-list" role="group" aria-label="Select an education card">
+            <div className="career-step-list" role="group" aria-label={ui.select}>
               {educationCards.map((item, index) => (
                 <button
                   key={item.label}
@@ -153,7 +154,7 @@ export default function EducationStage() {
               className="career-nav-btn"
               onClick={() => scrollToIndex(activeIndex + 1)}
               disabled={activeIndex === educationCards.length - 1}
-              aria-label="Next education card"
+              aria-label={ui.next}
             >
               <ChevronRight size={18} strokeWidth={2} />
             </button>
@@ -164,7 +165,7 @@ export default function EducationStage() {
       <section
         className="education-simple education-carousel-section"
         data-reveal
-        aria-label="Education and academic recognition"
+        aria-label={ui.region}
       >
         <div
           className="career-carousel-frame education-carousel-frame"
@@ -185,7 +186,7 @@ export default function EducationStage() {
                   <article
                     className={`education-card ${item.isAward ? 'education-card-award' : ''} ${isLinked ? 'is-linked' : ''}`}
                     tabIndex="0"
-                    aria-label={item.isAward ? 'Silver Medal for Academic Excellence' : undefined}
+                    aria-label={item.isAward ? ui.awardLabel : undefined}
                     onMouseEnter={() => setHoveredCard(index)}
                     onMouseLeave={() => setHoveredCard(null)}
                     onFocus={() => setHoveredCard(index)}
@@ -205,7 +206,7 @@ export default function EducationStage() {
                           <span className="award-medal-ring">
                             <span className="award-medal-face">
                               <Medal size={34} strokeWidth={1.35} />
-                              <b>EXCELLENCE</b>
+                              <b>{ui.badge}</b>
                             </span>
                           </span>
                         </div>
@@ -228,7 +229,7 @@ export default function EducationStage() {
                         hoveredCard === index || hoveredCard === index + 1 ? 'is-card-adjacent' : ''
                       } ${hoveredLink === index ? 'is-hovered' : ''}`}
                       data-link-index={index}
-                      aria-label={`Show next education card: ${educationCards[index + 1].title}`}
+                      aria-label={`${ui.showNext} ${educationCards[index + 1].title}`}
                       onClick={() => scrollToIndex(index + 1)}
                       onMouseEnter={() => setHoveredLink(index)}
                       onMouseLeave={() => setHoveredLink(null)}
@@ -250,14 +251,14 @@ export default function EducationStage() {
           </div>
         </div>
 
-        <div className="career-carousel-pagination education-carousel-pagination" aria-label="Education card navigation">
+        <div className="career-carousel-pagination education-carousel-pagination" aria-label={ui.pagination}>
           {educationCards.map((item, index) => (
             <button
               key={`education-dot-${item.label}`}
               type="button"
               className={`career-pagination-dot ${hoveredCard === index ? 'is-card-hovered' : ''}`}
               onClick={() => scrollToIndex(index)}
-              aria-label={`Jump to ${item.title}`}
+              aria-label={`${ui.jump} ${item.title}`}
               aria-current={activeIndex === index ? 'true' : undefined}
             >
               <span className="dot-pill" />

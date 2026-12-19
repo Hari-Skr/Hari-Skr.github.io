@@ -1,6 +1,8 @@
+import labels from '../../content/portfolio/Stage.json'
+
 export default function Stage({ id, children }) {
   return (
-    <section className={`stage stage-${id}`} id={id}>
+    <section className={`stage stage-${id}`} id={id} data-node-label={labels[id]}>
       <div className="stage-inner">
         <div className="stage-content">{children}</div>
       </div>

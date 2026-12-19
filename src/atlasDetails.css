@@ -41,57 +41,83 @@
 .atlas .branch-view>small{color:var(--secondary)}
 .atlas .branch-view button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 
+.project-stack{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:7px;
+ margin:15px auto 0;padding:0;list-style:none
+}
+.project-stack li{
+ padding:4px 10px;border-radius:7px;color:var(--blue);white-space:nowrap;
+ background:color-mix(in srgb,var(--blue) 9%,var(--scene));
+ border:1px solid color-mix(in srgb,var(--blue) 24%,var(--scene));
+ font:500 14px/1.3 Geist,system-ui,sans-serif
+}
+@media(max-width:849px){
+ .project-stack{margin-top:12px}
+ .project-stack li{font-size:18px}
+}
+
 /* The SVG and its buttons share the same four column centers. */
 .skill-flow{
  --foundation:var(--mint);--tool:var(--blue);--team:var(--lilac);
+ --tone:var(--foundation);
  --surface:color-mix(in srgb,var(--panel) 85%,var(--scene));
 }
-.skill-flow.horizontal{width:780px}
 .skill-heading{
- position:absolute;top:72px;transform:translateX(-50%);white-space:nowrap;
+ position:absolute;top:61px;transform:translateX(-50%);white-space:nowrap;
  color:var(--secondary);font:600 12px/1.4 Geist,sans-serif;
  text-transform:uppercase;letter-spacing:.11em
 }
 .skill-paths{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
-.skill-paths g{--signal:var(--foundation)}
-.skill-paths [data-stage="1"]{--signal:var(--tool)}
-.skill-paths [data-stage="2"]{--signal:var(--team)}
-.skill-paths path{stroke:var(--line);stroke-width:1.3;stroke-linecap:round;opacity:.35}
-.skill-paths .linked path{stroke:var(--signal);opacity:.48}
+.dark .skill-paths{--inputs:#55deb0;--tools:#65b5ff;--outputs:#d59bff}
+.light .skill-paths{--inputs:#007353;--tools:#1065b5;--outputs:#8835b6}
+.skill-paths [data-stage="0"]{stroke:var(--inputs)}
+.skill-paths [data-stage="1"]{stroke:var(--tools)}
+.skill-paths [data-stage="2"]{stroke:var(--outputs)}
+.skill-paths path{stroke-width:1.2;stroke-linecap:round;opacity:.35}
+.skill-paths [data-stage="0"] .dimmed{stroke-width:1;opacity:.3}
+.skill-paths .linked path{opacity:.78}
 .skill-paths .impulse{opacity:0;stroke-dasharray:4 96;stroke-width:2.8}
 .skill-paths .linked .impulse{opacity:1;animation:skill-signal 2.4s linear infinite}
 @keyframes skill-signal{to{stroke-dashoffset:-100}}
 .skill-flow .skill-point{
- --tone:var(--foundation);
  position:absolute;transform:translate(-50%,-50%);border-radius:50%;
  padding:0;gap:9px;background:none;color:var(--text);
  font:600 15px/1.2 Geist,sans-serif;white-space:nowrap
 }
 .skill-point b{font-weight:inherit}
 .skill-point span{display:grid;place-items:center;flex:none;color:var(--tone)}
-.skill-flow .layer-1{--tone:var(--tool)}
-.skill-flow .layer-2{--tone:var(--team)}
-.skill-flow .layer-3{--tone:var(--foundation)}
-.skill-flow.horizontal :is(.layer-0,.layer-2) b{
- position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%)
+.skill-flow .layer-1,.skill-flow output[data-layer="1"]{--tone:var(--tool)}
+.skill-flow .layer-2,.skill-flow output[data-layer="2"]{--tone:var(--team)}
+/* Keep the icon on the path endpoint and include the label in the hit area. */
+.skill-flow.horizontal .layer-0{
+ width:165px;transform:translate(calc(-100% + 23px),-50%);
+ flex-direction:row-reverse;justify-content:flex-start;gap:12px;border-radius:23px
 }
-.skill-flow.horizontal .layer-0 span{width:56px;height:56px;border-radius:50%}
+.skill-flow.horizontal .layer-0 span{width:46px;height:46px;border-radius:50%}
 .skill-flow.horizontal .layer-2 span{
- width:88px;height:88px;border-radius:50%;outline:1px solid var(--team);outline-offset:5px
+ width:76px;height:76px;border-radius:50%;outline:1px solid var(--team);outline-offset:5px
 }
-.skill-flow.horizontal .layer-2 b{top:calc(100% + 16px);font:700 17px Manrope,sans-serif}
+.skill-flow.horizontal .layer-2 b{
+ position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);
+ font:700 17px Manrope,sans-serif
+}
 .skill-flow .layer-1,.skill-flow .layer-3,.skill-flow.vertical .skill-point{
- justify-content:flex-start;width:148px;height:48px;border-radius:13px;padding:0 13px
+ justify-content:flex-start;width:202px;height:42px;border-radius:12px;padding:0 14px
 }
-.skill-flow .layer-3{width:166px;height:54px;border-radius:27px}
+.skill-flow .layer-3{width:166px;height:50px;border-radius:25px}
 .skill-flow .layer-3>svg{margin-left:auto;color:var(--tone);flex:none}
 .skill-flow.horizontal :is(.layer-0,.layer-2) span,
 .atlas .skill-flow :is(.layer-1,.layer-3),.atlas .skill-flow.vertical .skill-point{
- background:color-mix(in srgb,var(--tone) 5%,var(--surface));
- border:1px solid color-mix(in srgb,var(--tone) 46%,var(--surface));
+ background:color-mix(in srgb,var(--tone) 4%,var(--surface));
+ border:1px solid color-mix(in srgb,var(--tone) 32%,var(--surface));
  transition:background .18s,border-color .18s,box-shadow .18s
 }
 .atlas .skill-flow .skill-point:is(:hover,[data-current=true]){color:var(--tone)}
+.atlas .skill-flow.horizontal .layer-0[data-related] span,
+.atlas .skill-flow .layer-1[data-related],
+.atlas .skill-flow.vertical .layer-0[data-related]{
+ border-color:var(--tone)
+}
 .atlas .skill-flow.horizontal :is(.layer-0,.layer-2):hover{background:none}
 .atlas .skill-flow.horizontal :is(.layer-0,.layer-2)[data-current=true] span,
 .atlas .skill-flow :is(.layer-1,.layer-3)[data-current=true],
@@ -99,15 +125,38 @@
  background:color-mix(in srgb,var(--tone) 13%,var(--surface));border-color:var(--tone);
  box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 12%,transparent)
 }
-.skill-flow output{position:absolute;top:452px;left:0;width:100%;font:400 17px/1.4 Geist,sans-serif;color:var(--text);text-wrap:balance}
-.skill-flow output strong{display:block;font-size:13px;color:var(--secondary);letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
-.skill-flow.vertical .skill-point{width:184px;height:54px;justify-content:center;gap:6px;font-size:18px;padding:0 5px}
-.skill-flow.vertical .layer-0{border-radius:28px}
-.skill-flow.vertical .layer-1{width:148px;font-size:17px}
-.skill-flow.vertical .layer-2{width:218px;height:56px;border-radius:28px}
-.skill-flow.vertical .layer-3{width:210px;padding-inline:19px;border-radius:28px}
-.skill-flow.vertical output{top:463px;font-size:19px}
-.skill-flow.vertical output strong{display:none}
+.skill-flow output{
+ position:absolute;top:431px;inset-inline:40px;padding:14px 12px 0;
+ font:400 16px/1.35 Geist,sans-serif;color:var(--text);text-wrap:balance
+}
+.skill-flow output::before{
+ content:"";position:absolute;inset:0 0 auto;height:1px;
+ background:linear-gradient(90deg,transparent,var(--line) 24% 76%,transparent)
+}
+.skill-flow output strong{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ font:600 15px/1.3 Geist,sans-serif;color:var(--tone);margin-bottom:5px
+}
+.skill-flow.vertical .skill-heading{
+ z-index:1;padding-inline:12px;border-radius:8px;background:var(--scene);font-size:17px
+}
+.skill-flow.vertical .skill-point{
+ justify-content:center;gap:8px;height:68px;padding:0 10px;
+ font-size:21px;line-height:1.15;white-space:normal;text-wrap:balance
+}
+.skill-flow.vertical .layer-0{
+ flex-direction:column;gap:5px;width:144px;height:76px;padding:0 2px;
+ border-radius:18px;font-size:19px;letter-spacing:-.025em
+}
+.skill-flow.vertical .layer-1{width:182px;height:66px;border-radius:15px;font-size:20px}
+.skill-flow.vertical .layer-1 span svg{width:23px;height:23px}
+.skill-flow.vertical .layer-2{width:248px;border-radius:34px}
+.skill-flow.vertical .layer-3{width:246px;padding-inline:22px;border-radius:34px}
+.skill-flow.vertical .layer-3 svg{width:23px;height:23px}
+.skill-flow.vertical output{top:calc(100% - 132px);inset-inline:10px;padding-top:12px;font-size:21px}
+.skill-flow.vertical output strong{font-size:20px}
+.vertical .skill-paths [data-stage="0"] .dimmed{opacity:.16}
+.vertical .skill-paths [data-stage="0"] .impulse{stroke-dasharray:2.5 97.5}
 
 /* One TCP connection, with a packet moving in only one direction at a time. */
 .exchange{
@@ -160,7 +209,7 @@
 }
 .handshake-transcript{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .contact-actions{
- display:grid;grid-template-columns:repeat(4,134px);gap:14px;justify-content:center
+ display:grid;grid-template-columns:repeat(3,164px);gap:14px;justify-content:center
 }
 .atlas .contact-actions a{
  flex-direction:column;gap:10px;min-height:98px;border:1px solid var(--line);
@@ -178,7 +227,7 @@
 
 /* Degree nodes and the silver distinction. */
 .learning{--study:var(--lilac)}
-.stages{display:flex;justify-content:center;margin:44px auto 0;gap:46px}
+.stages{--signal-period:2.8s;display:flex;justify-content:center;margin:44px auto 0;gap:46px}
 .stages button{
  position:relative;width:174px;flex-direction:column;gap:13px;padding:0;
  color:var(--text);background:transparent;font:600 17px Manrope,sans-serif
@@ -201,14 +250,40 @@
 }
 .stages button:not(:last-child) span:before{
  content:"";position:absolute;left:calc(100% + 10px);width:7px;height:7px;top:calc(50% - 3px);
- background:var(--study);border-radius:50%;animation:stage-signal 2.8s ease-in-out infinite;z-index:1
+ background:var(--study);border-radius:50%;animation:stage-signal var(--signal-period) ease-in-out infinite;
+ animation-play-state:inherit;z-index:1
 }
 @keyframes stage-signal{0%{opacity:0;transform:translateX(0)}20%,80%{opacity:1}100%{opacity:0;transform:translateX(104px)}}
-.stages .silver-medal{width:42px;height:50px;position:absolute;top:92%;left:calc(50% - 21px);pointer-events:none;transform-origin:50% 0;animation:medal-reveal .45s ease-out}
-@keyframes medal-reveal{from{opacity:0;transform:translateY(-5px) rotate(-16deg)}to{opacity:1;transform:none}}
-.stages:has(.medal-node) b{margin-top:36px}
+.medal-node .silver-medal{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:92px;height:92px;pointer-events:none
+}
+.medal-shine{opacity:0}
+/* The incoming detail stays paused until the camera arrives. Switch faces
+   when the whole node is edge-on, then leave the silver face visible. */
+@media(prefers-reduced-motion:no-preference){
+ .medal-node{animation:medal-spin 1.2s both}
+ .medal-node .silver-medal{animation:medal-reveal 1.2s both}
+ .medal-shine{
+  /* Sweep once as the spin settles, then center a sweep on every second arrival. */
+  --shine-period:calc(2 * var(--signal-period));
+  animation:medal-shine var(--shine-period) .82s backwards,
+            medal-shine var(--shine-period) linear calc(.95 * var(--shine-period)) infinite
+ }
+}
+@keyframes medal-spin{
+ 0%{transform:perspective(380px) rotateY(0);animation-timing-function:ease-in}
+ 25%{transform:perspective(380px) rotateY(90deg);animation-timing-function:cubic-bezier(.25,.53,.35,1)}
+ 82%{transform:perspective(380px) rotateY(372deg) scale(1.04)}
+ 100%{transform:perspective(380px) rotateY(360deg)}
+}
+@keyframes medal-reveal{0%,24.9%{opacity:0}25%,100%{opacity:1}}
+@keyframes medal-shine{
+ 0%{transform:translateX(-90px);opacity:0}
+ 3%,7%{opacity:1}
+ 10%,100%{transform:translateX(90px);opacity:0}
+}
 .learning .reading{top:323px}
-.learning:has(.medal-node) .reading{top:355px}
 .learning .reading h3{font-size:29px}
 @media(max-width:849px){
  .stages small,.packet span,.stages button,.contact-view>button{font-size:20px}
@@ -218,7 +293,6 @@
 }
 @media(prefers-reduced-motion:reduce){
  .skill-paths .impulse,.stages button span:before,.packet{display:none}
- .stages .silver-medal{animation:none}
  .wire-line{visibility:hidden}
  .handshake-transcript{
   clip-path:none;width:auto;height:auto;display:grid;gap:7px;
@@ -250,9 +324,10 @@
  padding:5px 18px 8px;border-radius:22px;font:650 54px/1.12 Manrope,sans-serif;
  letter-spacing:-.025em
 }
-.experience-node{width:214px;height:214px}
+.experience-node,.quests-node{width:214px;height:214px}
+.quests-node .moon-doodle{width:53%;color:var(--accent)}
 .experience-node .section-icon{width:96px;height:96px}
-.experience-node b{font-size:59px;top:117%}
+.experience-node b,.quests-node b{font-size:59px;top:117%}
 .core{width:760px;height:540px;flex-direction:column;gap:18px}
 .core .node-buffer{stroke-width:28}
 .core .node-face{stroke-width:3.5}
@@ -280,8 +355,8 @@
  .node{width:215px;height:215px}
  .node .section-icon{width:95px;height:95px}
  .node b{font-size:71px}
- .experience-node{width:240px;height:240px}
- .experience-node b{font-size:73px}
+ .experience-node,.quests-node{width:240px;height:240px}
+ .experience-node b,.quests-node b{font-size:73px}
 }
 @media(prefers-reduced-motion:reduce){
  .node-face,.core small svg{transition:none}
@@ -297,7 +372,8 @@
 .atlas-greeting strong{display:block;color:var(--text);font:800 156px/1.17 Manrope,sans-serif;letter-spacing:-.045em;white-space:nowrap}
 .atlas-greeting strong span{display:block;font:500 56px/1.5 Geist,sans-serif;letter-spacing:-.02em;color:var(--secondary)}
 .intro-role{display:block;font:600 72px/1.35 Geist,sans-serif;color:var(--mint);margin-top:24px}
-.intro-copy{margin-top:90px;min-height:255px}
+.atlas .atlas-greeting .location-joke {margin-top:14px;font-size:48px}
+.intro-copy{margin-top:42px;min-height:220px}
 .atlas-greeting .intro-line{display:block;color:var(--text);font-size:60px;line-height:1.38;min-height:2.8em}
 .atlas-greeting button{color:var(--route-9);pointer-events:auto;font:600 49px/1.35 Geist,sans-serif;padding:22px 0;gap:16px}
 .atlas-greeting button svg{width:46px;height:46px}
@@ -334,30 +410,53 @@
  flex:1;min-width:185px;align-self:flex-start;margin-top:36px;fill:none;stroke:var(--mint);stroke-width:4;
  stroke-linecap:round;stroke-linejoin:round
 }
+.intro-map.below-map{
+ position:absolute;left:50%;transform:translateX(-50%);width:min(96%,350px);
+ min-height:0;height:70px;justify-content:center;gap:6px;text-align:center;
+ font-size:clamp(13px,4.2vw,17px);line-height:1.28;color:var(--secondary)
+}
+.below-map span{white-space:normal;text-wrap:balance;transform:rotate(-2deg)}
+.below-map svg{flex:none;min-width:0;width:clamp(56px,18vw,76px);margin:-14px 0 0;stroke-width:2.6}
+.intro-map.beside-map{
+ position:absolute;left:max(3%,env(safe-area-inset-left));width:34%;min-height:0;
+ transform:translateY(-50%);color:var(--secondary);
+ font-size:clamp(14px,min(2.9vw,5.6vh),23px);line-height:1.28
+}
+.beside-map span{white-space:normal;text-wrap:balance;transform:rotate(-2deg)}
+.beside-map svg{
+ position:absolute;right:-9%;top:100%;margin:0;min-width:0;
+ width:min(56%,26vh);stroke-width:5
+}
+/* Keep touch targets in graph coordinates so they follow each node. */
+.atlas:not([data-layout=desktop]) .graph-layer .node:before{
+ content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:max(100%,var(--tap-size));height:max(100%,var(--tap-size))
+}
+.atlas[data-layout=landscape] .graph-layer .node b{font-size:84px}
+.atlas[data-layout=landscape] .graph-layer .core small{font-size:45px}
+.atlas[data-layout=landscape] .graph-layer .node .section-icon{width:104px;height:104px}
+.atlas[data-layout=landscape] .viewport-controls header{
+ padding-inline:max(3%,env(safe-area-inset-left)) max(3%,env(safe-area-inset-right))
+}
 .atlas .loss-view{padding-top:34px}
 .atlas .loss-view h2{margin-bottom:15px}
-.group-9 .leaf span{border-radius:40% 60% 52% 48% / 58% 43% 57% 42%}
-.group-9 .leaf:nth-of-type(even) span{border-radius:58% 42% 45% 55% / 46% 60% 40% 54%}
-.group-9 .reading h3{font-size:27px}
-.group-9 .reading p{max-width:490px;text-wrap:balance}
-.hobby-pages{position:absolute;bottom:0;width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
-.hobby-pages button{display:grid;place-items:center;width:46px;height:46px;color:var(--mint)}
-.hobby-pages button:disabled{opacity:.35}
 
 .intro-line::after{content:"";display:inline-block;height:1em;border-right:.07em solid;vertical-align:-.12em}
 .intro-summary{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.atlas-greeting.compact{top:58px;left:4%;width:92%;text-align:center;font-size:14px;gap:4px}
+.atlas-greeting.compact{top:42px;left:4%;width:92%;text-align:center;font-size:14px;gap:4px}
 .atlas-greeting.compact strong{font-size:24px}
 .atlas-greeting.compact strong span{display:inline;font-size:18px}
 .compact .intro-role{font-size:16px;margin-top:2px}
-.compact .intro-copy{margin-top:12px;min-height:0}
+.atlas .compact .location-joke {margin:3px auto 0;font-size:13px;min-height:26px}
+.compact .intro-copy{margin-top:7px;min-height:0}
 .atlas-greeting.compact .intro-line{font-size:14px;min-height:2.7em}
 .compact .off-duty-link{font-size:14px;margin:auto;padding:5px;gap:4px}
 .compact .off-duty-link svg{width:16px;height:16px}
 @media(prefers-reduced-motion:reduce){.intro-line::after{display:none}}
 
 .intro-fallback{display:grid;text-align:left;color:var(--text);font:700 18px/1.2 Manrope,sans-serif}
-.intro-fallback span{font:500 clamp(10px,1.2vw,14px)/1.4 Geist,sans-serif;letter-spacing:0;color:var(--mint)}
+.intro-fallback>span{font:500 clamp(10px,1.2vw,14px)/1.4 Geist,sans-serif;letter-spacing:0;color:var(--mint)}
+.atlas .intro-fallback .location-joke {font-size:12px;min-height:24px;margin-top:1px}
 
 .intro-contact{display:block;margin-top:108px}
 .atlas .intro-contact button{
@@ -408,13 +507,6 @@
  .atlas-footer .contact-buttons>*{padding:0 5px}
  .atlas-footer + .tour-dock button:last-child svg{display:none}
 }
-.atlas .group-9 .reading a{
- color:var(--route-9);margin:8px auto 0;padding:8px 14px;
- font:600 16px/1.4 Geist,sans-serif;text-decoration:underline;text-underline-offset:.22em
-}
-.atlas .group-9 .reading a:is(:hover,:focus-visible){
- background:color-mix(in srgb,var(--route-9) 10%,var(--panel))
-}
 /* Keep actions above the footer and the attribution centered below it. */
 .viewport-controls .atlas-footer + .tour-dock{
  right:2.5%;bottom:calc(env(safe-area-inset-bottom) + 66px);transform:none;
@@ -426,23 +518,27 @@
  .atlas-footer .contact-buttons{bottom:calc(100% + 12px)}
 }
 /* Keep the actual map in view during automatic navigation. */
+.map-cache{display:none;position:absolute;pointer-events:none}
+.map-cache[data-active=true]{display:block}
+.map-cache[data-active=true] ~ .roads{display:none}
 .board[data-travel=true]{will-change:transform,opacity}
 .atlas main[data-moving=true] *{pointer-events:none}
-.board[data-travel=true] .roads :is(.spark,.pulse){visibility:hidden;filter:none}
-.atlas .roads .route-line{stroke-dasharray:100 100;stroke-width:10px;opacity:1}
-.atlas .roads .route-tip{stroke-dasharray:1 99;stroke-width:26px;opacity:1}
+.board[data-travel=true] .roads :is(.spark,.pulse){display:none}
+.board[data-travel=true] .wire,.board[data-travel=true] .node-face{transition:none}
+/* Isolate the changing dash pattern from the static map and its gradients. */
+.route-signal{position:absolute;inset:0;transform:translateZ(0);pointer-events:none}
+.route-line{stroke-dasharray:100 100;stroke-width:10px}
+.route-tip{stroke-dasharray:1 99;stroke-width:26px}
+.atlas main[data-moving=true] .detail-layer *{animation-play-state:paused}
 
 /* Keep highlights on the visible node, independent of the button hit area. */
 .atlas .leaf:is(:hover,:focus-visible,[aria-pressed=true]){background:transparent}
 .atlas .leaf b{left:50%;translate:-50% 0;text-align:center}
-.atlas .group-9 .leaf b{
- top:98px;width:max-content;max-width:133px;padding:0 2px;
- background:none;white-space:nowrap
-}
+/* Align the project names below the lowest icon while preserving the arc. */
+.atlas .group-4 .leaf b{top:calc(86px + var(--label-offset))}
 .atlas .group-3 .leaf b{top:99px;width:166px}
 .light .leaf,.light .stages button{--halo-tone:var(--day-color)}
 .light .skill-point{--halo-tone:var(--tone)}
-.light .loss-view .landscape-steps button{--halo-tone:var(--mint)}
 .atlas.light .leaf[data-active=true] span{
  background:color-mix(in srgb,var(--day-color) 8%,white);
  color:var(--day-color);border-color:var(--day-color)
@@ -452,8 +548,7 @@
 .atlas.light .stages button[aria-pressed=true] span,
 .atlas.light .skill-flow.horizontal :is(.layer-0,.layer-2)[data-current=true] span,
 .atlas.light .skill-flow :is(.layer-1,.layer-3)[data-current=true],
-.atlas.light .skill-flow.vertical .skill-point[data-current=true],
-.atlas.light .loss-view .landscape-steps button.is-active{
+.atlas.light .skill-flow.vertical .skill-point[data-current=true]{
  box-shadow:0 0 0 3px color-mix(in srgb,var(--halo-tone) 18%,transparent),
             0 3px 23px color-mix(in srgb,var(--halo-tone) 30%,transparent)
 }
@@ -461,6 +556,5 @@
  filter:drop-shadow(0 0 23px color-mix(in srgb,var(--accent) 40%,transparent))
 }
 @media(max-width:849px){
- .atlas .group-9 .leaf b{font-size:19px;top:100px}
  .atlas .group-3 .leaf b{font-size:18px}
 }

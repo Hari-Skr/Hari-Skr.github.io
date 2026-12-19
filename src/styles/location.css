@@ -1,0 +1,55 @@
+button.location-joke, .atlas button.location-joke {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: .44em;
+  padding: 0;
+  border: 0;
+  border-radius: .2em;
+  background: transparent;
+  color: var(--secondary, var(--ink-soft));
+  font: 500 14px/1.45 Geist, system-ui, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hero-content .location-joke {margin-top:14px}
+.location-joke span {
+  text-decoration: underline dotted var(--mint, var(--blue)) .11em;
+  text-underline-offset: .22em;
+}
+.location-joke:is(:hover,:focus-visible) span {text-decoration-style:solid}
+button.location-joke svg, .atlas button.location-joke svg {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--mint, var(--blue));
+}
+button.location-joke:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+@media (pointer:coarse) {
+  button.location-joke, .atlas button.location-joke {min-height:32px}
+}
+
+/* Outside the transformed map and the original site's scrolling hero. */
+.location-reply {
+  --width: min(226px, 92vw);
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  left: clamp(4vw, calc(var(--center) - var(--width) / 2), calc(96vw - var(--width)));
+  width: var(--width);
+  padding: 6px 6px 10px;
+  box-sizing: border-box;
+  background: #19242e;
+  color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #06142640;
+  text-align: center;
+  font: 500 13px/1.4 Geist, system-ui, sans-serif;
+}
+.location-reply img {display:block;width:100%;height:auto;max-height:30dvh;object-fit:cover;border-radius:11px}
+.location-reply [lang="ml"] {
+  display: block;
+  margin: 9px 0 2px;
+  font: 600 16px/1.5 "Noto Sans Malayalam", "Kartika", sans-serif;
+}
+.location-reply [lang="ml-Latn"] {color:#9ce6d7;font-size:14px}

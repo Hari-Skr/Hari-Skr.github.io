@@ -1090,6 +1090,14 @@
   white-space: nowrap;
 }
 
+.layer-node-copy .layer-node-tools {
+  color: var(--ink-soft);
+  font: 500 12px/1.35 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
 .layer-node:hover,
 .layer-node:focus-visible,
 .layer-node.is-active {

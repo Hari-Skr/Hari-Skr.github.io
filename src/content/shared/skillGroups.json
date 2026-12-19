@@ -1,0 +1,57 @@
+[
+  {
+    "id": "software",
+    "label": "Software engineering",
+    "skills": [
+      "TypeScript",
+      "React",
+      "Golang",
+      "C++",
+      "FastAPI",
+      "Django",
+      "Elysia",
+      "Express"
+    ]
+  },
+  {
+    "id": "data",
+    "label": "Data systems",
+    "skills": [
+      "PostgreSQL",
+      "Cassandra",
+      "MongoDB",
+      "MinIO",
+      "ETL",
+      "Data Modeling"
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "Applied AI",
+    "skills": [
+      "PyTorch",
+      "Transformers",
+      "TRL",
+      "PEFT",
+      "RAG",
+      "NLP",
+      "Computer Vision"
+    ]
+  },
+  {
+    "id": "model-serving",
+    "label": "Model serving",
+    "skills": [
+      "vLLM",
+      "LMDeploy"
+    ]
+  },
+  {
+    "id": "cloud",
+    "label": "Cloud & containers",
+    "skills": [
+      "Docker",
+      "Docker Compose"
+    ]
+  }
+]

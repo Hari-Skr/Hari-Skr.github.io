@@ -6,7 +6,7 @@ Top-down orientation. The coordinates below are in canvas units. The right side 
 
 ~~~text
         LEFT                                         RIGHT
-      School             Off duty                Certifications
+      School             Side quests             Certifications
           ╲                                         ╱
        University ──────── S Hari Sankar ──────── Mentoring
           ╱                 │      ╲                  ╲
@@ -18,14 +18,14 @@ Top-down orientation. The coordinates below are in canvas units. The right side 
 |---|---|---:|---:|---|
 | 0 | Profile | 0 | 0 | From problem to release and loss landscape |
 | 1 | University | −952 | 0 | Degree, specialization and recognition |
-| 2 | Skills | −690 | 620 | Three fundamentals, four tool groups, Collaboration and two destinations |
+| 2 | Skills | −690 | 620 | Four foundations, six tool groups, Collaboration and two destinations |
 | 3 | Experience | 0 | 661 | Three role nodes, latest selected |
 | 4 | Projects | 690 | 620 | Five project nodes |
 | 5 | Certifications | 690 | −636 | Four credential nodes |
 | 6 | Contact | −2000 | 720 | Detail view only. Open from the introduction or compact footer. |
 | 7 | School | −690 | −636 | Class 10 and Class 12 |
 | 8 | Mentoring | 952 | 0 | ACM mentorship and advisory work |
-| 9 | Off duty | 0 | −723 | Personal interests |
+| 9 | Side quests | 0 | −723 | Personal interests |
 
 ## Relationships
 
@@ -34,7 +34,7 @@ Solid lines are the resting structure. Dashed lines are additional relationships
 ~~~mermaid
 flowchart TD
  P((S Hari Sankar)) --> S[School]
- P --> H[Off duty]
+ P --> H[Side quests]
  P --> U[University]
  P --> K[Skills]
  P --> E[Experience]
@@ -65,10 +65,10 @@ flowchart LR
  O[Overview] --> F[Profile] --> S[School] --> U[University] --> K[Skills] --> C[Certifications] --> M[Mentoring] --> P[Projects] --> E[Experience] --> O
 ~~~
 
-Profile opens the tour. Off duty is available separately. Every pair of outer nodes travels through Profile. Dotted arrows in the relationship diagram describe associations that light up both spokes on hover or focus.
+Profile opens the tour. Side quests is available separately. Every pair of outer nodes travels through Profile. Dotted arrows in the relationship diagram describe associations that light up both spokes on hover or focus.
 
 ## Detail maps
 
 - **Profile** — Define → Design → Build → Test → Release. The descending curve represents decisions that reduce uncertainty. It does not report experimental model metrics.
-- **Skills** — Core CS, system design and AI/ML each feed languages, frameworks, data and ML tools. All four lead to Collaboration. Collaboration covers defining the problem, testing ideas and reviewing results together. It branches to Projects and Experience.
+- **Skills** — Each foundation connects to all six tool groups. Each group connects to Collaboration, which branches to Projects and Experience.
 - **Contact** — Visitor sends SYN → Hari responds with SYN–ACK → visitor confirms with ACK. The three packets share a single horizontal connection, pausing at its midpoint in sequence. Only the contact actions open real destinations.

@@ -4,7 +4,7 @@ const outlines = {
   learning: 'M-36 -80 H36 Q80 -80 80 -36 V36 Q80 80 36 80 H-36 Q-80 80 -80 36 V-36 Q-80 -80 -36 -80Z',
   creative: 'M-20 -78 Q0 -98 20 -78 L78 -20 Q98 0 78 20 L20 78 Q0 98 -20 78 L-78 20 Q-98 0 -78 -20Z',
   career: 'M-31 -94 H31 Q42 -94 50 -86 L86 -50 Q94 -42 94 -31 V31 Q94 42 86 50 L50 86 Q42 94 31 94 H-31 Q-42 94 -50 86 L-86 50 Q-94 42 -94 31 V-31 Q-94 -42 -86 -50 L-50 -86 Q-42 -94 -31 -94Z',
-  contact: 'M0 -80 A80 80 0 1 1 0 80 A80 80 0 1 1 0 -80Z',
+  quests: 'M-14 -88 Q0 -96 14 -88 L70 -56 Q84 -48 84 -32 V32 Q84 48 70 56 L14 88 Q0 96 -14 88 L-70 56 Q-84 48 -84 32 V-32 Q-84 -48 -70 -56Z',
 }
 
 export default function AtlasNodeShape({kind}) {
@@ -22,7 +22,7 @@ export default function AtlasNodeShape({kind}) {
     <path className="node-face" d={path} fill={profile?'url(#profile-surface)':'var(--node-surface)'}/>
     {profile && <g fill="var(--mint)">
       <circle cx="-379" cy="0" r="7"/><circle cx="379" cy="0" r="7"/>
-      <circle cy="-254" r="7"/><circle cy="254" r="7"/>
+      <circle cy="254" r="7"/>
     </g>}
   </svg>
 }

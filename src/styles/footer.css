@@ -758,8 +758,7 @@ html[data-theme="dark"] .packet-cube-sheen {
   gap: 28px;
 }
 
-.footer-link-item,
-.footer-location-item {
+.footer-link-item {
   display: inline-flex;
   align-items: center;
   gap: 7px;

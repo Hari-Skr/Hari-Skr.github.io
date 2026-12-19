@@ -1,3 +1,4 @@
+import ui from '../content/portfolio/HeroLossLandscape.json'
 import anime from 'animejs'
 import { useEffect, useRef, useState } from 'react'
 import { Code2, PackageCheck, Search, TestTube2, Workflow } from 'lucide-react'
@@ -21,40 +22,40 @@ const terrainBands = [
 
 const checkpoints = [
   {
-    step: 'Understand',
-    detail: 'Start with the user, the constraint, and the actual problem.',
+    step: ui.understand,
+    detail: ui.understandDetail,
     x: 150,
     y: 118,
     tone: '#ff7517',
     Icon: Search,
   },
   {
-    step: 'Design',
-    detail: 'Choose boundaries and trade-offs before choosing tools.',
+    step: ui.design,
+    detail: ui.designDetail,
     x: 339,
     y: 92,
     tone: '#f68c26',
     Icon: Workflow,
   },
   {
-    step: 'Build',
-    detail: 'Turn the design into a small, dependable working slice.',
+    step: ui.build,
+    detail: ui.buildDetail,
     x: 520,
     y: 190,
     tone: '#ed9f3a',
     Icon: Code2,
   },
   {
-    step: 'Test',
-    detail: 'Check behaviour, edge cases, and the assumptions underneath.',
+    step: ui.test,
+    detail: ui.testDetail,
     x: 490,
     y: 250,
     tone: '#e5af51',
     Icon: TestTube2,
   },
   {
-    step: 'Deliver',
-    detail: 'Ship carefully, observe the result, and carry the learning forward.',
+    step: ui.deliver,
+    detail: ui.deliverDetail,
     x: 400,
     y: 270,
     tone: '#dfbd6a',
@@ -244,15 +245,15 @@ export default function HeroLossLandscape() {
   }, [])
 
   return (
-    <aside className="hero-landscape" data-reveal aria-label="An optimization path converging toward a useful result">
+    <aside className="hero-landscape" data-reveal aria-label={ui.region}>
       <div className="landscape-heading">
-        <span>DECISION PATH</span>
-        <strong>Clarity drives innovation.</strong>
-        <p>Every iteration cuts through the uncertainty, transforming complex engineering problems into scalable, observable software.</p>
+        <span>{ui.kicker}</span>
+        <strong>{ui.title}</strong>
+        <p>{ui.description}</p>
       </div>
 
       <div className="loss-visual">
-        <svg ref={svgRef} viewBox="0 0 640 420" role="img" aria-label="An organic topographic uncertainty field with five engineering decisions descending toward a shipped result">
+        <svg ref={svgRef} viewBox="0 0 640 420" role="img" aria-label={ui.diagram}>
           <defs>
             <radialGradient id="terrain-basin-fill" cx="0" cy="0" r="1" gradientTransform="translate(418 275) rotate(-155) scale(400 265)" gradientUnits="userSpaceOnUse">
               <stop stopColor="#d0a951" stopOpacity=".22" />
@@ -286,10 +287,10 @@ export default function HeroLossLandscape() {
           </g>
 
           <g className="terrain-readings" aria-hidden="true">
-            <text x="74" y="202">UNCERTAINTY 1.00</text>
-            <text x="178" y="303">0.64</text>
-            <text x="318" y="326">0.31</text>
-            <text x="486" y="298">0.08</text>
+            <text x="74" y="202">{ui.uncertainty}</text>
+            <text x="178" y="303">{ui.levelTwo}</text>
+            <text x="318" y="326">{ui.levelThree}</text>
+            <text x="486" y="298">{ui.levelFour}</text>
           </g>
 
           <g className="descent-path" mask="url(#descent-checkpoint-gaps)" aria-hidden="true">
@@ -333,7 +334,7 @@ export default function HeroLossLandscape() {
           </g>
 
           <g className="terrain-target-label" aria-hidden="true">
-            <text x={targetCheckpoint.x} y={targetCheckpoint.y + 36} textAnchor="middle">OPTIMUM</text>
+            <text x={targetCheckpoint.x} y={targetCheckpoint.y + 36} textAnchor="middle">{ui.optimum}</text>
           </g>
         </svg>
 
@@ -376,7 +377,7 @@ export default function HeroLossLandscape() {
         )}
       </div>
 
-      <div className="landscape-steps" aria-label="Engineering process checkpoints">
+      <div className="landscape-steps" aria-label={ui.steps}>
         {checkpoints.map(({ step, tone, Icon }, index) => (
           <button
             type="button"

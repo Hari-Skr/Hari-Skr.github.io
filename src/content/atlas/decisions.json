@@ -1,0 +1,22 @@
+[
+  [
+    "Define",
+    "Who needs this change, and what should it help them do?"
+  ],
+  [
+    "Design",
+    "Where should the data live, and what should the API guarantee?"
+  ],
+  [
+    "Build",
+    "What’s the smallest version that completes a real task?"
+  ],
+  [
+    "Test",
+    "If a request times out after saving, can it be retried safely?"
+  ],
+  [
+    "Release",
+    "What should I measure before and after release?"
+  ]
+]

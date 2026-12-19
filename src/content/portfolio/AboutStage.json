@@ -1,0 +1,15 @@
+{
+  "backend": "Backend engineering",
+  "backendDetail": "APIs · Scalability · Reliability",
+  "data": "Data systems",
+  "dataDetail": "ETL pipelines · Automation · Observability",
+  "ai": "Applied AI",
+  "aiDetail": "Models · Evaluation · Integration",
+  "work": "How I work",
+  "exploring": "What I’m exploring",
+  "exploringDetail": "I’m interested in how to evaluate AI agents and make fine-tuned models easier to operate.",
+  "title": "About",
+  "accent": "What I work on",
+  "description": "My work spans backend APIs, data pipelines, and the services that run AI models.",
+  "range": "Areas of work"
+}

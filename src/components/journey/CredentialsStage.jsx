@@ -1,3 +1,4 @@
+import ui from '../../content/portfolio/CredentialsStage.json'
 import { ArrowRight, ArrowUpRight, BookOpenCheck, UsersRound } from 'lucide-react'
 import { certifications } from '../../data/portfolio'
 import { StageHeading } from './Stage'
@@ -6,15 +7,15 @@ export default function CredentialsStage() {
   return (
     <>
       <StageHeading
-        kicker="Learning / Knowledge transfer"
-        title="Learn it. Then"
-        accent="pass it on."
-        description="Practical coursework sharpened the work; during college, mentoring turned that knowledge into something I could share."
+        kicker={ui.kicker}
+        title={ui.title}
+        accent={ui.accent}
+        description={ui.description}
       />
-      <section className="learning-system" data-reveal aria-label="Coursework feeding into mentoring">
+      <section className="learning-system" data-reveal aria-label={ui.region}>
         <header className="learning-system-bar">
-          <span><i /> Learning signal</span>
-          <small>04 credentials / college mentoring</small>
+          <span><i /> {ui.signal}</span>
+          <small>{ui.count}</small>
         </header>
 
         <div className="learning-system-grid">
@@ -22,9 +23,9 @@ export default function CredentialsStage() {
             <div className="learning-column-heading">
               <div>
                 <BookOpenCheck size={17} strokeWidth={1.7} aria-hidden="true" />
-                <h3 id="coursework-title">Coursework</h3>
+                <h3 id="coursework-title">{ui.coursework}</h3>
               </div>
-              <span>Input / 04</span>
+              <span>{ui.input}</span>
             </div>
 
             <div className="coursework-list">
@@ -53,21 +54,21 @@ export default function CredentialsStage() {
           </section>
 
           <div className="learning-relay" aria-hidden="true">
-            <span>Knowledge relay</span>
+            <span>{ui.relay}</span>
             <div className="relay-bus">
               {certifications.map((certification) => <i key={certification.title} />)}
             </div>
             <div className="relay-direction">
-              <small>Apply</small>
+              <small>{ui.apply}</small>
               <ArrowRight size={18} strokeWidth={1.5} />
-              <small>Explain</small>
+              <small>{ui.explain}</small>
             </div>
           </div>
 
           <article className="mentor-terminal">
             <div className="mentor-terminal-top">
-              <span>Mentoring / College chapter</span>
-              <small>2023—2025</small>
+              <span>{ui.mentoring}</span>
+              <small>{ui.period}</small>
             </div>
 
             <div className="mentor-orbit" aria-hidden="true">
@@ -79,14 +80,14 @@ export default function CredentialsStage() {
             </div>
 
             <div className="mentor-terminal-copy">
-              <small>ACM intercampus student group</small>
-              <h3>Learning, shared beyond the classroom.</h3>
-              <p>During college, I mentored students in the intercampus AI Student Interest Group and served as an advisory member from 2023 to 2025.</p>
+              <small>{ui.group}</small>
+              <h3>{ui.mentorTitle}</h3>
+              <p>{ui.mentorDetail}</p>
             </div>
 
             <footer>
-              <span>College initiative</span>
-              <span>Mentor + advisor</span>
+              <span>{ui.initiative}</span>
+              <span>{ui.role}</span>
             </footer>
           </article>
         </div>

@@ -1,0 +1,20 @@
+{
+  "name": "S Hari Sankar",
+  "role": "Backend & AI Engineer",
+  "location": "Trivandrum, India",
+  "locationJoke": {
+    "image": "detectives.jpg",
+    "line": "അതെ, സാധനം കയ്യിലുണ്ടേ!",
+    "transliteration": "athe sadhanam kayilundee 😄"
+  },
+  "email": "harisankar.builds@gmail.com",
+  "resume": "https://rxresu.me/harisankar.builds/hari-sankar-ai-engineer",
+  "phone": "+91 8714509489",
+  "github": "https://github.com/Hari-Skr",
+  "linkedin": "https://linkedin.com/in/hari1111",
+  "summaryPoints": [
+    "Design APIs and backend services.",
+    "Build data pipelines for reporting and AI.",
+    "Fine-tune and deploy language models."
+  ]
+}

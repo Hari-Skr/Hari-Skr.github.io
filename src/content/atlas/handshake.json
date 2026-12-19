@@ -1,0 +1,14 @@
+[
+  [
+    "SYN",
+    "Hari, can I share an idea?"
+  ],
+  [
+    "SYN–ACK",
+    "I’m listening."
+  ],
+  [
+    "ACK",
+    "What if we could…"
+  ]
+]

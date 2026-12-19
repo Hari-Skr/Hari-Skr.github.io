@@ -1,0 +1,41 @@
+[
+  {
+    "period": "May — Jul 2024",
+    "company": "Metro Global Solutions",
+    "role": "Data Engineer Intern",
+    "logo": {
+      "src": "/Metro%20global.jpeg",
+      "width": 58,
+      "height": 58
+    },
+    "website": "https://www.metro-gsc.in/",
+    "summary": "I built ETL pipelines and used generative AI to extract and validate data.",
+    "id": "metro-data"
+  },
+  {
+    "period": "Jan — Jun 2025",
+    "company": "Doctreen",
+    "role": "AI R&D Intern",
+    "logo": {
+      "src": "/Doctreen.jpeg",
+      "width": 108,
+      "height": 34
+    },
+    "website": "https://www.doctreen.com/",
+    "summary": "I worked on agent-driven RAG systems and built a real-time decision tree editor.",
+    "id": "doctreen-research"
+  },
+  {
+    "period": "Jun 2025 — Present",
+    "company": "Doctreen",
+    "role": "AI Engineer",
+    "logo": {
+      "src": "/Doctreen.jpeg",
+      "width": 108,
+      "height": 34
+    },
+    "website": "https://www.doctreen.com/",
+    "summary": "I build model tuning pipelines, process synthetic data for report generation and deploy fine-tuned models in the cloud.",
+    "id": "doctreen-ai"
+  }
+]

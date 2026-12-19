@@ -1,10 +1,11 @@
+import ui from '../content/portfolio/TypingHeadline.json'
 import { useEffect, useState } from 'react'
 
 const phrases = [
-  'Builds Intelligence that actually ships.',
-  'Engineers dependable backends.',
-  'Architects efficient pipelines.',
-  'Turns complexity into products.'
+  ui.first,
+  ui.second,
+  ui.third,
+  ui.fourth
 ]
 
 export default function TypingHeadline() {
@@ -54,10 +55,10 @@ export default function TypingHeadline() {
   return (
     <div
       className="typing-headline"
-      aria-label="Hari Sankar builds production AI, backend systems, scalable pipelines, and dependable software."
+      aria-label={ui.summary}
     >
       <h1 aria-hidden="true">
-        <span className="hero-name">Hari Sankar<span>.</span></span>
+        <span className="hero-name">{ui.name}<span>.</span></span>
         <span className="typing-line">
           <span>{phrase.slice(0, characterIndex)}</span>
           <i />

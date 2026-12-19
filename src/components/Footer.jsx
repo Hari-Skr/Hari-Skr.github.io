@@ -1,3 +1,4 @@
+import ui from '../content/portfolio/Footer.json'
 import anime from 'animejs'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -7,7 +8,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  MapPin,
   Send,
 } from 'lucide-react'
 import { profile } from '../data/portfolio'
@@ -167,16 +167,16 @@ export default function Footer() {
       <div className="shell footer-shell" data-reveal>
         <div className="footer-contact-grid">
           <div className="footer-lead">
-            <p className="footer-eyebrow">Contact</p>
+            <p className="footer-eyebrow">{ui.contact}</p>
 
             <h2 className="footer-headline">
-              Want to <span>build</span>
+              {ui.title} <span>{ui.verb}</span>
               <br />
-              <em>something together?</em>
+              <em>{ui.accent}</em>
             </h2>
 
             <p className="footer-intro">
-              I am open to collaborating on thoughtful software, backend systems, data products, and applied AI work.
+              {ui.description}
             </p>
 
             <div className="footer-actions">
@@ -197,7 +197,7 @@ export default function Footer() {
                     <Mail className="btn-icon-mail" size={18} />
                     <Send className="btn-icon-send" size={16} />
                   </span>
-                  <span className="btn-label">Send an email</span>
+                  <span className="btn-label">{ui.email}</span>
                   <span className="btn-arrow-badge">
                     <ArrowUpRight size={15} />
                   </span>
@@ -208,30 +208,30 @@ export default function Footer() {
                 className={`creative-copy-pill ${copied ? 'is-copied' : ''}`}
                 type="button"
                 onClick={copyEmail}
-                aria-label="Copy email address"
+                aria-label={ui.copyEmail}
               >
                 <span className="copy-pill-indicator">
                   {copied ? <Check size={16} className="check-icon" /> : <Copy size={16} />}
                 </span>
                 <span className="copy-pill-text">
-                  {copied ? 'Email copied!' : profile.email}
+                  {copied ? ui.copied : profile.email}
                 </span>
                 {copied && <span className="copy-pill-ripple" aria-hidden="true" />}
               </button>
             </div>
           </div>
 
-          <aside className="contact-signal" aria-label="A playful network handshake inviting the visitor to start a conversation">
-            <span className="contact-signal-status"><i aria-hidden="true" /> Channel open</span>
+          <aside className="contact-signal" aria-label={ui.handshake}>
+            <span className="contact-signal-status"><i aria-hidden="true" /> {ui.channel}</span>
 
             <div className="network-handshake" aria-hidden="true">
               <div className="handshake-endpoint handshake-you">
-                <span className="handshake-avatar">You</span>
-                <small>Your side of the wire</small>
+                <span className="handshake-avatar">{ui.visitor}</span>
+                <small>{ui.visitorSide}</small>
                 <strong>
-                  Got a spark? <span className="endpoint-emoji">💡</span>
+                  {ui.question} <span className="endpoint-emoji">{ui.ideaEmoji}</span>
                 </strong>
-                <p>An idea · a challenge · a wild maybe</p>
+                <p>{ui.idea}</p>
               </div>
 
               <div className="handshake-channel" ref={channelRef}>
@@ -241,8 +241,8 @@ export default function Footer() {
                   <div className="packet-box">
                     <div className="packet-cube-sheen" aria-hidden="true" />
                     <div className="packet-content">
-                      <span>SYN</span>
-                      <strong>Hey Hari—got a thought <span className="packet-emoji">💡</span></strong>
+                      <span>{ui.syn}</span>
+                      <strong>{ui.opening} <span className="packet-emoji">{ui.ideaEmoji}</span></strong>
                       <i aria-hidden="true">→</i>
                     </div>
                   </div>
@@ -252,8 +252,8 @@ export default function Footer() {
                   <div className="packet-box">
                     <div className="packet-cube-sheen" aria-hidden="true" />
                     <div className="packet-content">
-                      <span>SYN–ACK</span>
-                      <strong>I’m all ears <span className="packet-emoji">👀</span></strong>
+                      <span>{ui.synAck}</span>
+                      <strong>{ui.response} <span className="packet-emoji">{ui.eyesEmoji}</span></strong>
                       <i aria-hidden="true">←</i>
                     </div>
                   </div>
@@ -263,8 +263,8 @@ export default function Footer() {
                   <div className="packet-box">
                     <div className="packet-cube-sheen" aria-hidden="true" />
                     <div className="packet-content">
-                      <span>ACK</span>
-                      <strong>So here it goes ..... <span className="packet-emoji">🚀</span></strong>
+                      <span>{ui.ack}</span>
+                      <strong>{ui.followUp} <span className="packet-emoji">{ui.rocketEmoji}</span></strong>
                       <i aria-hidden="true">→</i>
                     </div>
                   </div>
@@ -272,14 +272,14 @@ export default function Footer() {
               </div>
 
               <div className="handshake-endpoint handshake-hari">
-                <span className="handshake-avatar">HS</span>
-                <small>On the other end</small>
-                <strong>Let’s make it<br />click. <span className="endpoint-emoji">✨</span></strong>
-                <p>Listen · explore · build</p>
+                <span className="handshake-avatar">{ui.initials}</span>
+                <small>{ui.ownerSide}</small>
+                <strong>{ui.reply}<br />{ui.replyAccent} <span className="endpoint-emoji">{ui.sparkEmoji}</span></strong>
+                <p>{ui.approach}</p>
               </div>
             </div>
 
-            <p className="contact-signal-note"><span aria-hidden="true">↳</span> No perfect brief needed—just send the first packet.</p>
+            <p className="contact-signal-note"><span aria-hidden="true">↳</span> {ui.note}</p>
           </aside>
         </div>
 
@@ -295,7 +295,7 @@ export default function Footer() {
               className="footer-link-item"
             >
               <Github size={15} />
-              <span>GitHub</span>
+              <span>{ui.github}</span>
               <ArrowUpRight size={12} className="link-ext" />
             </a>
             <a
@@ -305,13 +305,9 @@ export default function Footer() {
               className="footer-link-item"
             >
               <Linkedin size={15} />
-              <span>LinkedIn</span>
+              <span>{ui.linkedin}</span>
               <ArrowUpRight size={12} className="link-ext" />
             </a>
-            <span className="footer-location-item">
-              <MapPin size={15} />
-              <span>{profile.location}</span>
-            </span>
           </div>
 
           <div className="footer-bottom-end">

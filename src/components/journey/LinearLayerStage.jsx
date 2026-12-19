@@ -1,7 +1,9 @@
+import ui from '../../content/portfolio/LinearLayerStage.json'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Blocks,
   BrainCircuit,
+  Cloud,
   Code2,
   Container,
   Cpu,
@@ -16,77 +18,107 @@ import {
   ScanEye,
   SearchCode,
   ServerCog,
+  Settings2,
   Sparkles,
   Waypoints,
 } from 'lucide-react'
-import { projects } from '../../data/portfolio'
+import { cloudTools, modelServing, projects } from '../../data/portfolio'
 import { StageHeading } from './Stage'
 
 const toolsLayer = [
   {
     id: 'code',
-    label: 'Programming',
-    tooltipLabel: 'Toolset',
-    detail: 'I choose languages based on the exact friction I need to solve: Python for intelligence, TypeScript for user experience, and C++ or Go for raw performance.',
-    topics: ['Python', 'TypeScript', 'Golang', 'C++'],
+    label: ui.programming,
+    tooltipLabel: ui.toolset,
+    detail: ui.programmingDetail,
+    topics: [ui.python, ui.typescript, ui.go, ui.cpp],
     Icon: Code2,
   },
   {
     id: 'interfaces',
-    label: 'Application frameworks',
-    tooltipLabel: 'Toolset',
-    detail: 'Frameworks are how I serve the logic. They allow me to expose secure AI endpoints, manage data flow, and build seamless frontend integrations.',
-    topics: ['React', 'FastAPI', 'Django', 'Elysia', 'Express'],
+    label: ui.frameworks,
+    tooltipLabel: ui.toolset,
+    detail: ui.frameworksDetail,
+    topics: [ui.react, ui.fastapi, ui.django, ui.elysia, ui.express],
     Icon: Blocks,
   },
   {
     id: 'data',
-    label: 'Data infrastructure',
-    tooltipLabel: 'Toolset',
-    detail: 'A model is only as good as its data. I engineer pipelines and storage architectures focused on high availability, massive scale, and data integrity.',
-    topics: ['PostgreSQL', 'Cassandra', 'MongoDB', 'MinIO', 'ETL'],
+    label: ui.data,
+    tooltipLabel: ui.toolset,
+    detail: ui.dataDetail,
+    topics: [ui.postgres, ui.cassandra, ui.mongo, ui.minio, ui.etl],
     Icon: Database,
+  },
+  {
+    id: 'model-serving',
+    label: modelServing.label,
+    tooltipLabel: ui.toolset,
+    detail: ui.servingDetail,
+    topics: modelServing.skills,
+    showTopics: true,
+    Icon: ServerCog,
+  },
+  {
+    id: 'cloud',
+    label: cloudTools.label,
+    tooltipLabel: ui.toolset,
+    detail: ui.cloudDetail,
+    topics: cloudTools.skills,
+    showTopics: true,
+    Icon: Cloud,
   },
 ]
 
 const foundationLayer = [
   {
     id: 'ai-ml',
-    label: 'AI / ML principles',
-    tooltipLabel: 'Core foundation',
-    detail: 'I explore how models reason and fail. From dynamic context enrichment to custom inference scripts, I focus on making intelligence predictable and useful.',
-    topics: ['Context Enrichment', 'Evaluation', 'Optimization'],
+    label: ui.ai,
+    tooltipLabel: ui.foundation,
+    detail: ui.aiDetail,
+    topics: [
+      ui.objectives, ui.optimization, ui.reinforcementLearning, ui.attention,
+      ui.languageModels, ui.visionTransformers, ui.evaluation,
+    ],
     Icon: BrainCircuit,
   },
   {
     id: 'systems',
-    label: 'Systems thinking',
-    tooltipLabel: 'Core foundation',
-    detail: 'This is where I bridge the gap. I design the service boundaries and failure protocols needed to turn a complex idea into a scalable, working reality.',
-    topics: ['Architecture', 'Reliability', 'Scalability'],
+    label: ui.systems,
+    tooltipLabel: ui.foundation,
+    detail: ui.systemsDetail,
+    topics: [ui.apiDesign, ui.serviceBoundaries, ui.dataModeling, ui.reliability, ui.scalability],
     Icon: Network,
   },
   {
     id: 'computer-science',
-    label: 'Computer science',
-    tooltipLabel: 'Core foundation',
-    detail: 'The fundamental logic beneath every framework. I rely on strong algorithmic thinking and systems architecture to ensure everything I build is rock solid.',
-    topics: ['Algorithms', 'Concurrency', 'Networks'],
+    label: ui.cs,
+    tooltipLabel: ui.foundation,
+    detail: ui.csDetail,
+    topics: [ui.dataStructures, ui.algorithms, ui.concurrency, ui.networks],
     Icon: Cpu,
+  },
+  {
+    id: 'operations',
+    label: ui.operations,
+    tooltipLabel: ui.foundation,
+    detail: ui.operationsDetail,
+    topics: [ui.containerIsolation, ui.serviceConfiguration, ui.deploymentWorkflows],
+    Icon: Settings2,
   },
 ]
 
 const activation = {
   id: 'activation',
-  label: 'Ways of working',
-  detail: 'Clear communication, early feedback, and shared ownership turn technical foundations into work people can use.',
+  label: ui.working,
+  detail: ui.workingDetail,
   Icon: Handshake,
 }
 
 const activationSignals = [
-  { label: 'Align', Icon: Handshake },
-  { label: 'Communicate', Icon: MessageCircleMore },
-  { label: 'Iterate', Icon: Sparkles },
+  { label: ui.align, Icon: Handshake },
+  { label: ui.communicate, Icon: MessageCircleMore },
+  { label: ui.iterate, Icon: Sparkles },
 ]
 
 const projectLayer = projects.map((project) => ({
@@ -94,12 +126,12 @@ const projectLayer = projects.map((project) => ({
   label: project.title,
   detail: project.summary,
   Icon: {
-    StratLog: Network,
-    'Efficiently AI': BrainCircuit,
-    Code2Graph: Waypoints,
-    AssistAI: MessageCircleMore,
-    'Lunar Lander Automation': Rocket,
-  }[project.title] ?? GitBranch,
+    '01': Network,
+    '02': BrainCircuit,
+    '03': Waypoints,
+    '04': MessageCircleMore,
+    '05': Rocket,
+  }[project.id] ?? GitBranch,
 }))
 
 const technologyIcons = {
@@ -147,64 +179,40 @@ function curveVertical(start, end) {
   return `M ${start.x} ${start.y} C ${start.x} ${start.y + control}, ${end.x} ${end.y - control}, ${end.x} ${end.y}`
 }
 
-function LayerNode({ item, activeId, onEnter, onLeave, onToggle, nodeRef, variant = '', isClone = false }) {
+function LayerNode({ item, activeId, onPreview, onSelect, nodeRef }) {
   const Icon = item.Icon
-  const isActive = activeId === (item.loopKey ?? item.id)
+  const isActive = activeId === item.id
+  const toolNames = item.showTopics ? item.topics.join(' · ') : null
 
   return (
     <button
       ref={nodeRef}
       type="button"
-      className={`layer-node ${variant} ${isActive ? 'is-active' : ''}`}
-      aria-hidden={isClone || undefined}
-      tabIndex={isClone ? -1 : 0}
-      onMouseEnter={() => onEnter(item)}
-      onMouseLeave={onLeave}
-      onFocus={() => onEnter(item)}
-      onBlur={onLeave}
-      onClick={(e) => {
-        e.stopPropagation()
-        onToggle?.(item)
-      }}
+      className={`layer-node${isActive ? ' is-active' : ''}`}
+      aria-label={toolNames ? `${item.label}, ${item.topics.join(', ')}` : item.label}
+      aria-expanded={isActive}
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') onPreview(item) }}
+      onPointerLeave={() => onPreview(null)}
+      onFocus={() => onPreview(item)}
+      onBlur={() => onPreview(null)}
+      onClick={() => onSelect(item)}
     >
       <span className="layer-node-icon">
-        <Icon aria-hidden="true" size={variant === 'project-node' ? 22 : 18} strokeWidth={1.7} />
+        <Icon aria-hidden="true" size={18} strokeWidth={1.7} />
       </span>
       <span className="layer-node-copy">
         <strong>{item.label}</strong>
-        {variant === 'project-node' && <small>{item.type}</small>}
+        {toolNames && <small className="layer-node-tools">{toolNames}</small>}
       </span>
-      {variant !== 'project-node' && isActive && (
-        <span
-          className="skill-node-tooltip"
-          role="status"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <small>{item.tooltipLabel ?? 'Working knowledge'}</small>
+      {isActive && (
+        <span className="skill-node-tooltip" role="status">
+          <small>{item.tooltipLabel ?? ui.knowledge}</small>
           <strong>{item.label}</strong>
           <span>{item.detail}</span>
-          {item.topics && (
+          {!toolNames && (
             <span className="skill-topics-row">
               {item.topics.map((topic) => (
                 <span className="skill-topic-chip" key={topic}>{topic}</span>
-              ))}
-            </span>
-          )}
-        </span>
-      )}
-      {variant === 'project-node' && isActive && (
-        <span
-          className="project-node-popover"
-          role="status"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <small>{item.type}</small>
-          <strong>{item.label}</strong>
-          <span>{item.detail}</span>
-          {item.stack && (
-            <span className="skill-topics-row">
-              {item.stack.map((tech) => (
-                <span className="skill-topic-chip" key={tech}>{tech}</span>
               ))}
             </span>
           )}
@@ -230,14 +238,14 @@ function ProjectCard({ item }) {
         <h3>{item.label}</h3>
         <p>{item.detail}</p>
         <div className="project-card-contribution">
-          <small>My contribution</small>
+          <small>{ui.contribution}</small>
           <p>{item.contribution}</p>
         </div>
       </div>
       <footer>
         {item.stack.map((technology) => {
           const TechnologyIcon = technologyIcons[technology] ?? Code2
-          const languageMark = { TypeScript: 'TS', Python: 'Py', JavaScript: 'JS' }[technology]
+          const languageMark = { TypeScript: ui.tsMark, Python: ui.pythonMark, JavaScript: ui.jsMark }[technology]
           return (
             <span
               className={`tech-badge ${languageMark ? 'tech-badge-language' : ''}`}
@@ -256,18 +264,25 @@ function ProjectCard({ item }) {
 }
 
 export default function LinearLayerStage() {
-  const [activeItem, setActiveItem] = useState(null)
+  const [selectedItem, setSelectedItem] = useState(null)
+  const [previewItem, setPreviewItem] = useState(null)
+  const activeItem = previewItem ?? selectedItem
   const [diagram, setDiagram] = useState({ width: 0, height: 0, paths: [] })
   const mapRef = useRef(null)
   const nodeRefs = useRef({})
 
-  const handleToggle = (item) => {
-    setActiveItem((current) => (current?.id === item.id ? null : item))
+  const handleSelect = (item) => {
+    setSelectedItem((current) => current === item ? null : item)
+    setPreviewItem(null)
   }
 
   useEffect(() => {
-    const handleDocumentClick = () => {
-      setActiveItem(null)
+    const handleDocumentClick = (event) => {
+      const node = event.target.closest?.('.layer-node, .activation-gate')
+      if (!node || !mapRef.current?.contains(node)) {
+        setSelectedItem(null)
+        setPreviewItem(null)
+      }
     }
     document.addEventListener('click', handleDocumentClick)
     return () => document.removeEventListener('click', handleDocumentClick)
@@ -432,14 +447,20 @@ export default function LinearLayerStage() {
   return (
     <>
       <StageHeading
-        kicker="Work / Neural stack"
-        title="What I work with—and"
-        accent="what I have built."
-        description="The software, data, AI, and collaborative habits I bring to professional and personal projects."
+        kicker={ui.kicker}
+        title={ui.title}
+        accent={ui.accent}
+        description={ui.description}
       />
 
-      <section className="linear-system" data-reveal aria-label="Engineering skills connected through a working layer to selected projects">
-        <div className="linear-map" ref={mapRef}>
+      <section className="linear-system" data-reveal aria-label={ui.region}>
+        <div
+          className="linear-map"
+          ref={mapRef}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') handleSelect(null)
+          }}
+        >
           {diagram.width > 0 && (
             <svg
               className="linear-connections"
@@ -520,58 +541,53 @@ export default function LinearLayerStage() {
           )}
 
           <div className="linear-grid">
-            <section className="linear-layer" aria-label="Foundations">
-              <header><span>01</span>Foundations</header>
+            <section className="linear-layer" aria-label={ui.foundations}>
+              <header><span>01</span>{ui.foundations}</header>
               <div className="layer-stack">
                 {foundationLayer.map((item) => (
                   <LayerNode
                     key={item.id}
                     item={item}
-                    activeId={activeItem?.loopKey ?? activeItem?.id}
-                    onEnter={setActiveItem}
-                    onLeave={() => setActiveItem(null)}
-                    onToggle={handleToggle}
+                    activeId={activeItem?.id}
+                    onPreview={setPreviewItem}
+                    onSelect={handleSelect}
                     nodeRef={registerNode(item.id)}
                   />
                 ))}
               </div>
             </section>
 
-            <section className="linear-layer" aria-label="Tools: code and engineering tools">
-              <header><span>02</span>Tools</header>
-              <div className="layer-stack">
+            <section className="linear-layer" aria-label={ui.toolsLabel}>
+              <header><span>02</span>{ui.tools}</header>
+              <div className="layer-stack layer-stack-tools">
                 {toolsLayer.map((item) => (
                   <LayerNode
                     key={item.id}
                     item={item}
                     activeId={activeItem?.id}
-                    onEnter={setActiveItem}
-                    onLeave={() => setActiveItem(null)}
-                    onToggle={handleToggle}
+                    onPreview={setPreviewItem}
+                    onSelect={handleSelect}
                     nodeRef={registerNode(item.id)}
                   />
                 ))}
               </div>
             </section>
 
-            <section className="linear-activation" aria-label="Collaboration">
-              <header><span>03</span>Collaboration</header>
+            <section className="linear-activation" aria-label={ui.collaboration}>
+              <header><span>03</span>{ui.collaboration}</header>
               <button
                 ref={registerNode(activation.id)}
                 type="button"
                 className={activeItem?.id === activation.id ? 'activation-gate is-active' : 'activation-gate'}
-                onMouseEnter={() => setActiveItem(activation)}
-                onMouseLeave={() => setActiveItem(null)}
-                onFocus={() => setActiveItem(activation)}
-                onBlur={() => setActiveItem(null)}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  handleToggle(activation)
-                }}
+                onPointerEnter={(event) => { if (event.pointerType === 'mouse') setPreviewItem(activation) }}
+                onPointerLeave={() => setPreviewItem(null)}
+                onFocus={() => setPreviewItem(activation)}
+                onBlur={() => setPreviewItem(null)}
+                onClick={() => handleSelect(activation)}
               >
                 <span className="activation-port" aria-hidden="true" />
                 <span className="activation-gate-core"><Handshake size={25} strokeWidth={1.6} /></span>
-                <strong>Build with people, not around them</strong>
+                <strong>{ui.teamTitle}</strong>
                 <span className="activation-signals">
                   {activationSignals.map(({ label, Icon }) => (
                     <i key={label}><Icon size={14} />{label}</i>
@@ -580,8 +596,8 @@ export default function LinearLayerStage() {
               </button>
             </section>
 
-            <section className="linear-layer linear-layer-output" aria-label="Output layer: software I ship">
-              <header ref={registerNode('project-output')}><span>04</span>Projects</header>
+            <section className="linear-layer linear-layer-output" aria-label={ui.outputLabel}>
+              <header ref={registerNode('project-output')}><span>04</span>{ui.projects}</header>
               <div className="project-grid">
                 {projectLayer.map((project) => (
                   <ProjectCard item={project} key={project.id} />

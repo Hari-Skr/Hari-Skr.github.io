@@ -1,0 +1,23 @@
+{
+  "understand": "Define",
+  "understandDetail": "I identify who needs the change and what they should be able to do when it’s ready.",
+  "design": "Design",
+  "designDetail": "I decide where the data lives and what callers can count on when they use the API.",
+  "build": "Build",
+  "buildDetail": "I build the smallest version that completes one real task, then try it with realistic inputs.",
+  "test": "Test",
+  "testDetail": "I check that a retry won’t create a duplicate if the first request saved a record before timing out.",
+  "deliver": "Release",
+  "deliverDetail": "I record a baseline before release, then measure the same outcome once the change is live.",
+  "region": "My engineering process",
+  "kicker": "MY PROCESS",
+  "title": "How I build software",
+  "description": "Five decisions, from identifying a user need to checking the results in production.",
+  "diagram": "A contour map with five steps from defining a problem to releasing a change",
+  "uncertainty": "UNCERTAINTY 1.00",
+  "levelTwo": "0.64",
+  "levelThree": "0.31",
+  "levelFour": "0.08",
+  "optimum": "OPTIMUM",
+  "steps": "Engineering process checkpoints"
+}
